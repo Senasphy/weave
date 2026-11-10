@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { motion, AnimatePresence } from 'framer-motion';
 import { api } from '@/lib/api';
+import { humanizeErrorMessage } from '@/lib/format-error';
 import { StatusBadge } from '@/components/StatusBadge';
 import {
   ShieldAlert,
@@ -21,7 +22,7 @@ import {
 export default function GatesPage() {
   const queryClient = useQueryClient();
 
-  const { data: gates = [], isLoading } = useQuery({
+  const { data: gates = [], isLoading, error } = useQuery({
     queryKey: ['gates'],
     queryFn: api.listGates,
     refetchInterval: 3000,
@@ -171,6 +172,23 @@ export default function GatesPage() {
             </div>
           </div>
         </div>
+
+        {/* Error message */}
+        {error && (
+          <div className="p-4 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-300 text-xs flex items-center justify-between gap-3">
+            <div className="flex items-center gap-2.5">
+              <ShieldAlert className="w-4 h-4 text-rose-400 shrink-0" />
+              <span className="leading-relaxed">{humanizeErrorMessage(error)}</span>
+            </div>
+            <button
+              type="button"
+              onClick={() => window.location.reload()}
+              className="px-3 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 font-medium transition-colors cursor-pointer text-xs shrink-0"
+            >
+              Retry
+            </button>
+          </div>
+        )}
 
         {/* 3. Content Section */}
         <div>

@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { useQuery } from '@tanstack/react-query';
 import { api } from '@/lib/api';
+import { humanizeErrorMessage } from '@/lib/format-error';
 import { cn } from '@/lib/cn';
 import {
   Play,
@@ -58,7 +59,7 @@ export default function RunsPage() {
   const [statusFilter, setStatusFilter] = useState<string>('');
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
 
-  const { data: runs = [], isLoading } = useQuery({
+  const { data: runs = [], isLoading, error } = useQuery({
     queryKey: ['runs'],
     queryFn: () => api.listRuns(),
     refetchInterval: 3000,
@@ -251,6 +252,23 @@ export default function RunsPage() {
           </div>
         </div>
 
+        {/* Error message */}
+        {error && (
+          <div className="p-4 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-300 text-xs flex items-center justify-between gap-3">
+            <div className="flex items-center gap-2.5">
+              <ShieldAlert className="w-4 h-4 text-rose-400 shrink-0" />
+              <span className="leading-relaxed">{humanizeErrorMessage(error)}</span>
+            </div>
+            <button
+              type="button"
+              onClick={() => window.location.reload()}
+              className="px-3 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 font-medium transition-colors cursor-pointer text-xs shrink-0"
+            >
+              Retry
+            </button>
+          </div>
+        )}
+
         {/* 4. Runs Table View */}
         {isLoading ? (
           <div className="rounded-2xl border border-border bg-card p-6 space-y-4 animate-pulse">
@@ -311,7 +329,7 @@ export default function RunsPage() {
 
                     {run.error && (
                       <p className="text-[11px] text-rose-400 font-mono bg-rose-500/10 border border-rose-500/20 p-2 rounded-lg">
-                        {run.error}
+                        {humanizeErrorMessage(run.error)}
                       </p>
                     )}
 
@@ -395,7 +413,7 @@ export default function RunsPage() {
                               </Link>
                               {run.error && (
                                 <span className="text-[11px] text-rose-400 truncate block max-w-sm mt-0.5 font-mono">
-                                  {run.error}
+                                  {humanizeErrorMessage(run.error)}
                                 </span>
                               )}
                             </div>

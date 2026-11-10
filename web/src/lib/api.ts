@@ -8,6 +8,7 @@ import {
   ModelPrice,
   Diagnostic,
 } from './types';
+import { humanizeErrorMessage } from './format-error';
 
 export function resolveApiBase(): string {
   // In the browser, always use the same-origin Next.js proxy route /api/v1.
@@ -26,9 +27,10 @@ export function resolveApiBase(): string {
     process.env.NEXT_PUBLIC_API_URL?.trim();
 
   if (backendUrl) {
-    let raw = backendUrl.replace(/\/+$/, '');
+    let raw = backendUrl.trim().replace(/^['"]|['"]$/g, '').replace(/\/+$/, '');
+    const isLocal = raw.includes('localhost') || raw.includes('127.0.0.1');
     if (!raw.startsWith('http://') && !raw.startsWith('https://')) {
-      raw = `https://${raw}`;
+      raw = isLocal ? `http://${raw}` : `https://${raw}`;
     }
     return raw.endsWith('/v1') ? raw : `${raw}/v1`;
   }
@@ -61,14 +63,21 @@ async function request<T>(endpoint: string, options: RequestInit = {}): Promise<
     ...((options.headers as Record<string, string>) || {}),
   };
 
-  const res = await fetch(url, {
-    credentials: 'include',
-    ...options,
-    headers,
-  });
+  let res: Response;
+  try {
+    res = await fetch(url, {
+      credentials: 'include',
+      ...options,
+      headers,
+    });
+  } catch (err: unknown) {
+    throw new Error(humanizeErrorMessage(err));
+  }
+
   if (!res.ok) {
     const errorBody = await res.json().catch(() => ({}));
-    throw new Error(errorBody.detail || errorBody.message || `Request failed with status ${res.status}`);
+    const rawMsg = errorBody.detail || errorBody.message || `Request failed with status ${res.status}`;
+    throw new Error(humanizeErrorMessage(rawMsg, res.status));
   }
   return res.json();
 }

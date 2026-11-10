@@ -3,31 +3,86 @@ import { serverStore } from '@/lib/server-store';
 import { auth } from '@/lib/auth';
 import { getSessionCookie } from 'better-auth/cookies';
 
+function normalizeOrigin(origin: string): string {
+  return origin.trim().replace(/^['"]|['"]$/g, '').replace(/\/+$/, '').toLowerCase();
+}
+
+function matchOriginPattern(pattern: string, origin: string): boolean {
+  const normOrigin = normalizeOrigin(origin);
+  const normPattern = normalizeOrigin(pattern);
+  if (!normPattern || !normOrigin) return false;
+  if (normPattern === '*' || normPattern === normOrigin) return true;
+
+  // Support bare domain pattern e.g. "weave-jet-three.vercel.app"
+  if (!normPattern.startsWith('http://') && !normPattern.startsWith('https://')) {
+    if (normOrigin === `https://${normPattern}` || normOrigin === `http://${normPattern}`) {
+      return true;
+    }
+  }
+
+  // Wildcard pattern matching e.g. "https://*.vercel.app" or "*.vercel.app"
+  if (normPattern.includes('*')) {
+    let hostPat = normPattern;
+    if (hostPat.startsWith('https://')) hostPat = hostPat.slice('https://'.length);
+    else if (hostPat.startsWith('http://')) hostPat = hostPat.slice('http://'.length);
+
+    try {
+      const url = new URL(normOrigin);
+      const reqHost = url.hostname;
+      if (hostPat.startsWith('*.')) {
+        const suffix = hostPat.slice(1); // .vercel.app
+        if (reqHost.endsWith(suffix)) return true;
+      }
+    } catch {}
+  }
+  return false;
+}
+
 function getCorsHeaders(req?: Request): HeadersInit {
-  const allowed = [
+  let allowAllOrigins = false;
+  const configuredPatterns: string[] = [
     'http://localhost:3000',
+    'http://localhost:3456',
     'http://localhost:8080',
     'http://127.0.0.1:3000',
+    'http://127.0.0.1:3456',
+    'http://127.0.0.1:8080',
+    'https://*.vercel.app',
   ];
+
   if (process.env.NEXT_PUBLIC_APP_URL) {
-    allowed.push(process.env.NEXT_PUBLIC_APP_URL.replace(/\/+$/, ''));
+    const trimmed = normalizeOrigin(process.env.NEXT_PUBLIC_APP_URL);
+    if (trimmed) configuredPatterns.push(trimmed);
+  }
+  if (process.env.APP_URL) {
+    const trimmed = normalizeOrigin(process.env.APP_URL);
+    if (trimmed) configuredPatterns.push(trimmed);
   }
   if (process.env.ALLOWED_ORIGINS) {
     for (const o of process.env.ALLOWED_ORIGINS.split(',')) {
-      if (o.trim()) allowed.push(o.trim());
+      const trimmed = normalizeOrigin(o);
+      if (trimmed === '*') {
+        allowAllOrigins = true;
+      } else if (trimmed) {
+        configuredPatterns.push(trimmed);
+      }
     }
   }
 
   const origin = req?.headers.get('origin');
   const headers: Record<string, string> = {
     'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, PATCH, OPTIONS',
-    'Access-Control-Allow-Headers': 'Content-Type, Authorization, X-Workspace-ID',
+    'Access-Control-Allow-Headers': 'Content-Type, Authorization, X-Workspace-ID, Last-Event-ID, X-CSRF-Token',
+    'Access-Control-Expose-Headers': 'Link, Last-Event-ID',
     'Vary': 'Origin',
   };
 
-  if (origin && allowed.includes(origin)) {
-    headers['Access-Control-Allow-Origin'] = origin;
-    headers['Access-Control-Allow-Credentials'] = 'true';
+  if (origin) {
+    const isAllowed = allowAllOrigins || configuredPatterns.some((p) => matchOriginPattern(p, origin));
+    if (isAllowed) {
+      headers['Access-Control-Allow-Origin'] = origin;
+      headers['Access-Control-Allow-Credentials'] = 'true';
+    }
   }
 
   return headers;
@@ -49,9 +104,10 @@ function error(detail: string, status = 400, req?: Request) {
 
 function getBackendBase(): string {
   const backend = process.env.BACKEND_URL || process.env.API_URL || process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8080';
-  let raw = backend.replace(/\/+$/, '');
+  let raw = backend.trim().replace(/^['"]|['"]$/g, '').replace(/\/+$/, '');
   if (!raw.startsWith('http://') && !raw.startsWith('https://')) {
-    raw = `http://${raw}`;
+    const isLocal = raw.includes('localhost') || raw.includes('127.0.0.1');
+    raw = isLocal ? `http://${raw}` : `https://${raw}`;
   }
   return raw.endsWith('/v1') ? raw : `${raw}/v1`;
 }
@@ -121,7 +177,7 @@ async function proxyToBackend(req: NextRequest, slug: string[]): Promise<Respons
       return NextResponse.json(
         {
           error: 'Bad Gateway',
-          detail: `Weave Go backend service unreachable at ${backendBase}. Please ensure weave-backend is running and healthy.`,
+          detail: 'Unable to reach the Weave backend service. The server may still be starting up or temporarily offline.',
         },
         { status: 502, headers: getCorsHeaders(req) }
       );

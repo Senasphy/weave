@@ -54,6 +54,53 @@ func (s *Server) SetAuthRequired(required bool) {
 	s.authRequired = required
 }
 
+func normalizeOrigin(o string) string {
+	s := strings.TrimSpace(o)
+	s = strings.Trim(s, "\"'")
+	s = strings.TrimRight(s, "/")
+	return strings.ToLower(s)
+}
+
+func matchOriginPattern(pattern string, origin string) bool {
+	normOrigin := normalizeOrigin(origin)
+	normPattern := normalizeOrigin(pattern)
+	if normPattern == "" || normOrigin == "" {
+		return false
+	}
+	if normPattern == "*" {
+		return true
+	}
+	if normPattern == normOrigin {
+		return true
+	}
+	// Support bare domain pattern e.g. "weave-jet-three.vercel.app"
+	if !strings.HasPrefix(normPattern, "http://") && !strings.HasPrefix(normPattern, "https://") {
+		if normOrigin == "https://"+normPattern || normOrigin == "http://"+normPattern {
+			return true
+		}
+	}
+	// Wildcard pattern matching e.g. "https://*.vercel.app" or "*.vercel.app"
+	if strings.Contains(normPattern, "*") {
+		hostPat := normPattern
+		if strings.HasPrefix(hostPat, "https://") {
+			hostPat = strings.TrimPrefix(hostPat, "https://")
+		} else if strings.HasPrefix(hostPat, "http://") {
+			hostPat = strings.TrimPrefix(hostPat, "http://")
+		}
+		u, err := url.Parse(normOrigin)
+		if err == nil && u.Host != "" {
+			reqHost := u.Hostname()
+			if strings.HasPrefix(hostPat, "*.") {
+				suffix := strings.TrimPrefix(hostPat, "*")
+				if strings.HasSuffix(reqHost, suffix) {
+					return true
+				}
+			}
+		}
+	}
+	return false
+}
+
 func (s *Server) setupMiddleware() {
 	s.router.Use(middleware.RequestID)
 	s.router.Use(middleware.RealIP)
@@ -68,26 +115,56 @@ func (s *Server) setupMiddleware() {
 		})
 	})
 
-	// Configure strict CORS with explicit allowed origins
-	allowedOrigins := []string{
+	// Configure strict CORS with explicit allowed origins and pattern matching
+	allowAllOrigins := false
+	configuredPatterns := []string{
 		"http://localhost:3000",
+		"http://localhost:3456",
 		"http://localhost:8080",
 		"http://127.0.0.1:3000",
+		"http://127.0.0.1:3456",
+		"http://127.0.0.1:8080",
+		"https://*.vercel.app",
 	}
+
 	if custom := os.Getenv("ALLOWED_ORIGINS"); custom != "" {
 		for _, o := range strings.Split(custom, ",") {
-			trimmed := strings.TrimSpace(o)
-			if trimmed != "" {
-				allowedOrigins = append(allowedOrigins, trimmed)
+			trimmed := normalizeOrigin(o)
+			if trimmed == "*" {
+				allowAllOrigins = true
+			} else if trimmed != "" {
+				configuredPatterns = append(configuredPatterns, trimmed)
 			}
 		}
 	}
 	if appURL := os.Getenv("NEXT_PUBLIC_APP_URL"); appURL != "" {
-		allowedOrigins = append(allowedOrigins, strings.TrimRight(strings.TrimSpace(appURL), "/"))
+		trimmed := normalizeOrigin(appURL)
+		if trimmed != "" {
+			configuredPatterns = append(configuredPatterns, trimmed)
+		}
+	}
+	if appURL := os.Getenv("APP_URL"); appURL != "" {
+		trimmed := normalizeOrigin(appURL)
+		if trimmed != "" {
+			configuredPatterns = append(configuredPatterns, trimmed)
+		}
 	}
 
 	s.router.Use(cors.Handler(cors.Options{
-		AllowedOrigins:   allowedOrigins,
+		AllowOriginFunc: func(r *http.Request, origin string) bool {
+			if origin == "" {
+				return false
+			}
+			if allowAllOrigins {
+				return true
+			}
+			for _, pat := range configuredPatterns {
+				if matchOriginPattern(pat, origin) {
+					return true
+				}
+			}
+			return false
+		},
 		AllowedMethods:   []string{"GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"},
 		AllowedHeaders:   []string{"Accept", "Authorization", "Content-Type", "X-CSRF-Token", "Last-Event-ID", "X-Workspace-ID"},
 		ExposedHeaders:   []string{"Link", "Last-Event-ID"},

@@ -4,6 +4,7 @@ import React, { useState, Suspense } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { signUp, signIn, organization } from '@/lib/auth-client';
+import { humanizeErrorMessage } from '@/lib/format-error';
 import { WeaveLogo } from '@/components/WeaveLogo';
 import { Mail, Lock, User, Building2, Loader2, ArrowRight, AlertCircle, Eye, EyeOff } from 'lucide-react';
 
@@ -45,7 +46,7 @@ function SignUpForm() {
       });
 
       if (res.error) {
-        setErrorMessage(res.error.message || 'Failed to create account.');
+        setErrorMessage(humanizeErrorMessage(res.error.message || 'Failed to create account.'));
         setIsLoading(false);
         return;
       }
@@ -71,8 +72,7 @@ function SignUpForm() {
       router.push(callbackUrl);
       router.refresh();
     } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : 'An unexpected error occurred during registration.';
-      setErrorMessage(msg);
+      setErrorMessage(humanizeErrorMessage(err));
       setIsLoading(false);
     }
   };
@@ -87,8 +87,7 @@ function SignUpForm() {
         callbackURL: callbackUrl,
       });
     } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : `Failed to initiate ${provider} registration.`;
-      setErrorMessage(msg);
+      setErrorMessage(humanizeErrorMessage(err));
       setOauthLoading(null);
     }
   };

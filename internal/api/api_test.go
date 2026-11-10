@@ -271,6 +271,58 @@ func TestAPI_CORS_Rejection(t *testing.T) {
 	if rec2.Header().Get("Access-Control-Allow-Origin") != "http://localhost:3000" {
 		t.Fatalf("expected http://localhost:3000 to be allowed by CORS, got %s", rec2.Header().Get("Access-Control-Allow-Origin"))
 	}
+
+	// Allowed Vercel domain pattern
+	req3 := httptest.NewRequest(http.MethodOptions, "/v1/workflows", nil)
+	req3.Header.Set("Origin", "https://weave-jet-three.vercel.app")
+	req3.Header.Set("Access-Control-Request-Method", "GET")
+	rec3 := httptest.NewRecorder()
+	srv.Router().ServeHTTP(rec3, req3)
+	if rec3.Header().Get("Access-Control-Allow-Origin") != "https://weave-jet-three.vercel.app" {
+		t.Fatalf("expected https://weave-jet-three.vercel.app to be allowed by CORS, got %s", rec3.Header().Get("Access-Control-Allow-Origin"))
+	}
+	if rec3.Header().Get("Access-Control-Allow-Credentials") != "true" {
+		t.Fatalf("expected Access-Control-Allow-Credentials: true, got %s", rec3.Header().Get("Access-Control-Allow-Credentials"))
+	}
+}
+
+func TestAPI_CORS_TrailingSlash_And_Wildcard(t *testing.T) {
+	fakeLLM := llm.NewMockProvider()
+	fakeTools := tools.NewMockToolRunner()
+	memStore := engine.NewMemStore()
+	eng, _ := engine.NewEngine(memStore, fakeLLM, fakeTools, engine.RealClock{}, engine.DefaultIDGen{})
+
+	// Test with trailing slash in ALLOWED_ORIGINS (as provided by user)
+	t.Setenv("ALLOWED_ORIGINS", "https://weave-orchestrator-main.vercel.app, https://weave-jet-three.vercel.app/")
+	srv := NewServer(eng, nil)
+
+	req := httptest.NewRequest(http.MethodOptions, "/v1/workflows", nil)
+	req.Header.Set("Origin", "https://weave-jet-three.vercel.app")
+	req.Header.Set("Access-Control-Request-Method", "GET")
+	rec := httptest.NewRecorder()
+	srv.Router().ServeHTTP(rec, req)
+
+	if rec.Header().Get("Access-Control-Allow-Origin") != "https://weave-jet-three.vercel.app" {
+		t.Fatalf("expected origin with trailing slash configured in ALLOWED_ORIGINS to match, got %s", rec.Header().Get("Access-Control-Allow-Origin"))
+	}
+
+	// Test with ALLOWED_ORIGINS="*"
+	t.Setenv("ALLOWED_ORIGINS", "*")
+	srvWildcard := NewServer(eng, nil)
+
+	req2 := httptest.NewRequest(http.MethodOptions, "/v1/workflows", nil)
+	req2.Header.Set("Origin", "https://custom-preview.example.com")
+	req2.Header.Set("Access-Control-Request-Method", "POST")
+	rec2 := httptest.NewRecorder()
+	srvWildcard.Router().ServeHTTP(rec2, req2)
+
+	// Must reflect incoming origin rather than sending literal "*" (which breaks credentials mode in browsers)
+	if rec2.Header().Get("Access-Control-Allow-Origin") != "https://custom-preview.example.com" {
+		t.Fatalf("expected origin to be reflected dynamically for wildcard, got %s", rec2.Header().Get("Access-Control-Allow-Origin"))
+	}
+	if rec2.Header().Get("Access-Control-Allow-Credentials") != "true" {
+		t.Fatalf("expected credentials to be allowed with reflected origin")
+	}
 }
 
 func TestAPI_Auth_Enforcement(t *testing.T) {

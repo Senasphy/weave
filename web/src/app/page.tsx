@@ -36,6 +36,7 @@ import {
   BookOpen,
 } from 'lucide-react';
 import { api } from '@/lib/api';
+import { humanizeErrorMessage } from '@/lib/format-error';
 import { WorkflowGraph } from '@/lib/types';
 import { StatusBadge } from '@/components/StatusBadge';
 import { cn } from '@/lib/cn';
@@ -451,8 +452,20 @@ export default function WorkflowsPage() {
 
         {/* Error message */}
         {error && (
-          <div className="p-4 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-300 text-xs">
-            Failed to load workflows: {(error as Error).message}
+          <div className="p-4 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-300 text-xs flex items-center justify-between gap-3">
+            <div className="flex items-center gap-2.5">
+              <ShieldAlert className="w-4 h-4 text-rose-400 shrink-0" />
+              <span className="leading-relaxed">
+                {humanizeErrorMessage(error)}
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={() => window.location.reload()}
+              className="px-3 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 font-medium transition-colors cursor-pointer text-xs shrink-0"
+            >
+              Retry
+            </button>
           </div>
         )}
 

@@ -74,13 +74,21 @@ const staticOrigins = [
   'http://localhost:8080',
   'http://127.0.0.1:3000',
   'http://127.0.0.1:3456',
+  'http://127.0.0.1:8080',
 ];
 if (baseURL && !staticOrigins.includes(baseURL)) staticOrigins.push(baseURL);
-if (process.env.NEXT_PUBLIC_APP_URL) staticOrigins.push(process.env.NEXT_PUBLIC_APP_URL.trim().replace(/\/+$/, ''));
+if (process.env.NEXT_PUBLIC_APP_URL) staticOrigins.push(process.env.NEXT_PUBLIC_APP_URL.trim().replace(/^['"]|['"]$/g, '').replace(/\/+$/, ''));
+if (process.env.APP_URL) staticOrigins.push(process.env.APP_URL.trim().replace(/^['"]|['"]$/g, '').replace(/\/+$/, ''));
+
+let allowAllOrigins = false;
 if (process.env.ALLOWED_ORIGINS) {
   for (const o of process.env.ALLOWED_ORIGINS.split(',')) {
-    const trimmed = o.trim().replace(/\/+$/, '');
-    if (trimmed && !staticOrigins.includes(trimmed)) staticOrigins.push(trimmed);
+    const trimmed = o.trim().replace(/^['"]|['"]$/g, '').replace(/\/+$/, '');
+    if (trimmed === '*') {
+      allowAllOrigins = true;
+    } else if (trimmed && !staticOrigins.includes(trimmed)) {
+      staticOrigins.push(trimmed);
+    }
   }
 }
 
@@ -92,15 +100,31 @@ export const auth = betterAuth({
     const origins = [...staticOrigins];
     if (request) {
       const originHeader = request.headers.get('origin') || request.headers.get('referer');
+      const hostHeader = request.headers.get('x-forwarded-host') || request.headers.get('host');
+      const protoHeader = request.headers.get('x-forwarded-proto') || 'https';
+
+      if (hostHeader) {
+        origins.push(`${protoHeader}://${hostHeader}`);
+        origins.push(`http://${hostHeader}`);
+        origins.push(`https://${hostHeader}`);
+      }
+
       if (originHeader) {
         try {
           const originUrl = new URL(originHeader);
           if (
+            allowAllOrigins ||
             originUrl.origin === baseURL ||
             originUrl.hostname === 'localhost' ||
-            originUrl.hostname === '127.0.0.1'
+            originUrl.hostname === '127.0.0.1' ||
+            originUrl.hostname.endsWith('.vercel.app')
           ) {
             origins.push(originUrl.origin);
+          }
+          for (const s of staticOrigins) {
+            if (s === originUrl.origin || s === originUrl.host || s === originUrl.hostname) {
+              origins.push(originUrl.origin);
+            }
           }
         } catch {
           // ignore invalid URLs

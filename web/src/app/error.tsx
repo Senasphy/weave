@@ -2,6 +2,7 @@
 
 import React, { useEffect } from 'react';
 import { RefreshCw, AlertCircle } from 'lucide-react';
+import { humanizeErrorMessage } from '@/lib/format-error';
 
 export default function RootError({
   error,
@@ -35,7 +36,7 @@ export default function RootError({
       </div>
       <h2 className="text-base font-semibold text-foreground tracking-tight">View loading error</h2>
       <p className="text-xs text-muted-foreground mt-1.5 max-w-md leading-relaxed">
-        {error.message || 'An unexpected client error occurred while loading this view.'}
+        {humanizeErrorMessage(error)}
       </p>
       <div className="mt-6 flex items-center gap-3">
         <button

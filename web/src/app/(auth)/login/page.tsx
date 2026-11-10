@@ -4,6 +4,7 @@ import React, { useState, Suspense } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { signIn } from '@/lib/auth-client';
+import { humanizeErrorMessage } from '@/lib/format-error';
 import { WeaveLogo } from '@/components/WeaveLogo';
 import { Mail, Lock, Loader2, ArrowRight, AlertCircle, Eye, EyeOff } from 'lucide-react';
 
@@ -37,14 +38,13 @@ function LoginForm() {
       });
 
       if (res.error) {
-        setErrorMessage(res.error.message || 'Invalid email or password.');
+        setErrorMessage(humanizeErrorMessage(res.error.message || 'Invalid email or password.'));
       } else {
         router.push(callbackUrl);
         router.refresh();
       }
     } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : 'An unexpected error occurred during sign in.';
-      setErrorMessage(msg);
+      setErrorMessage(humanizeErrorMessage(err));
     } finally {
       setIsLoading(false);
     }
@@ -60,8 +60,7 @@ function LoginForm() {
         callbackURL: callbackUrl,
       });
     } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : `Failed to initiate ${provider} authentication.`;
-      setErrorMessage(msg);
+      setErrorMessage(humanizeErrorMessage(err));
       setOauthLoading(null);
     }
   };

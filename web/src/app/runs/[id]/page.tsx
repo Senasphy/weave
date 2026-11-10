@@ -7,6 +7,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { motion, AnimatePresence } from 'framer-motion';
 import * as Dialog from '@radix-ui/react-dialog';
 import { api, API_BASE } from '@/lib/api';
+import { humanizeErrorMessage } from '@/lib/format-error';
 import { useMobileNav } from '@/components/AppShell';
 import { RunRecord, RunEvent, GateRecord, RunStatus } from '@/lib/types';
 import { StatusBadge } from '@/components/StatusBadge';
@@ -700,7 +701,7 @@ export default function RunViewerPage() {
                     <span>Execution Error</span>
                   </label>
                   <div className="bg-rose-500/10 border border-rose-500/20 rounded-xl p-4 font-mono text-xs text-rose-300 overflow-x-auto whitespace-pre-wrap select-text">
-                    {run?.error}
+                    {humanizeErrorMessage(run?.error)}
                   </div>
                 </div>
               )}

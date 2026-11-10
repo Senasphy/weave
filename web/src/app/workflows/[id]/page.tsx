@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useMemo, useCallback, useRef } from 'react';
+import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { useQuery } from '@tanstack/react-query';
 import {
@@ -21,9 +22,11 @@ import {
   UserCheck,
   GitFork,
   Sparkles,
+  ShieldAlert,
 } from 'lucide-react';
 
 import { api } from '@/lib/api';
+import { humanizeErrorMessage } from '@/lib/format-error';
 import { useEditorStore } from '@/store/editorStore';
 import { AgentNode } from '@/components/canvas/AgentNode';
 import { GateNode } from '@/components/canvas/GateNode';
@@ -60,7 +63,7 @@ function WorkflowEditorContent() {
   const isInitializedRef = useRef<string | null>(null);
   const initialFitDoneRef = useRef(false);
 
-  const { data: workflow, isLoading } = useQuery({
+  const { data: workflow, isLoading, error: workflowError } = useQuery({
     queryKey: ['workflow', workflowId],
     queryFn: () => api.getWorkflow(workflowId),
   });
@@ -435,6 +438,38 @@ function WorkflowEditorContent() {
                 </div>
               )}
             </div>
+
+            {/* Error overlay if workflow failed to load */}
+            {workflowError && !workflow && (
+              <div className="absolute inset-0 z-50 flex items-center justify-center p-6 bg-background/80 backdrop-blur-sm">
+                <div className="max-w-md w-full bg-card border border-rose-500/20 rounded-2xl p-6 shadow-2xl text-center space-y-4">
+                  <div className="w-12 h-12 rounded-2xl border border-rose-500/20 bg-rose-500/10 flex items-center justify-center mx-auto text-rose-400">
+                    <ShieldAlert className="w-6 h-6 text-rose-400" />
+                  </div>
+                  <div>
+                    <h3 className="text-base font-semibold text-foreground">Workflow unavailable</h3>
+                    <p className="text-xs text-muted-foreground mt-1.5 leading-relaxed">
+                      {humanizeErrorMessage(workflowError)}
+                    </p>
+                  </div>
+                  <div className="flex items-center justify-center gap-3 pt-2">
+                    <button
+                      type="button"
+                      onClick={() => window.location.reload()}
+                      className="px-4 py-2 rounded-xl bg-foreground text-background text-xs font-semibold hover:opacity-90 transition-opacity cursor-pointer"
+                    >
+                      Retry
+                    </button>
+                    <Link
+                      href="/"
+                      className="px-4 py-2 rounded-xl border border-border bg-secondary text-foreground text-xs font-medium hover:bg-accent transition-colors"
+                    >
+                      Return to Workflows
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            )}
 
             {/* Outline View - Mounted on top when outline mode is active */}
             {viewMode === 'outline' && (
