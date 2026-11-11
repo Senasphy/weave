@@ -22,7 +22,7 @@ import {
 export default function GatesPage() {
   const queryClient = useQueryClient();
 
-  const { data: gates = [], isLoading, error } = useQuery({
+  const { data: gates = [], isLoading, error, refetch: refetchGates } = useQuery({
     queryKey: ['gates'],
     queryFn: api.listGates,
     refetchInterval: 3000,

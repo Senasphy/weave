@@ -249,7 +249,7 @@ function SignUpForm() {
                 type="text"
                 value={orgName}
                 onChange={(e) => setOrgName(e.target.value)}
-                placeholder="Acme AI Engineering"
+                placeholder="Acme AI Labs"
                 className="w-full pl-9 pr-3 py-2.5 text-xs rounded-xl bg-background border border-border text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:ring-1 focus:ring-white/20 focus:border-white/20 transition-colors"
               />
             </div>

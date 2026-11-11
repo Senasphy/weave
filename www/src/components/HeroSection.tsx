@@ -230,7 +230,7 @@ export function HeroSection() {
         {/* BUILT FOR PRODUCTION BAND (Multi-Provider Support) */}
         <div className="mt-8 lg:mt-12 pt-6 border-t border-cloud-200 dark:border-cloud-50/10">
           <span className="block font-mono text-[11px] font-normal uppercase tracking-[0.01em] text-cloud-500 dark:text-cloud-400 mb-3">
-            ENGINEERED FOR MULTI-PROVIDER RELIABILITY
+            BUILT FOR MULTI-PROVIDER RELIABILITY
           </span>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
             {stackItems.map((item, idx) => (

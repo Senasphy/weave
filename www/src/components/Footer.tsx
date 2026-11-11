@@ -17,7 +17,7 @@ export function Footer() {
             </p>
           </div>
 
-          {/* Links: Engine */}
+          {/* Links: Architecture */}
           <div>
             <div className="font-mono text-[11px] uppercase tracking-wider text-cloud-400 mb-4">
               Architecture

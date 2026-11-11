@@ -19,7 +19,7 @@ export function SocialProofTicker() {
     <section className="border-y border-umber-800/10 dark:border-cloud-100/10 bg-cloud-100/30 dark:bg-umber-950/30 py-6 overflow-hidden">
       <div className="mx-auto max-w-7xl px-6 lg:px-8 mb-3">
         <p className="text-center text-[11px] font-mono uppercase tracking-widest text-umber-500 dark:text-cloud-400">
-          Engineered for Multi-Provider Reliability &bull; Built on Open Production Standards
+          Built for Multi-Provider Reliability &bull; Built on Open Production Standards
         </p>
       </div>
 

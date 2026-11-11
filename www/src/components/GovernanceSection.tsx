@@ -31,7 +31,7 @@ export function GovernanceSection() {
                 <h2 className="max-w-[620px] font-display text-[28px] sm:text-[44px] lg:text-[54px] leading-[1.12] sm:leading-[1.08] tracking-[-0.025em] text-cloud-50">
                   <span className="block text-cloud-50">Safety &amp; cost limits</span>
                   <span className="block text-cloud-300">
-                    built right into the engine.
+                    built right into the platform.
                   </span>
                 </h2>
 
@@ -41,12 +41,12 @@ export function GovernanceSection() {
 
                 <div className="mt-6 sm:mt-8 flex flex-wrap items-center gap-3">
                   <a
-                    href="https://weave-documentation.vercel.app/engine#event-sourcing"
+                    href="https://weave-documentation.vercel.app/architecture#event-sourcing"
                     target="_blank"
                     rel="noreferrer"
                     className="inline-flex h-9 items-center justify-center gap-1.5 rounded-[4px] bg-cloud-100 px-4 text-[14px] font-medium tracking-[0.01em] text-umber-900 hover:bg-cloud-50 transition-colors"
                   >
-                    <span>Read Engine Documentation</span>
+                    <span>Read Platform Documentation</span>
                     <ArrowRight className="size-[13px]" />
                   </a>
                 </div>
@@ -59,7 +59,7 @@ export function GovernanceSection() {
 
                 <div className="relative space-y-4">
                   <div className="border-b border-cloud-900 pb-3 flex justify-between text-cloud-300 font-medium">
-                    <span>SAFETY ENGINE</span>
+                    <span>SAFETY SYSTEM</span>
                     <span className="text-cloud-200">STATUS: ENFORCING</span>
                   </div>
 

@@ -43,7 +43,7 @@ export default function SettingsPage() {
           <div className="flex items-center gap-2.5">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-card border border-border text-xs font-mono text-foreground">
               <span className="w-1.5 h-1.5 rounded-full bg-muted-foreground" />
-              <span>Engine: Operational</span>
+              <span>System: Operational</span>
             </div>
           </div>
         </div>
@@ -113,7 +113,7 @@ export default function SettingsPage() {
           <div className="group relative flex min-h-[130px] flex-col justify-between rounded-2xl border border-border bg-card p-5 transition-all duration-200 hover:border-foreground/25 hover:bg-accent/40 shadow-sm">
             <div>
               <div className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground mb-1.5 flex items-center justify-between">
-                <span>DURABLE ENGINE</span>
+                <span>DURABLE RUNTIME</span>
                 <Cpu className="w-4 h-4 text-muted-foreground/60" />
               </div>
               <div className="text-3xl font-bold tracking-tight text-foreground">

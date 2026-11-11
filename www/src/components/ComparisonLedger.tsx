@@ -15,7 +15,7 @@ const comparisons = [
   {
     feature: "Hard spending caps",
     script: "None; runs until API quota depleted",
-    heavy: "Soft logging; no engine-level halt",
+    heavy: "Soft logging; no automatic halt",
     temporal: "Requires building custom token meters",
     weave: "Hard limits on tokens, seconds & exact USD spend",
     weaveHighlight: true,
@@ -85,7 +85,7 @@ export function ComparisonLedger() {
               <div className="col-span-1">Ad-Hoc Scripts</div>
               <div className="col-span-1">LangChain / CrewAI</div>
               <div className="col-span-1">Temporal / Inngest</div>
-              <div className="col-span-1 text-umber-800 dark:text-cloud-100 font-bold">Weave Engine</div>
+              <div className="col-span-1 text-umber-800 dark:text-cloud-100 font-bold">Weave</div>
             </div>
 
             {/* Table Rows */}

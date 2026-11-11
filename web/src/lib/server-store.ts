@@ -324,7 +324,7 @@ class MemoryStore {
   models: ModelPrice[] = [...SEED_MODEL_PRICES];
 
   listWorkflows(workspaceId: string = DEFAULT_WORKSPACE_ID): WorkflowRecord[] {
-    return this.workflows.filter((w) => w.workspace_id === workspaceId);
+    return this.workflows.filter((w) => !workspaceId || w.workspace_id === workspaceId || w.workspace_id === DEFAULT_WORKSPACE_ID);
   }
 
   getWorkflow(workspaceId: string = DEFAULT_WORKSPACE_ID, id: string): WorkflowRecord | null {

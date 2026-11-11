@@ -59,7 +59,7 @@ export default function RunsPage() {
   const [statusFilter, setStatusFilter] = useState<string>('');
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
 
-  const { data: runs = [], isLoading, error } = useQuery({
+  const { data: runs = [], isLoading, error, refetch: refetchRuns } = useQuery({
     queryKey: ['runs'],
     queryFn: () => api.listRuns(),
     refetchInterval: 3000,
@@ -141,7 +141,7 @@ export default function RunsPage() {
             </div>
             <div className="flex items-end justify-between pt-3">
               <p className="text-[12.5px] leading-relaxed text-muted-foreground">
-                All engine workflow invocations
+                All workflow invocations
               </p>
               <span className="font-mono text-[11px] text-muted-foreground bg-secondary px-2 py-0.5 rounded-full border border-border tabular-nums">
                 {runs.length} total
@@ -261,7 +261,7 @@ export default function RunsPage() {
             </div>
             <button
               type="button"
-              onClick={() => window.location.reload()}
+              onClick={() => refetchRuns()}
               className="px-3 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 font-medium transition-colors cursor-pointer text-xs shrink-0"
             >
               Retry

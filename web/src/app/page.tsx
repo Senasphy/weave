@@ -88,7 +88,7 @@ export default function WorkflowsPage() {
   const [description, setDescription] = useState('');
   const [selectedTemplate, setSelectedTemplate] = useState<'triage' | 'blank'>('triage');
 
-  const { data: workflows = [], isLoading, error } = useQuery({
+  const { data: workflows = [], isLoading, error, refetch: refetchWorkflows } = useQuery({
     queryKey: ['workflows'],
     queryFn: api.listWorkflows,
   });
@@ -301,7 +301,7 @@ export default function WorkflowsPage() {
             </div>
             <div className="flex items-end justify-between pt-3">
               <p className="text-[12.5px] leading-relaxed text-muted-foreground">
-                Currently running in engine
+                Currently active runs
               </p>
               <StatusBadge
                 status={activeRunsCount > 0 ? 'running' : 'idle'}
@@ -461,7 +461,7 @@ export default function WorkflowsPage() {
             </div>
             <button
               type="button"
-              onClick={() => window.location.reload()}
+              onClick={() => refetchWorkflows()}
               className="px-3 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 font-medium transition-colors cursor-pointer text-xs shrink-0"
             >
               Retry

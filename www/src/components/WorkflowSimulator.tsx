@@ -129,7 +129,7 @@ export function WorkflowSimulator() {
 
   return (
     <div className="relative w-full rounded-2xl border border-umber-800/12 dark:border-cloud-100/12 bg-cloud-100/40 dark:bg-umber-950/40 p-4 sm:p-6 backdrop-blur-md shadow-card dark:shadow-card-dark">
-      {/* Top HUD: Engine Telemetry & Budget Cap Meter */}
+      {/* Top HUD: Execution Telemetry & Budget Cap Meter */}
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-umber-800/10 dark:border-cloud-100/10 pb-4">
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-2">

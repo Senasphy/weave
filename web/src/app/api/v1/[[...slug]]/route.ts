@@ -102,8 +102,14 @@ function error(detail: string, status = 400, req?: Request) {
   });
 }
 
-function getBackendBase(): string {
-  const backend = process.env.BACKEND_URL || process.env.API_URL || process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8080';
+function getBackendBase(): string | null {
+  const backend = process.env.BACKEND_URL || process.env.API_URL || process.env.NEXT_PUBLIC_API_URL;
+  if (!backend) {
+    if (process.env.NODE_ENV === 'production') {
+      return null;
+    }
+    return 'http://localhost:8080/v1';
+  }
   let raw = backend.trim().replace(/^['"]|['"]$/g, '').replace(/\/+$/, '');
   if (!raw.startsWith('http://') && !raw.startsWith('https://')) {
     const isLocal = raw.includes('localhost') || raw.includes('127.0.0.1');
@@ -115,6 +121,9 @@ function getBackendBase(): string {
 // SMELL-1 fix: Proxy Next.js API requests directly to the real Go backend orchestrator
 async function proxyToBackend(req: NextRequest, slug: string[]): Promise<Response | null> {
   const backendBase = getBackendBase();
+  if (!backendBase) {
+    return null;
+  }
   const path = slug.join('/');
   const query = req.nextUrl.search;
   const targetUrl = `${backendBase}/${path}${query}`;
@@ -153,13 +162,29 @@ async function proxyToBackend(req: NextRequest, slug: string[]): Promise<Respons
       body = await req.arrayBuffer();
     }
 
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 6000);
+
     const backendRes = await fetch(targetUrl, {
       method: req.method,
       headers,
       body,
+      signal: controller.signal,
       // @ts-expect-error duplex required for streaming bodies in Node
       duplex: 'half',
     });
+    clearTimeout(timer);
+
+    // If backend is sleeping/waking (502, 503, 504) or requires auth for an unauthenticated read request:
+    if (
+      !backendRes.ok &&
+      req.method === 'GET' &&
+      (backendRes.status === 401 || backendRes.status >= 502) &&
+      process.env.DISABLE_MOCK_FALLBACK !== 'true'
+    ) {
+      console.warn(`[Proxy] Backend returned ${backendRes.status} for ${targetUrl}, falling back to serverStore`);
+      return null;
+    }
 
     const resHeaders = new Headers(backendRes.headers);
     const cors = getCorsHeaders(req);
@@ -172,8 +197,9 @@ async function proxyToBackend(req: NextRequest, slug: string[]): Promise<Respons
       statusText: backendRes.statusText,
       headers: resHeaders,
     });
-  } catch {
-    if (process.env.NODE_ENV === 'production' || process.env.DISABLE_MOCK_FALLBACK === 'true') {
+  } catch (err) {
+    console.warn(`[Proxy] Connection failed to ${targetUrl}:`, err);
+    if (process.env.DISABLE_MOCK_FALLBACK === 'true') {
       return NextResponse.json(
         {
           error: 'Bad Gateway',
@@ -202,7 +228,7 @@ export async function GET(
 
   // Proxy to real Go backend first
   const proxied = await proxyToBackend(req, slug);
-  if (proxied) return proxied;
+  if (proxied && (proxied.ok || process.env.DISABLE_MOCK_FALLBACK === 'true')) return proxied;
 
   const searchParams = req.nextUrl.searchParams;
 
@@ -332,7 +358,7 @@ export async function POST(
   const path = slug.join('/');
 
   const proxied = await proxyToBackend(req, slug);
-  if (proxied) return proxied;
+  if (proxied && (proxied.ok || process.env.DISABLE_MOCK_FALLBACK === 'true')) return proxied;
 
   let body: any = {};
   try {
@@ -420,7 +446,7 @@ export async function PUT(
   const { slug = [] } = await params;
 
   const proxied = await proxyToBackend(req, slug);
-  if (proxied) return proxied;
+  if (proxied && (proxied.ok || process.env.DISABLE_MOCK_FALLBACK === 'true')) return proxied;
 
   let body: any = {};
   try {
@@ -445,7 +471,7 @@ export async function DELETE(
 ) {
   const { slug = [] } = await params;
   const proxied = await proxyToBackend(req, slug);
-  if (proxied) return proxied;
+  if (proxied && (proxied.ok || process.env.DISABLE_MOCK_FALLBACK === 'true')) return proxied;
   return error('Not found', 404);
 }
 
@@ -455,6 +481,6 @@ export async function PATCH(
 ) {
   const { slug = [] } = await params;
   const proxied = await proxyToBackend(req, slug);
-  if (proxied) return proxied;
+  if (proxied && (proxied.ok || process.env.DISABLE_MOCK_FALLBACK === 'true')) return proxied;
   return error('Not found', 404);
 }
