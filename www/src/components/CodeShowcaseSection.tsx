@@ -60,8 +60,8 @@ export function CodeShowcaseSection() {
     <section id="code-showcase" className="py-20 md:py-28 border-b border-umber-800/10 dark:border-cloud-100/10 bg-cloud-100/20 dark:bg-umber-950/20">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <div className="max-w-3xl">
-          <div className="text-[12px] font-mono uppercase tracking-widest text-umber-500 dark:text-cloud-400 mb-3">
-            06 &bull; Dual Authorship
+          <div className="text-[12px] font-medium text-umber-500 dark:text-cloud-400 mb-3">
+            06 &bull; Dual authorship
           </div>
           <h2 className="font-display text-3xl sm:text-4xl lg:text-[46px] font-normal leading-[1.1] tracking-tight text-umber-900 dark:text-cloud-50">
             Build visually on canvas.
@@ -129,8 +129,8 @@ export function CodeShowcaseSection() {
               <div className="max-w-4xl mx-auto flex flex-col md:flex-row items-center justify-center gap-4 md:gap-6 py-6">
                 {/* Node 1 */}
                 <div className="w-full md:w-56 p-4 rounded-xl border border-lilac-500/40 bg-lilac-500/5 dark:bg-lilac-500/10 shadow-xs text-left">
-                  <div className="text-[10px] font-mono uppercase text-lilac-600 dark:text-lilac-300 mb-1">
-                    AGENT NODE
+                  <div className="text-[11px] font-medium text-lilac-600 dark:text-lilac-300 mb-1">
+                    Agent node
                   </div>
                   <div className="font-semibold text-[14px] text-umber-900 dark:text-cloud-50">
                     classify_intent
@@ -146,8 +146,8 @@ export function CodeShowcaseSection() {
 
                 {/* Node 2 */}
                 <div className="w-full md:w-56 p-4 rounded-xl border border-amber-500/40 bg-amber-500/5 dark:bg-amber-500/10 shadow-xs text-left">
-                  <div className="text-[10px] font-mono uppercase text-amber-600 dark:text-amber-300 mb-1">
-                    ROUTER NODE
+                  <div className="text-[11px] font-medium text-amber-600 dark:text-amber-300 mb-1">
+                    Router node
                   </div>
                   <div className="font-semibold text-[14px] text-umber-900 dark:text-cloud-50">
                     evaluate_risk
@@ -163,8 +163,8 @@ export function CodeShowcaseSection() {
 
                 {/* Node 3 */}
                 <div className="w-full md:w-56 p-4 rounded-xl border border-rose-500/40 bg-rose-500/5 dark:bg-rose-500/10 shadow-xs text-left">
-                  <div className="text-[10px] font-mono uppercase text-rose-600 dark:text-rose-300 mb-1">
-                    HUMAN GATE
+                  <div className="text-[11px] font-medium text-rose-600 dark:text-rose-300 mb-1">
+                    Human gate
                   </div>
                   <div className="font-semibold text-[14px] text-umber-900 dark:text-cloud-50">
                     manager_gate

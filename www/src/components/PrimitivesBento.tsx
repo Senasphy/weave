@@ -104,8 +104,8 @@ export function PrimitivesBento() {
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         {/* Section Header */}
         <div className="max-w-3xl">
-          <div className="text-[12px] font-mono uppercase tracking-widest text-umber-500 dark:text-cloud-400 mb-3">
-            03 &bull; Building Blocks
+          <div className="text-[12px] font-medium text-umber-500 dark:text-cloud-400 mb-3">
+            03 &bull; Building blocks
           </div>
           <h2 className="font-display text-3xl sm:text-4xl lg:text-[46px] font-normal leading-[1.1] tracking-tight text-umber-900 dark:text-cloud-50">
             Four simple primitives.

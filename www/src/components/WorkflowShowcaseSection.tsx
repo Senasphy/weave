@@ -6,27 +6,27 @@ import { ArrowRight, Bot, GitBranch, ShieldAlert, Layers } from "lucide-react";
 const workflows = [
   {
     id: "triage",
-    pill: "Support & Triage",
+    pill: "Support & triage",
     color: "bg-lilac-400",
-    title: "Customer Support Triage & High-Value Refund Gate.",
+    title: "Customer support triage & high-value refund gate.",
     description:
       "A customer requests a $150.00 refund. Gemini 3.8 Flash extracts the dollar amount into typed JSON. A CEL router evaluates out.amount_usd > 100 and pauses execution at a human approval gate. The worker releases its cloud compute lease and safely sleeps until a manager signs off.",
     meta: "Primitives: Agent -> CEL Router -> Human Gate -> Stripe Tool",
   },
   {
     id: "research",
-    pill: "Parallel Synthesis",
+    pill: "Parallel synthesis",
     color: "bg-mid-brown dark:bg-cloud-300",
-    title: "Multi-Model Document Synthesis with Parallel Joins.",
+    title: "Multi-model document synthesis with parallel joins.",
     description:
       "Fan-out simultaneous queries across Google Gemini 3.8 Flash, Anthropic Sonnet 5.5, and private company embeddings. Collect independent outputs concurrently, evaluate consensus with a Join step, and enforce a strict $0.25 total cost cap.",
     meta: "Primitives: Parallel Fan-Out -> Gemini + Sonnet -> Join Reducer",
   },
   {
     id: "sre",
-    pill: "Automated Ops",
+    pill: "Automated ops",
     color: "bg-umber-800 dark:bg-cloud-100",
-    title: "Autonomous Incident Diagnostics with Hard Ceilings.",
+    title: "Autonomous incident diagnostics with hard ceilings.",
     description:
       "When a production service alerts, Weave invokes an agent with scoped kubectl and SQL tools. Hard ceilings on steps (15) and spend ($0.30) guarantee that autonomous exploration never enters recursive cost loops.",
     meta: "Primitives: Agent Loop -> Scoped Tools -> Budget Circuit Breaker",
@@ -60,7 +60,7 @@ export function WorkflowShowcaseSection() {
               <div>
                 <div className="flex items-center gap-2 mb-4">
                   <span className={`size-2.5 rounded-full ${wf.color}`} />
-                  <span className="font-mono text-[11px] uppercase tracking-wider text-charcoal dark:text-cloud-300 font-medium">
+                  <span className="text-[12px] text-charcoal dark:text-cloud-300 font-medium">
                     {wf.pill}
                   </span>
                 </div>
@@ -74,7 +74,7 @@ export function WorkflowShowcaseSection() {
                 </p>
               </div>
 
-              <div className="mt-6 pt-4 border-t border-cloud-200 dark:border-cloud-50/10 font-mono text-[11px] text-cloud-600 dark:text-cloud-400">
+              <div className="mt-6 pt-4 border-t border-cloud-200 dark:border-cloud-50/10 text-[12px] text-cloud-600 dark:text-cloud-400">
                 {wf.meta}
               </div>
             </div>

@@ -64,8 +64,8 @@ export function WhoUsesWeaveSection() {
       <div className="mx-auto max-w-[1240px] px-4 sm:px-6">
         {/* Header */}
         <div className="max-w-[680px]">
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-[11px] font-mono uppercase tracking-wider text-mid-brown dark:text-cloud-300 border border-cloud-300 dark:border-cloud-50/20 rounded-full mb-3">
-            Built for Real Teams
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-[12px] font-medium text-mid-brown dark:text-cloud-300 border border-cloud-300 dark:border-cloud-50/20 rounded-full mb-3">
+            Built for real teams
           </span>
           <h2 className="font-display text-[28px] sm:text-[38px] lg:text-[44px] leading-[1.1] tracking-[-0.025em] text-umber-800 dark:text-cloud-50">
             Who uses Weave, and why?
@@ -94,7 +94,7 @@ export function WhoUsesWeaveSection() {
                         {p.role}
                       </h3>
                     </div>
-                    <span className="text-[11px] font-mono px-2 py-0.5 border border-cloud-300 dark:border-cloud-50/20 text-mid-brown dark:text-cloud-300 rounded-[2px]">
+                    <span className="text-[11px] font-medium px-2 py-0.5 border border-cloud-300 dark:border-cloud-50/20 text-mid-brown dark:text-cloud-300 rounded-[2px]">
                       {p.badge}
                     </span>
                   </div>

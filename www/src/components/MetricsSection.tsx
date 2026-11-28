@@ -21,7 +21,7 @@ export function MetricsSection() {
           {/* Technical CAD Curve Figure */}
           <div className="border border-cloud-200 bg-cloud-100 p-4 sm:p-6 dark:border-cloud-50/15 dark:bg-umber-900 rounded-none">
             {/* Legend */}
-            <div className="flex flex-wrap items-center gap-3 sm:gap-6 font-mono text-[11px] text-mid-brown dark:text-cloud-300 pb-4 mb-4 border-b border-cloud-200 dark:border-cloud-50/10">
+            <div className="flex flex-wrap items-center gap-3 sm:gap-6 font-sans text-[12px] text-mid-brown dark:text-cloud-300 pb-4 mb-4 border-b border-cloud-200 dark:border-cloud-50/10">
               <div className="flex items-center gap-2">
                 <span className="size-2 rounded-full bg-umber-800 dark:bg-cloud-200" />
                 <span>Effort per Workflow (Drops)</span>
@@ -35,7 +35,7 @@ export function MetricsSection() {
             {/* SVG Plot */}
             <svg
               viewBox="0 0 500 240"
-              className="w-full h-auto overflow-visible font-mono text-[10px]"
+              className="w-full h-auto overflow-visible font-sans text-[10px]"
               aria-hidden="true"
             >
               {/* CAD Vertical Grid Lines */}

@@ -18,8 +18,8 @@ export function SocialProofTicker() {
   return (
     <section className="border-y border-umber-800/10 dark:border-cloud-100/10 bg-cloud-100/30 dark:bg-umber-950/30 py-6 overflow-hidden">
       <div className="mx-auto max-w-7xl px-6 lg:px-8 mb-3">
-        <p className="text-center text-[11px] font-mono uppercase tracking-widest text-umber-500 dark:text-cloud-400">
-          Built for Multi-Provider Reliability &bull; Built on Open Production Standards
+        <p className="text-center text-[12px] font-medium tracking-wide text-umber-500 dark:text-cloud-400">
+          Built for multi-provider reliability &bull; Built on open production standards
         </p>
       </div>
 
@@ -32,7 +32,7 @@ export function SocialProofTicker() {
             >
               <span className="size-1.5 rounded-full bg-lilac-500" />
               <span className="font-semibold">{item.name}</span>
-              <span className="text-umber-400 dark:text-cloud-500 font-mono text-[11px]">
+              <span className="text-umber-400 dark:text-cloud-500 text-[12px]">
                 {item.desc}
               </span>
             </div>

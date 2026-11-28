@@ -60,8 +60,8 @@ export function ComparisonLedger() {
       <div className="mx-auto max-w-[1240px] px-4 sm:px-6">
         {/* Header */}
         <div className="max-w-[780px]">
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 text-[12px] font-mono uppercase tracking-wider text-mid-brown dark:text-cloud-300 border border-cloud-300 dark:border-cloud-50/20 rounded-full mb-4">
-            Clear Advantages
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 text-[12px] font-medium text-mid-brown dark:text-cloud-300 border border-cloud-300 dark:border-cloud-50/20 rounded-full mb-4">
+            Clear advantages
           </span>
           <h2 className="font-display text-[32px] sm:text-[44px] lg:text-[52px] leading-[1.08] tracking-[-0.025em] text-umber-800 dark:text-cloud-50">
             How Weave compares to other solutions.
@@ -72,7 +72,7 @@ export function ComparisonLedger() {
         </div>
 
         {/* Mobile scroll hint */}
-        <p className="mt-6 text-[12px] font-mono uppercase tracking-wider text-mid-brown dark:text-cloud-400 sm:hidden flex items-center gap-1">
+        <p className="mt-6 text-[12px] font-medium text-mid-brown dark:text-cloud-400 sm:hidden flex items-center gap-1">
           <span>&larr; Swipe table horizontally &rarr;</span>
         </p>
 
@@ -80,7 +80,7 @@ export function ComparisonLedger() {
         <div className="mt-4 sm:mt-12 overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0">
           <div className="min-w-[800px] border border-cloud-200 dark:border-cloud-50/15 bg-cloud-100 dark:bg-umber-800">
             {/* Table Header */}
-            <div className="grid grid-cols-5 p-5 border-b border-cloud-200 dark:border-cloud-50/15 font-mono text-[12px] uppercase text-mid-brown dark:text-cloud-300 font-medium">
+            <div className="grid grid-cols-5 p-5 border-b border-cloud-200 dark:border-cloud-50/15 text-[12px] text-mid-brown dark:text-cloud-300 font-medium">
               <div className="col-span-1">Capability</div>
               <div className="col-span-1">Ad-Hoc Scripts</div>
               <div className="col-span-1">LangChain / CrewAI</div>

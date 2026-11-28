@@ -66,7 +66,7 @@ export function HeroSection() {
                     support_triage.json
                   </span>
                 </div>
-                <div className="flex items-center gap-2 font-mono text-[11px] text-mid-brown dark:text-cloud-400">
+                <div className="flex items-center gap-2 text-[12px] text-mid-brown dark:text-cloud-400">
                   <span className="size-1.5 rounded-full bg-status-live animate-pulse" />
                   <span>cloud lease active</span>
                 </div>
@@ -89,7 +89,7 @@ export function HeroSection() {
                       </div>
                     </div>
                   </div>
-                  <div className="flex items-center gap-1.5 text-xs font-mono text-mid-brown dark:text-cloud-400 shrink-0">
+                  <div className="flex items-center gap-1.5 text-xs text-mid-brown dark:text-cloud-400 shrink-0">
                     <Check className="size-3.5 text-status-live" />
                     <span className="hidden sm:inline">Passed</span>
                   </div>
@@ -135,14 +135,14 @@ export function HeroSection() {
                       <button
                         type="button"
                         onClick={() => setGateApproved(false)}
-                        className="flex items-center gap-1.5 text-xs font-mono text-mid-brown dark:text-cloud-400 hover:text-umber-800 dark:hover:text-cloud-200 transition-colors shrink-0 cursor-pointer"
+                        className="flex items-center gap-1.5 text-xs text-mid-brown dark:text-cloud-400 hover:text-umber-800 dark:hover:text-cloud-200 transition-colors shrink-0 cursor-pointer"
                         title="Reset step preview"
                       >
                         <Check className="size-3.5 text-status-live" />
                         <span className="hidden sm:inline">Approved</span>
                       </button>
                     ) : (
-                      <span className="text-[11px] font-mono text-amber-600 dark:text-amber-400 shrink-0 px-2 py-0.5 rounded bg-amber-500/10 border border-amber-500/20">
+                      <span className="text-[11px] font-medium text-amber-600 dark:text-amber-400 shrink-0 px-2 py-0.5 rounded bg-amber-500/10 border border-amber-500/20">
                         Paused
                       </span>
                     )}
@@ -193,14 +193,14 @@ export function HeroSection() {
                       </div>
                     </div>
                   </div>
-                  <div className="flex items-center gap-1.5 text-xs font-mono text-mid-brown dark:text-cloud-400 shrink-0">
+                  <div className="flex items-center gap-1.5 text-xs text-mid-brown dark:text-cloud-400 shrink-0">
                     {gateApproved ? (
                       <>
                         <Check className="size-3.5 text-status-live" />
                         <span className="hidden sm:inline">Executed</span>
                       </>
                     ) : (
-                      <span className="text-[11px] font-mono text-mid-brown dark:text-cloud-400">
+                      <span className="text-[11px] text-mid-brown dark:text-cloud-400">
                         Queued
                       </span>
                     )}
@@ -209,7 +209,7 @@ export function HeroSection() {
               </div>
 
               {/* Bottom Telemetry Bar */}
-              <div className="px-6 py-3.5 border-t border-cloud-200 dark:border-cloud-50/10 bg-cloud-100/50 dark:bg-umber-900/50 flex items-center justify-between text-xs font-mono text-mid-brown dark:text-cloud-400">
+              <div className="px-6 py-3.5 border-t border-cloud-200 dark:border-cloud-50/10 bg-cloud-100/50 dark:bg-umber-900/50 flex items-center justify-between text-xs text-mid-brown dark:text-cloud-400">
                 <div className="flex items-center gap-2">
                   <span className="text-cloud-400 dark:text-cloud-500">Spend:</span>
                   <span className="font-medium text-umber-800 dark:text-cloud-100">$0.013 / $0.50 cap</span>
@@ -227,10 +227,10 @@ export function HeroSection() {
           </div>
         </div>
 
-        {/* BUILT FOR PRODUCTION BAND (Multi-Provider Support) */}
+        {/* Multi-Provider Support */}
         <div className="mt-8 lg:mt-12 pt-6 border-t border-cloud-200 dark:border-cloud-50/10">
-          <span className="block font-mono text-[11px] font-normal uppercase tracking-[0.01em] text-cloud-500 dark:text-cloud-400 mb-3">
-            BUILT FOR MULTI-PROVIDER RELIABILITY
+          <span className="block text-[12px] font-medium text-cloud-500 dark:text-cloud-400 mb-3">
+            Built for multi-provider reliability
           </span>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
             {stackItems.map((item, idx) => (
@@ -241,7 +241,7 @@ export function HeroSection() {
                 <span className="font-display text-[13px] font-medium tracking-tight text-umber-800 dark:text-cloud-100">
                   {item.name}
                 </span>
-                <span className="font-mono text-[10px] text-cloud-500 dark:text-cloud-400">
+                <span className="text-[11px] text-cloud-500 dark:text-cloud-400">
                   {item.sub}
                 </span>
               </div>

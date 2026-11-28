@@ -19,7 +19,7 @@ export function Footer() {
 
           {/* Links: Architecture */}
           <div>
-            <div className="font-mono text-[11px] uppercase tracking-wider text-cloud-400 mb-4">
+            <div className="text-[12px] font-medium tracking-wide text-cloud-400 mb-4">
               Architecture
             </div>
             <ul className="space-y-2.5 text-[14px] text-cloud-300">
@@ -48,7 +48,7 @@ export function Footer() {
 
           {/* Links: Platform */}
           <div>
-            <div className="font-mono text-[11px] uppercase tracking-wider text-cloud-400 mb-4">
+            <div className="text-[12px] font-medium tracking-wide text-cloud-400 mb-4">
               Platform
             </div>
             <ul className="space-y-2.5 text-[14px] text-cloud-300">
@@ -72,8 +72,8 @@ export function Footer() {
 
           {/* Links: Developer Docs */}
           <div>
-            <div className="font-mono text-[11px] uppercase tracking-wider text-cloud-400 mb-4">
-              Developer Docs
+            <div className="text-[12px] font-medium tracking-wide text-cloud-400 mb-4">
+              Developer docs
             </div>
             <ul className="space-y-2.5 text-[14px] text-cloud-300">
               <li>
@@ -96,7 +96,7 @@ export function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-14 pt-8 border-t border-cloud-900 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-[12px] text-cloud-500">
+        <div className="mt-14 pt-8 border-t border-cloud-900 flex flex-col sm:flex-row items-center justify-between gap-4 text-[12px] text-cloud-500">
           <div>&copy; {new Date().getFullYear()} Weave Systems. Apache 2.0 Open Source.</div>
         </div>
       </div>

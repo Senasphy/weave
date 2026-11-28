@@ -53,14 +53,14 @@ export function GovernanceSection() {
               </div>
 
               {/* Right Column: Architectural CAD Grid with Security Telemetry */}
-              <div className="border border-cloud-900 bg-cloud-950 p-6 relative font-mono text-[11px] text-cloud-50">
+              <div className="border border-cloud-900 bg-cloud-950 p-6 relative text-[12px] text-cloud-50">
                 {/* CAD Grid Lines */}
                 <div className="absolute inset-0 cad-grid opacity-25 pointer-events-none" />
 
                 <div className="relative space-y-4">
                   <div className="border-b border-cloud-900 pb-3 flex justify-between text-cloud-300 font-medium">
-                    <span>SAFETY SYSTEM</span>
-                    <span className="text-cloud-200">STATUS: ENFORCING</span>
+                    <span>Safety system</span>
+                    <span className="text-cloud-200">Status: Enforcing</span>
                   </div>
 
                   <div className="border border-cloud-900 p-3 bg-cloud-900/40 text-cloud-300 space-y-1">
