@@ -66,9 +66,11 @@ const config: Config = {
           "sans-serif",
         ],
         mono: [
-          '"JetBrains Mono"',
           "ui-monospace",
           "SFMono-Regular",
+          "Menlo",
+          "Monaco",
+          "Consolas",
           "monospace",
         ],
       },
