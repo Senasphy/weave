@@ -56,7 +56,7 @@ export function HeroSection() {
             <div className="rounded-xl border border-cloud-200 dark:border-cloud-50/15 bg-cloud-50 dark:bg-umber-800/90 shadow-xl overflow-hidden">
               {/* Window Header */}
               <div className="flex items-center justify-between px-6 py-3.5 border-b border-cloud-200 dark:border-cloud-50/10 bg-cloud-100/50 dark:bg-umber-900/50 text-xs">
-                <div className="flex items-center gap-2.5 font-mono text-mid-brown dark:text-cloud-300">
+                <div className="flex items-center gap-2.5 text-mid-brown dark:text-cloud-300">
                   <span className="flex gap-1.5">
                     <span className="size-2 rounded-full bg-cloud-300 dark:bg-cloud-50/20" />
                     <span className="size-2 rounded-full bg-cloud-300 dark:bg-cloud-50/20" />
@@ -81,7 +81,7 @@ export function HeroSection() {
                       <Bot className="size-4.5" />
                     </div>
                     <div className="min-w-0">
-                      <div className="font-mono text-[13px] font-semibold text-umber-800 dark:text-cloud-100">
+                      <div className="text-[13px] font-semibold text-umber-800 dark:text-cloud-100">
                         1. extract_ticket
                       </div>
                       <div className="text-[12.5px] text-mid-brown dark:text-cloud-300 mt-0.5 truncate">
@@ -120,7 +120,7 @@ export function HeroSection() {
                         <ShieldCheck className="size-4.5" />
                       </div>
                       <div className="min-w-0">
-                        <div className="font-mono text-[13px] font-semibold text-umber-800 dark:text-cloud-100">
+                        <div className="text-[13px] font-semibold text-umber-800 dark:text-cloud-100">
                           2. manager_approval_gate
                         </div>
                         <div className="text-[12.5px] text-mid-brown dark:text-cloud-300 mt-0.5">
@@ -183,7 +183,7 @@ export function HeroSection() {
                       <CornerDownRight className="size-4.5" />
                     </div>
                     <div className="min-w-0">
-                      <div className="font-mono text-[13px] font-semibold text-umber-800 dark:text-cloud-100">
+                      <div className="text-[13px] font-semibold text-umber-800 dark:text-cloud-100">
                         3. stripe_refund_tool
                       </div>
                       <div className="text-[12.5px] text-mid-brown dark:text-cloud-300 mt-0.5 truncate">

@@ -65,7 +65,7 @@ export function ThesisSection() {
                 style={{ clipPath: "polygon(0 0, 72% 0, 84% 100%, 0 100%)" }}
               >
                 <div className="flex items-center gap-2.5 font-display text-[15px] font-medium tracking-[-0.01em] text-umber-800 dark:text-cloud-50">
-                  <span className="flex size-[18px] shrink-0 items-center justify-center border-[0.75px] border-current text-[9px] leading-none font-mono tabular-nums">
+                  <span className="flex size-[18px] shrink-0 items-center justify-center border-[0.75px] border-current text-[9px] leading-none tabular-nums">
                     {card.num}
                   </span>
                   <span>{card.folderTitle}</span>

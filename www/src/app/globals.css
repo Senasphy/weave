@@ -55,6 +55,13 @@ body {
   color: var(--color-umber-800);
 }
 
+code,
+pre,
+kbd,
+samp {
+  font-family: inherit;
+}
+
 .dark body {
   background-color: var(--color-umber-900);
   color: var(--color-cloud-50);
