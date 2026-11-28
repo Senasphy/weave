@@ -47,12 +47,6 @@ export function FinalCtaSection() {
               <span>GitHub</span>
             </a>
           </div>
-
-          {/* Quick CLI command */}
-          <div className="mt-8 flex items-center gap-2 font-mono text-[12px] text-cloud-600 dark:text-cloud-400">
-            <span className="text-cloud-400 dark:text-cloud-600">$</span>
-            <code>go run ./cmd/weave run examples/support_triage.json</code>
-          </div>
         </div>
       </div>
     </section>
