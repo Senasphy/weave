@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { ArrowRight, Bot, ShieldCheck, Check, CornerDownRight } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 
 const stackItems = [
   { name: "Google Gemini 3.8", sub: "Flash & Pro Reasoning" },
@@ -34,7 +34,7 @@ export function HeroSection() {
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <a
                 href="https://weave-orchestrator-main.vercel.app"
-                className="inline-flex h-10 items-center justify-center gap-1.5 rounded-md bg-umber-800 px-5 text-[13px] font-medium text-cloud-50 hover:bg-umber-700 dark:bg-cloud-100 dark:text-umber-900 dark:hover:bg-cloud-50 transition-colors shadow-sm"
+                className="inline-flex h-10 items-center justify-center gap-1.5 rounded-[4px] bg-umber-800 px-5 text-[13px] font-medium text-cloud-50 hover:bg-umber-700 dark:bg-cloud-100 dark:text-umber-900 dark:hover:bg-cloud-50 transition-colors"
               >
                 <span>Launch Studio</span>
                 <ArrowRight className="size-3.5" />
@@ -44,183 +44,185 @@ export function HeroSection() {
                 href="https://weave-documentation.vercel.app"
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex h-10 items-center justify-center rounded-md border border-cloud-300 bg-transparent px-5 text-[13px] font-medium text-umber-800 hover:bg-cloud-100/60 dark:border-cloud-50/20 dark:text-cloud-200 dark:hover:bg-cloud-50/5 transition-colors"
+                className="inline-flex h-10 items-center justify-center rounded-[4px] border border-cloud-300 bg-transparent px-5 text-[13px] font-medium text-umber-800 hover:bg-cloud-100/60 dark:border-cloud-50/20 dark:text-cloud-200 dark:hover:bg-cloud-50/5 transition-colors"
               >
                 Documentation
               </a>
             </div>
           </div>
 
-          {/* Right Preview Card - Clean & Spacious */}
+          {/* Right Architectural Workflow Dossier */}
           <div className="lg:col-span-7">
-            <div className="rounded-xl border border-cloud-200 dark:border-cloud-50/15 bg-cloud-50 dark:bg-umber-800/90 shadow-xl overflow-hidden">
-              {/* Window Header */}
-              <div className="flex items-center justify-between px-6 py-3.5 border-b border-cloud-200 dark:border-cloud-50/10 bg-cloud-100/50 dark:bg-umber-900/50 text-xs">
-                <div className="flex items-center gap-2.5 text-mid-brown dark:text-cloud-300">
-                  <span className="flex gap-1.5">
-                    <span className="size-2 rounded-full bg-cloud-300 dark:bg-cloud-50/20" />
-                    <span className="size-2 rounded-full bg-cloud-300 dark:bg-cloud-50/20" />
-                    <span className="size-2 rounded-full bg-cloud-300 dark:bg-cloud-50/20" />
-                  </span>
-                  <span className="ml-1.5 font-medium text-umber-800 dark:text-cloud-100">
+            <div className="border border-cloud-200 dark:border-cloud-50/15 bg-cloud-100/70 dark:bg-umber-800/80">
+              {/* Top Specification Bar */}
+              <div className="flex items-center justify-between px-5 py-3 border-b border-cloud-200 dark:border-cloud-50/15 bg-cloud-50 dark:bg-umber-900 text-[12px]">
+                <div className="flex items-center gap-3">
+                  <span className="font-medium text-umber-800 dark:text-cloud-100">
                     support_triage.json
                   </span>
+                  <span className="text-cloud-400 dark:text-cloud-500">/</span>
+                  <span className="text-mid-brown dark:text-cloud-300">
+                    run_8412
+                  </span>
                 </div>
-                <div className="flex items-center gap-2 text-[12px] text-mid-brown dark:text-cloud-400">
-                  <span className="size-1.5 rounded-full bg-status-live animate-pulse" />
-                  <span>cloud lease active</span>
+                <div className="text-[11px] font-medium text-mid-brown dark:text-cloud-300 border border-cloud-200 dark:border-cloud-50/15 px-2 py-0.5 rounded-[2px] bg-cloud-100/60 dark:bg-umber-800">
+                  {gateApproved ? "Resumed" : "Awaiting Gate"}
                 </div>
               </div>
 
-              {/* Connected Steps */}
-              <div className="p-6 sm:p-7 space-y-4">
-                {/* Step 1: Extract Ticket */}
-                <div className="rounded-lg border border-cloud-200 dark:border-cloud-50/10 bg-cloud-100/30 dark:bg-umber-900/40 p-4 sm:p-5 flex items-center justify-between gap-4">
-                  <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
-                    <div className="size-9 rounded-md bg-cloud-200/60 dark:bg-cloud-50/10 flex items-center justify-center text-umber-800 dark:text-cloud-100 shrink-0">
-                      <Bot className="size-4.5" />
-                    </div>
-                    <div className="min-w-0">
-                      <div className="text-[13px] font-semibold text-umber-800 dark:text-cloud-100">
-                        1. extract_ticket
-                      </div>
-                      <div className="text-[12.5px] text-mid-brown dark:text-cloud-300 mt-0.5 truncate">
-                        Gemini 3.8 Flash parsed refund amount ($150.00)
-                      </div>
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-1.5 text-xs text-mid-brown dark:text-cloud-400 shrink-0">
-                    <Check className="size-3.5 text-status-live" />
-                    <span className="hidden sm:inline">Passed</span>
-                  </div>
-                </div>
+              {/* CAD Grid Execution Canvas */}
+              <div className="relative p-5 sm:p-6">
+                <div className="absolute inset-0 cad-grid opacity-30 pointer-events-none" />
 
-                {/* Vertical Connector */}
-                <div className="flex justify-center -my-2">
-                  <div className="w-px h-3.5 bg-cloud-300/70 dark:bg-cloud-50/15" />
-                </div>
-
-                {/* Step 2: Human Review Gate */}
-                <div
-                  className={`rounded-lg border transition-all p-4 sm:p-5 ${
-                    gateApproved
-                      ? "border-cloud-200 dark:border-cloud-50/10 bg-cloud-100/30 dark:bg-umber-900/40"
-                      : "border-amber-500/40 bg-amber-500/[0.04] dark:bg-amber-500/[0.06] shadow-sm"
-                  }`}
-                >
-                  <div className="flex items-start justify-between gap-4">
-                    <div className="flex items-start gap-3.5 sm:gap-4 min-w-0">
-                      <div
-                        className={`size-9 rounded-md flex items-center justify-center shrink-0 transition-colors ${
-                          gateApproved
-                            ? "bg-cloud-200/60 dark:bg-cloud-50/10 text-umber-800 dark:text-cloud-100"
-                            : "bg-amber-500/15 text-amber-600 dark:text-amber-400"
-                        }`}
-                      >
-                        <ShieldCheck className="size-4.5" />
-                      </div>
+                <div className="relative space-y-0">
+                  {/* Step 01 */}
+                  <div className="border border-cloud-200 dark:border-cloud-50/15 bg-cloud-50 dark:bg-umber-900 p-4 flex items-center justify-between gap-4">
+                    <div className="flex items-start gap-3 min-w-0">
+                      <span className="flex size-6 shrink-0 items-center justify-center border border-cloud-300 dark:border-cloud-50/25 text-[10px] font-medium text-umber-800 dark:text-cloud-100 tabular-nums mt-0.5">
+                        01
+                      </span>
                       <div className="min-w-0">
-                        <div className="text-[13px] font-semibold text-umber-800 dark:text-cloud-100">
-                          2. manager_approval_gate
+                        <div className="flex items-center gap-2">
+                          <span className="text-[13px] font-medium text-umber-800 dark:text-cloud-50">
+                            extract_ticket
+                          </span>
+                          <span className="text-[11px] text-mid-brown dark:text-cloud-400 border border-cloud-200 dark:border-cloud-50/15 px-1.5 py-0.5 rounded-[2px]">
+                            Agent
+                          </span>
                         </div>
-                        <div className="text-[12.5px] text-mid-brown dark:text-cloud-300 mt-0.5">
+                        <div className="text-[12.5px] text-mid-brown dark:text-cloud-300 mt-1 truncate">
+                          Gemini 3.8 Flash &middot; parsed amount_usd: 150.00
+                        </div>
+                      </div>
+                    </div>
+                    <span className="text-[11px] font-medium text-mid-brown dark:text-cloud-300 shrink-0">
+                      Checkpointed
+                    </span>
+                  </div>
+
+                  {/* Connector */}
+                  <div className="flex items-center justify-between px-7 h-6">
+                    <div className="w-px h-full bg-cloud-300 dark:bg-cloud-50/20" />
+                    <span className="text-[11px] text-mid-brown dark:text-cloud-400 bg-cloud-100/90 dark:bg-umber-800/90 px-2 py-0.5 border border-cloud-200 dark:border-cloud-50/15 rounded-[2px]">
+                      CEL: out.amount_usd &gt; 100
+                    </span>
+                  </div>
+
+                  {/* Step 02: Human Gate */}
+                  <div
+                    className={`border p-4 transition-colors ${
+                      gateApproved
+                        ? "border-cloud-200 dark:border-cloud-50/15 bg-cloud-50 dark:bg-umber-900"
+                        : "border-umber-800/40 dark:border-lilac-400/50 bg-cloud-50 dark:bg-umber-900"
+                    }`}
+                  >
+                    <div className="flex items-start justify-between gap-4">
+                      <div className="flex items-start gap-3 min-w-0">
+                        <span
+                          className={`flex size-6 shrink-0 items-center justify-center border text-[10px] font-medium tabular-nums mt-0.5 ${
+                            gateApproved
+                              ? "border-cloud-300 dark:border-cloud-50/25 text-umber-800 dark:text-cloud-100"
+                              : "border-umber-800 dark:border-lilac-400 bg-umber-800 dark:bg-lilac-400 text-cloud-50 dark:text-umber-900"
+                          }`}
+                        >
+                          02
+                        </span>
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-2">
+                            <span className="text-[13px] font-medium text-umber-800 dark:text-cloud-50">
+                              manager_approval_gate
+                            </span>
+                            <span className="text-[11px] text-mid-brown dark:text-cloud-400 border border-cloud-200 dark:border-cloud-50/15 px-1.5 py-0.5 rounded-[2px]">
+                              Human Gate
+                            </span>
+                          </div>
+                          <div className="text-[12.5px] text-mid-brown dark:text-cloud-300 mt-1">
+                            {gateApproved
+                              ? "Signed off by manager. Thread resumed from checkpoint."
+                              : "Execution paused. Compute lease released while awaiting sign-off."}
+                          </div>
+                        </div>
+                      </div>
+
+                      {gateApproved && (
+                        <button
+                          type="button"
+                          onClick={() => setGateApproved(false)}
+                          className="text-[11px] font-medium text-mid-brown dark:text-cloud-300 hover:text-umber-800 dark:hover:text-cloud-50 border border-cloud-200 dark:border-cloud-50/15 px-2 py-0.5 rounded-[2px] shrink-0 cursor-pointer"
+                        >
+                          Reset
+                        </button>
+                      )}
+                    </div>
+
+                    {!gateApproved && (
+                      <div className="mt-3.5 pt-3 border-t border-cloud-200 dark:border-cloud-50/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <span className="text-[11.5px] text-mid-brown dark:text-cloud-400">
+                          0ms idle compute billed
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => setGateApproved(true)}
+                          className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-[4px] bg-umber-800 dark:bg-cloud-100 text-cloud-50 dark:text-umber-900 text-[12px] font-medium hover:bg-umber-700 dark:hover:bg-cloud-50 transition-colors cursor-pointer shrink-0"
+                        >
+                          <Check className="size-3.5" />
+                          <span>Approve $150 Refund</span>
+                        </button>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Connector */}
+                  <div className="px-7 h-5">
+                    <div className="w-px h-full bg-cloud-300 dark:bg-cloud-50/20" />
+                  </div>
+
+                  {/* Step 03 */}
+                  <div
+                    className={`border border-cloud-200 dark:border-cloud-50/15 bg-cloud-50 dark:bg-umber-900 p-4 flex items-center justify-between gap-4 transition-opacity ${
+                      gateApproved ? "opacity-100" : "opacity-55"
+                    }`}
+                  >
+                    <div className="flex items-start gap-3 min-w-0">
+                      <span className="flex size-6 shrink-0 items-center justify-center border border-cloud-300 dark:border-cloud-50/25 text-[10px] font-medium text-umber-800 dark:text-cloud-100 tabular-nums mt-0.5">
+                        03
+                      </span>
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-2">
+                          <span className="text-[13px] font-medium text-umber-800 dark:text-cloud-50">
+                            stripe_refund_tool
+                          </span>
+                          <span className="text-[11px] text-mid-brown dark:text-cloud-400 border border-cloud-200 dark:border-cloud-50/15 px-1.5 py-0.5 rounded-[2px]">
+                            Tool
+                          </span>
+                        </div>
+                        <div className="text-[12.5px] text-mid-brown dark:text-cloud-300 mt-1 truncate">
                           {gateApproved
-                            ? "Approved by Manager • Thread resumed safely"
-                            : "Policy triggered: refunds > $100 require sign-off"}
+                            ? "Refund $150.00 executed (ch_3N8x7)"
+                            : "Queued behind manager_approval_gate"}
                         </div>
                       </div>
                     </div>
-
-                    {gateApproved ? (
-                      <button
-                        type="button"
-                        onClick={() => setGateApproved(false)}
-                        className="flex items-center gap-1.5 text-xs text-mid-brown dark:text-cloud-400 hover:text-umber-800 dark:hover:text-cloud-200 transition-colors shrink-0 cursor-pointer"
-                        title="Reset step preview"
-                      >
-                        <Check className="size-3.5 text-status-live" />
-                        <span className="hidden sm:inline">Approved</span>
-                      </button>
-                    ) : (
-                      <span className="text-[11px] font-medium text-amber-600 dark:text-amber-400 shrink-0 px-2 py-0.5 rounded bg-amber-500/10 border border-amber-500/20">
-                        Paused
-                      </span>
-                    )}
-                  </div>
-
-                  {!gateApproved && (
-                    <div className="mt-4 pt-3.5 border-t border-amber-500/20 dark:border-amber-500/15 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                      <span className="text-xs text-mid-brown dark:text-cloud-300">
-                        Zero compute billed while awaiting decision
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() => setGateApproved(true)}
-                        className="inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-md bg-umber-800 dark:bg-cloud-100 text-cloud-50 dark:text-umber-900 text-xs font-medium hover:opacity-90 transition-opacity cursor-pointer shadow-sm shrink-0"
-                      >
-                        <Check className="size-3.5" />
-                        <span>Approve $150 Refund</span>
-                      </button>
-                    </div>
-                  )}
-                </div>
-
-                {/* Vertical Connector */}
-                <div className="flex justify-center -my-2">
-                  <div className="w-px h-3.5 bg-cloud-300/70 dark:bg-cloud-50/15" />
-                </div>
-
-                {/* Step 3: Execute Action */}
-                <div
-                  className={`rounded-lg border transition-all p-4 sm:p-5 flex items-center justify-between gap-4 ${
-                    gateApproved
-                      ? "border-cloud-200 dark:border-cloud-50/10 bg-cloud-100/30 dark:bg-umber-900/40 opacity-100"
-                      : "border-cloud-200/60 dark:border-cloud-50/5 bg-cloud-100/10 dark:bg-umber-900/10 opacity-50"
-                  }`}
-                >
-                  <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
-                    <div className="size-9 rounded-md bg-cloud-200/60 dark:bg-cloud-50/10 flex items-center justify-center text-umber-800 dark:text-cloud-100 shrink-0">
-                      <CornerDownRight className="size-4.5" />
-                    </div>
-                    <div className="min-w-0">
-                      <div className="text-[13px] font-semibold text-umber-800 dark:text-cloud-100">
-                        3. stripe_refund_tool
-                      </div>
-                      <div className="text-[12.5px] text-mid-brown dark:text-cloud-300 mt-0.5 truncate">
-                        {gateApproved
-                          ? "Refund of $150.00 executed • charge_id: ch_3N8x7..."
-                          : "Waiting for upstream gate sign-off"}
-                      </div>
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-1.5 text-xs text-mid-brown dark:text-cloud-400 shrink-0">
-                    {gateApproved ? (
-                      <>
-                        <Check className="size-3.5 text-status-live" />
-                        <span className="hidden sm:inline">Executed</span>
-                      </>
-                    ) : (
-                      <span className="text-[11px] text-mid-brown dark:text-cloud-400">
-                        Queued
-                      </span>
-                    )}
+                    <span className="text-[11px] font-medium text-mid-brown dark:text-cloud-300 shrink-0">
+                      {gateApproved ? "Executed" : "Queued"}
+                    </span>
                   </div>
                 </div>
               </div>
 
-              {/* Bottom Telemetry Bar */}
-              <div className="px-6 py-3.5 border-t border-cloud-200 dark:border-cloud-50/10 bg-cloud-100/50 dark:bg-umber-900/50 flex items-center justify-between text-xs text-mid-brown dark:text-cloud-400">
-                <div className="flex items-center gap-2">
-                  <span className="text-cloud-400 dark:text-cloud-500">Spend:</span>
-                  <span className="font-medium text-umber-800 dark:text-cloud-100">$0.013 / $0.50 cap</span>
+              {/* Bottom Telemetry Strip */}
+              <div className="px-5 py-3 border-t border-cloud-200 dark:border-cloud-50/15 bg-cloud-50 dark:bg-umber-900 flex flex-wrap items-center justify-between gap-3 text-[12px] text-mid-brown dark:text-cloud-400">
+                <div className="flex items-center gap-1.5">
+                  <span>Spend:</span>
+                  <span className="font-medium text-umber-800 dark:text-cloud-100 tabular-nums">$0.013 / $0.50 cap</span>
                 </div>
-                <div className="hidden sm:flex items-center gap-2">
-                  <span className="text-cloud-400 dark:text-cloud-500">Latency:</span>
-                  <span className="text-umber-800 dark:text-cloud-100">1.2s</span>
+                <div className="hidden sm:flex items-center gap-1.5">
+                  <span>Latency:</span>
+                  <span className="font-medium text-umber-800 dark:text-cloud-100 tabular-nums">1.2s</span>
                 </div>
-                <div className="flex items-center gap-2">
-                  <span className="text-cloud-400 dark:text-cloud-500">State:</span>
-                  <span className="text-umber-800 dark:text-cloud-100">Postgres checkpoint</span>
+                <div className="flex items-center gap-1.5">
+                  <span>Store:</span>
+                  <span className="font-medium text-umber-800 dark:text-cloud-100">Postgres checkpoint</span>
                 </div>
               </div>
             </div>

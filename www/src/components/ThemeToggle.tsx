@@ -2,7 +2,6 @@
 
 import React, { useEffect, useState } from "react";
 import { useTheme } from "next-themes";
-import { Sun, Moon } from "lucide-react";
 
 export function ThemeToggle() {
   const [mounted, setMounted] = useState(false);
@@ -14,24 +13,42 @@ export function ThemeToggle() {
 
   if (!mounted) {
     return (
-      <div className="size-8 rounded-full border border-umber-800/10 dark:border-cloud-100/10" />
+      <div className="h-9 w-[104px] rounded-[4px] border border-cloud-200 dark:border-cloud-50/15 bg-cloud-100/50 dark:bg-umber-800/50" />
     );
   }
 
   const isDark = resolvedTheme === "dark";
 
   return (
-    <button
-      type="button"
-      onClick={() => setTheme(isDark ? "light" : "dark")}
-      className="inline-flex size-8 items-center justify-center rounded-full border border-umber-800/15 dark:border-cloud-100/15 text-umber-700 hover:text-umber-900 dark:text-cloud-200 dark:hover:text-cloud-50 hover:bg-umber-800/5 dark:hover:bg-cloud-50/5 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-lilac-500"
-      aria-label="Toggle theme"
+    <div
+      role="group"
+      aria-label="Theme"
+      className="inline-flex h-9 items-center rounded-[4px] border border-cloud-300/80 dark:border-cloud-50/15 bg-cloud-100/70 dark:bg-umber-800/80 p-0.5 text-[12px] font-medium"
     >
-      {isDark ? (
-        <Sun className="size-3.5" />
-      ) : (
-        <Moon className="size-3.5" />
-      )}
-    </button>
+      <button
+        type="button"
+        onClick={() => setTheme("light")}
+        aria-pressed={!isDark}
+        className={`h-full px-2.5 rounded-[2px] transition-colors cursor-pointer ${
+          !isDark
+            ? "bg-umber-800 text-cloud-50"
+            : "text-cloud-300 hover:text-cloud-50"
+        }`}
+      >
+        Light
+      </button>
+      <button
+        type="button"
+        onClick={() => setTheme("dark")}
+        aria-pressed={isDark}
+        className={`h-full px-2.5 rounded-[2px] transition-colors cursor-pointer ${
+          isDark
+            ? "bg-cloud-100 text-umber-900"
+            : "text-mid-brown hover:text-umber-800"
+        }`}
+      >
+        Dark
+      </button>
+    </div>
   );
 }
