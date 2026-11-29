@@ -3,3 +3,6 @@ packages:
 allowBuilds:
   sharp: true
   unrs-resolver: true
+minimumReleaseAgeExclude:
+  - '@img/sharp-webcontainers-wasm32@0.35.6'
+  - '@img/sharp-win32-x64@0.35.6'

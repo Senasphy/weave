@@ -49,7 +49,7 @@ export function EndpointCard({
   const parts = path.split(/(\{[^}]+\})/g);
 
   return (
-    <div className="my-3 overflow-hidden rounded-lg border border-border">
+    <div className="my-3 overflow-hidden rounded-[8px] border border-border">
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}

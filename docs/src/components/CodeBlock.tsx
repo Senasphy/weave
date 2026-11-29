@@ -73,7 +73,7 @@ export function CodeBlock({
   return (
     <div
       className={cn(
-        "my-5 overflow-hidden rounded-xl border border-border bg-card shadow-sm",
+        "my-5 overflow-hidden rounded-[8px] border border-border bg-card",
         className
       )}
     >

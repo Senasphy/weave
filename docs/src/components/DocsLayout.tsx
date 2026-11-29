@@ -114,7 +114,7 @@ export function DocsLayout({
                 {previousPage ? (
                   <Link
                     href={previousPage.href}
-                    className="group rounded-xl border border-border bg-card p-4 transition-colors hover:border-foreground/20 hover:bg-accent/50"
+                    className="group rounded-[8px] border border-border bg-card p-4 transition-colors hover:border-foreground/25 hover:bg-accent/50"
                   >
                     <div className="text-[11px] font-medium text-muted-foreground uppercase tracking-wider">Previous</div>
                     <div className="mt-1 text-sm font-medium text-foreground group-hover:text-foreground transition-colors">
@@ -127,7 +127,7 @@ export function DocsLayout({
                 {nextPage && (
                   <Link
                     href={nextPage.href}
-                    className="group rounded-xl border border-border bg-card p-4 text-right transition-colors hover:border-foreground/20 hover:bg-accent/50"
+                    className="group rounded-[8px] border border-border bg-card p-4 text-right transition-colors hover:border-foreground/25 hover:bg-accent/50"
                   >
                     <div className="text-[11px] font-medium text-muted-foreground uppercase tracking-wider">Next</div>
                     <div className="mt-1 text-sm font-medium text-foreground group-hover:text-foreground transition-colors">

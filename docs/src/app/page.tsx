@@ -63,39 +63,22 @@ export default function DocsHomePage() {
     >
       {/* Hero Banner */}
       <section id="overview" className="scroll-mt-28">
-        <div className="relative mb-10 overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
-          {/* Subtle atmospheric ambient glow & perspective grid */}
+        <div className="relative mb-10 overflow-hidden rounded-[8px] border border-border bg-card">
+          {/* Subtle CAD grid & warm lilac ambient accent matching landing page */}
           <div className="pointer-events-none absolute inset-0 overflow-hidden">
-            {/* Top-right ambient radial glow */}
+            <div className="absolute inset-0 cad-grid opacity-45 dark:opacity-35" />
+
+            {/* Top-right warm lilac ambient glow */}
             <div
-              className="absolute -right-20 -top-20 h-[380px] w-[380px] rounded-full opacity-40 blur-3xl dark:opacity-25"
+              className="absolute -right-24 -top-24 h-[360px] w-[360px] rounded-full opacity-35 blur-3xl dark:opacity-20"
               style={{
                 background:
-                  "radial-gradient(circle, rgba(99, 102, 241, 0.5) 0%, rgba(168, 85, 247, 0.25) 50%, transparent 70%)",
+                  "radial-gradient(circle, rgba(163, 146, 243, 0.38) 0%, rgba(189, 180, 248, 0.16) 50%, transparent 72%)",
               }}
             />
 
-            {/* Fine architectural technical grid */}
-            <svg
-              className="absolute right-0 top-0 h-full w-full opacity-[0.06] dark:opacity-[0.14]"
-              xmlns="http://www.w3.org/2000/svg"
-              width="100%"
-              height="100%"
-            >
-              <defs>
-                <pattern id="heroGrid" width="32" height="32" patternUnits="userSpaceOnUse">
-                  <path d="M 32 0 L 0 0 0 32" fill="none" stroke="currentColor" strokeWidth="1" />
-                </pattern>
-                <linearGradient id="fadeMask" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0%" stopColor="black" stopOpacity="0" />
-                  <stop offset="60%" stopColor="black" stopOpacity="1" />
-                </linearGradient>
-              </defs>
-              <rect width="100%" height="100%" fill="url(#heroGrid)" mask="url(#fadeMask)" />
-            </svg>
-
             {/* Subtle technical brand mark watermark */}
-            <div className="absolute -right-4 top-1/2 -translate-y-1/2 hidden md:block opacity-[0.06] dark:opacity-[0.12] pointer-events-none select-none">
+            <div className="absolute -right-4 top-1/2 -translate-y-1/2 hidden md:block opacity-[0.05] dark:opacity-[0.10] pointer-events-none select-none">
               <WeaveLogo variant="mark" className="h-64 w-auto" />
             </div>
           </div>
@@ -115,14 +98,14 @@ export default function DocsHomePage() {
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <Link
                 href="/getting-started"
-                className="inline-flex h-9 items-center justify-center gap-2 rounded-md !bg-foreground !text-background px-4 text-xs font-semibold shadow-sm transition-opacity hover:opacity-90 !no-underline"
+                className="inline-flex h-9 items-center justify-center gap-2 rounded-[4px] !bg-primary !text-primary-foreground px-4 text-xs font-medium transition-opacity hover:opacity-90 !no-underline"
               >
                 Get started
-                <ArrowRight className="h-3.5 w-3.5 !text-background" />
+                <ArrowRight className="h-3.5 w-3.5 !text-primary-foreground" />
               </Link>
               <Link
                 href="/visual-editor"
-                className="inline-flex h-9 items-center justify-center rounded-md border border-border bg-card px-4 text-xs font-medium !text-foreground !no-underline transition-colors hover:bg-accent hover:!text-accent-foreground"
+                className="inline-flex h-9 items-center justify-center rounded-[4px] border border-border bg-background/80 px-4 text-xs font-medium !text-foreground !no-underline transition-colors hover:bg-accent hover:!text-accent-foreground"
               >
                 Visual editor guide
               </Link>
@@ -181,21 +164,41 @@ export default function DocsHomePage() {
         </p>
 
         <div className="mt-4 mb-6 grid gap-2.5 sm:grid-cols-4 text-xs">
-          <div className="rounded-lg border border-border p-3 bg-card">
-            <span className="font-semibold text-foreground">1. AI Classifier</span>
-            <p className="mt-1 text-muted-foreground">Reads the incoming ticket and extracts the refund amount into structured JSON.</p>
+          <div className="rounded-[8px] border border-border p-3.5 bg-card">
+            <div className="flex items-center gap-2">
+              <span className="inline-flex size-5 items-center justify-center border border-border text-[10px] font-medium text-muted-foreground tabular-nums">
+                01
+              </span>
+              <span className="font-semibold text-foreground">AI Classifier</span>
+            </div>
+            <p className="mt-1.5 text-muted-foreground">Reads the incoming ticket and extracts the refund amount into structured JSON.</p>
           </div>
-          <div className="rounded-lg border border-border p-3 bg-card">
-            <span className="font-semibold text-foreground">2. Router Rule</span>
-            <p className="mt-1 text-muted-foreground">Checks if refund &gt; $100. If yes, sends to human approval. Otherwise, auto-refunds.</p>
+          <div className="rounded-[8px] border border-border p-3.5 bg-card">
+            <div className="flex items-center gap-2">
+              <span className="inline-flex size-5 items-center justify-center border border-border text-[10px] font-medium text-muted-foreground tabular-nums">
+                02
+              </span>
+              <span className="font-semibold text-foreground">Router Rule</span>
+            </div>
+            <p className="mt-1.5 text-muted-foreground">Checks if refund &gt; $100. If yes, sends to human approval. Otherwise, auto-refunds.</p>
           </div>
-          <div className="rounded-lg border border-border p-3 bg-card">
-            <span className="font-semibold text-foreground">3. Human Review</span>
-            <p className="mt-1 text-muted-foreground">Pauses the flow and notifies a manager to approve, reject, or edit the amount.</p>
+          <div className="rounded-[8px] border border-border p-3.5 bg-card">
+            <div className="flex items-center gap-2">
+              <span className="inline-flex size-5 items-center justify-center border border-border text-[10px] font-medium text-muted-foreground tabular-nums">
+                03
+              </span>
+              <span className="font-semibold text-foreground">Human Review</span>
+            </div>
+            <p className="mt-1.5 text-muted-foreground">Pauses the flow and notifies a manager to approve, reject, or edit the amount.</p>
           </div>
-          <div className="rounded-lg border border-border p-3 bg-card">
-            <span className="font-semibold text-foreground">4. Hard Budgets</span>
-            <p className="mt-1 text-muted-foreground">Enforces a strict $0.50 spending cap and 8,000 max tokens to prevent runaway costs.</p>
+          <div className="rounded-[8px] border border-border p-3.5 bg-card">
+            <div className="flex items-center gap-2">
+              <span className="inline-flex size-5 items-center justify-center border border-border text-[10px] font-medium text-muted-foreground tabular-nums">
+                04
+              </span>
+              <span className="font-semibold text-foreground">Hard Budgets</span>
+            </div>
+            <p className="mt-1.5 text-muted-foreground">Enforces a strict $0.50 spending cap and 8,000 max tokens to prevent runaway costs.</p>
           </div>
         </div>
 

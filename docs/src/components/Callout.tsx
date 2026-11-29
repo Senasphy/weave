@@ -28,7 +28,7 @@ export function Callout({
   return (
     <div
       className={cn(
-        "my-6 rounded-lg border border-border bg-card px-4 py-3 text-sm",
+        "my-6 rounded-[8px] border border-border bg-card px-4 py-3 text-sm",
         className
       )}
     >

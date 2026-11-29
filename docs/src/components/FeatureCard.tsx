@@ -15,7 +15,7 @@ export function FoundationsCard({ href, kicker, title, description, className }:
     <Link
       href={href}
       className={cn(
-        "group relative flex min-h-[160px] flex-col justify-between rounded-2xl border border-border bg-card p-5 transition-all duration-200 hover:border-foreground/25 hover:bg-accent/40 shadow-sm",
+        "group relative flex min-h-[160px] flex-col justify-between rounded-[8px] border border-border bg-card p-5 transition-all duration-200 hover:border-foreground/25 hover:bg-accent/50",
         className
       )}
     >

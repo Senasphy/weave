@@ -83,7 +83,7 @@ function NavHoverDropdown({ dropdown }: NavDropdownProps) {
 
       {open && (
         <div className="absolute left-0 top-full pt-2 z-50 animate-in fade-in-0 zoom-in-95 duration-150">
-          <div className="w-56 overflow-hidden rounded-xl border border-border bg-popover p-1.5 text-popover-foreground shadow-xl shadow-black/10 dark:shadow-black/60">
+          <div className="w-56 overflow-hidden rounded-[8px] border border-border bg-popover p-1.5 text-popover-foreground shadow-xl shadow-black/10 dark:shadow-black/60">
             <div className="px-2.5 py-1 text-[10.5px] font-semibold uppercase tracking-wider text-muted-foreground/70">
               {dropdown.title}
             </div>
@@ -96,7 +96,7 @@ function NavHoverDropdown({ dropdown }: NavDropdownProps) {
                     href={item.href}
                     onClick={() => setOpen(false)}
                     className={cn(
-                      "group flex items-center justify-between rounded-lg px-2.5 py-1.5 text-xs font-medium transition-colors",
+                      "group flex items-center justify-between rounded-[4px] px-2.5 py-1.5 text-xs font-medium transition-colors",
                       isItemActive
                         ? "bg-accent text-foreground font-semibold"
                         : "text-muted-foreground hover:bg-accent hover:text-foreground"
@@ -136,7 +136,7 @@ export function DocsHeader({ onToggleMobileMenu }: DocsHeaderProps) {
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-border bg-background">
+      <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur-md">
         {/* Main Top Bar */}
         <div className="flex h-14 items-center justify-between px-4 lg:px-6">
           <div className="flex items-center gap-6">
@@ -168,8 +168,8 @@ export function DocsHeader({ onToggleMobileMenu }: DocsHeaderProps) {
                     key={link.href}
                     href={link.href}
                     className={cn(
-                      "rounded-md px-3 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground",
-                      active && "text-foreground font-semibold bg-accent/60"
+                      "rounded-[4px] px-3 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground",
+                      active && "text-foreground font-semibold bg-accent/80"
                     )}
                   >
                     {link.title}
@@ -184,7 +184,7 @@ export function DocsHeader({ onToggleMobileMenu }: DocsHeaderProps) {
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
-              className="hidden h-8 w-60 items-center gap-2 rounded-md border border-border bg-card px-2.5 text-xs text-muted-foreground transition-colors hover:border-foreground/20 hover:text-foreground sm:flex"
+              className="hidden h-8 w-60 items-center gap-2 rounded-[4px] border border-border bg-card px-2.5 text-xs text-muted-foreground transition-colors hover:border-foreground/25 hover:text-foreground sm:flex"
             >
               <Search className="h-3.5 w-3.5" />
               <span className="flex-1 text-left">Search documentation...</span>
@@ -206,14 +206,13 @@ export function DocsHeader({ onToggleMobileMenu }: DocsHeaderProps) {
             <ThemeToggle />
 
             <Button
-              variant="outline"
               size="sm"
-              className="hidden border-border text-xs font-medium text-foreground hover:bg-accent md:inline-flex"
+              className="hidden h-8 rounded-[4px] bg-primary px-3 text-xs font-medium text-primary-foreground hover:bg-primary/90 md:inline-flex"
               asChild
             >
               <a href="https://weave-orchestrator-main.vercel.app" target="_blank" rel="noreferrer">
                 Visual editor
-                <ExternalLink className="ml-1 h-3 w-3 opacity-60" />
+                <ExternalLink className="ml-1 h-3 w-3 opacity-80" />
               </a>
             </Button>
           </div>
