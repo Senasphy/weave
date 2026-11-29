@@ -6,7 +6,6 @@ import { HeroSection } from "@/components/HeroSection";
 import { WhoUsesWeaveSection } from "@/components/WhoUsesWeaveSection";
 import { ThesisSection } from "@/components/ThesisSection";
 import { ComparisonLedger } from "@/components/ComparisonLedger";
-import { MetricsSection } from "@/components/MetricsSection";
 import { GovernanceSection } from "@/components/GovernanceSection";
 import { WorkflowShowcaseSection } from "@/components/WorkflowShowcaseSection";
 import { FinalCtaSection } from "@/components/FinalCtaSection";
@@ -20,7 +19,6 @@ export default function LandingPage() {
       <WhoUsesWeaveSection />
       <ThesisSection />
       <ComparisonLedger />
-      <MetricsSection />
       <GovernanceSection />
       <WorkflowShowcaseSection />
       <FinalCtaSection />

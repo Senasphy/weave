@@ -25,7 +25,7 @@ export function GovernanceSection() {
             <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-8">
               {/* Left Column */}
               <div className="flex flex-col items-start justify-center">
-                <div className="md:hidden mb-3 inline-flex items-center rounded-full bg-cloud-900 px-3 py-1 text-[11px] font-medium text-cloud-300">
+                <div className="md:hidden mb-3 inline-flex items-center rounded-[2px] border border-cloud-800 bg-cloud-900 px-2.5 py-1 text-[11px] font-medium text-cloud-300">
                   Security &amp; Governance
                 </div>
                 <h2 className="max-w-[620px] font-display text-[28px] sm:text-[44px] lg:text-[54px] leading-[1.12] sm:leading-[1.08] tracking-[-0.025em] text-cloud-50">

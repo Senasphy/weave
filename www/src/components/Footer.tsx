@@ -24,13 +24,8 @@ export function Footer() {
             </div>
             <ul className="space-y-2.5 text-[14px] text-cloud-300">
               <li>
-                <Link href="#knowledge" className="hover:text-cloud-50 transition-colors">
+                <Link href="#problem" className="hover:text-cloud-50 transition-colors">
                   Durable State
-                </Link>
-              </li>
-              <li>
-                <Link href="#roi" className="hover:text-cloud-50 transition-colors">
-                  Compounding ROI
                 </Link>
               </li>
               <li>

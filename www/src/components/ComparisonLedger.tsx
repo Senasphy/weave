@@ -60,9 +60,6 @@ export function ComparisonLedger() {
       <div className="mx-auto max-w-[1240px] px-4 sm:px-6">
         {/* Header */}
         <div className="max-w-[780px]">
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 text-[12px] font-medium text-mid-brown dark:text-cloud-300 border border-cloud-300 dark:border-cloud-50/20 rounded-full mb-4">
-            Clear advantages
-          </span>
           <h2 className="font-display text-[32px] sm:text-[44px] lg:text-[52px] leading-[1.08] tracking-[-0.025em] text-umber-800 dark:text-cloud-50">
             How Weave compares to other solutions.
           </h2>
