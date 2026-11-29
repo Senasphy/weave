@@ -217,8 +217,7 @@ export function InspectorPanel() {
                 {getNodeBadge(selectedNode.type).icon}
                 {getNodeBadge(selectedNode.type).label}
               </span>
-              <span className="inline-flex items-center gap-1 text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+              <span className="inline-flex items-center gap-1 text-[10px] font-mono px-2 py-0.5 rounded-[2px] bg-secondary text-muted-foreground border border-border">
                 Active on Canvas
               </span>
               {selectedNode.is_entry && (
