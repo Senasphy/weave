@@ -119,7 +119,7 @@ export default function RunsPage() {
                 downloadAnchor.click();
                 downloadAnchor.remove();
               }}
-              className="inline-flex items-center gap-2 rounded-xl border border-border bg-card px-3.5 py-2 text-xs sm:text-sm font-medium text-foreground transition-colors hover:bg-accent cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-[4px] border border-border bg-card px-3.5 py-2 text-xs sm:text-sm font-medium text-foreground transition-colors hover:bg-accent cursor-pointer"
             >
               <FileCode className="h-4 w-4 text-muted-foreground" />
               <span>Export JSON</span>
@@ -129,7 +129,7 @@ export default function RunsPage() {
 
         {/* 2. Stat Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="group relative flex min-h-[130px] flex-col justify-between rounded-2xl border border-border bg-card p-5 transition-all duration-200 hover:border-foreground/25 hover:bg-accent/40 shadow-sm">
+          <div className="group relative flex min-h-[130px] flex-col justify-between rounded-[8px] border border-border bg-card p-5 transition-colors duration-200 hover:border-foreground/25 hover:bg-accent/40">
             <div>
               <div className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground mb-1.5 flex items-center justify-between">
                 <span>TOTAL EXECUTIONS</span>
@@ -143,13 +143,13 @@ export default function RunsPage() {
               <p className="text-[12.5px] leading-relaxed text-muted-foreground">
                 All workflow invocations
               </p>
-              <span className="font-mono text-[11px] text-muted-foreground bg-secondary px-2 py-0.5 rounded-full border border-border tabular-nums">
+              <span className="font-mono text-[11px] text-muted-foreground bg-secondary px-2 py-0.5 rounded-[4px] border border-border tabular-nums">
                 {runs.length} total
               </span>
             </div>
           </div>
 
-          <div className="group relative flex min-h-[130px] flex-col justify-between rounded-2xl border border-border bg-card p-5 transition-all duration-200 hover:border-foreground/25 hover:bg-accent/40 shadow-sm">
+          <div className="group relative flex min-h-[130px] flex-col justify-between rounded-[8px] border border-border bg-card p-5 transition-colors duration-200 hover:border-foreground/25 hover:bg-accent/40">
             <div>
               <div className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground mb-1.5 flex items-center justify-between">
                 <span>ACTIVE EXECUTIONS</span>
@@ -171,11 +171,11 @@ export default function RunsPage() {
             </div>
           </div>
 
-          <div className="group relative flex min-h-[140px] flex-col justify-between rounded-2xl border border-border bg-card p-5 transition-all duration-200 hover:border-foreground/25 hover:bg-accent/40 shadow-sm">
+          <div className="group relative flex min-h-[140px] flex-col justify-between rounded-[8px] border border-border bg-card p-5 transition-colors duration-200 hover:border-foreground/25 hover:bg-accent/40">
             <div>
               <div className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground mb-1.5 flex items-center justify-between">
                 <span>AWAITING APPROVAL</span>
-                <ShieldAlert className="w-4 h-4 text-amber-400" />
+                <ShieldAlert className="w-4 h-4 text-amber-600 dark:text-amber-400" />
               </div>
               <div className="text-3xl font-bold tracking-tight text-foreground tabular-nums">
                 {waitingCount}
@@ -193,7 +193,7 @@ export default function RunsPage() {
             </div>
           </div>
 
-          <div className="group relative flex min-h-[140px] flex-col justify-between rounded-2xl border border-border bg-card p-5 transition-all duration-200 hover:border-foreground/25 hover:bg-accent/40 shadow-sm">
+          <div className="group relative flex min-h-[140px] flex-col justify-between rounded-[8px] border border-border bg-card p-5 transition-colors duration-200 hover:border-foreground/25 hover:bg-accent/40">
             <div>
               <div className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground mb-1.5 flex items-center justify-between">
                 <span>SUCCEEDED RUNS</span>
@@ -217,7 +217,7 @@ export default function RunsPage() {
 
         {/* 3. Subheader: Filter Tabs & Search */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pt-1">
-          <div className="p-1 rounded-xl bg-secondary/60 border border-border inline-flex items-center gap-1 overflow-x-auto max-w-full">
+          <div className="p-1 rounded-[4px] bg-secondary/60 border border-border inline-flex items-center gap-1 overflow-x-auto max-w-full">
             {FILTER_TABS.map((tab) => {
               const isActive = statusFilter === tab.value;
               return (
@@ -226,9 +226,9 @@ export default function RunsPage() {
                   type="button"
                   onClick={() => setStatusFilter(tab.value)}
                   className={cn(
-                    'px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer whitespace-nowrap',
+                    'px-3.5 py-1.5 rounded-[2px] text-xs font-medium transition-colors cursor-pointer whitespace-nowrap',
                     isActive
-                      ? 'bg-card text-foreground border border-border shadow-sm font-semibold'
+                      ? 'bg-primary text-primary-foreground font-medium'
                       : 'text-muted-foreground hover:text-foreground'
                   )}
                 >
@@ -246,7 +246,7 @@ export default function RunsPage() {
                 placeholder="Filter by run or workflow ID..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="w-full bg-card border border-border rounded-xl pl-9 pr-3 py-2 text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-white/20 transition-all shadow-sm"
+                className="w-full bg-card border border-border rounded-[4px] pl-9 pr-3 py-2 text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-foreground/40 transition-colors"
               />
             </div>
           </div>
@@ -254,15 +254,15 @@ export default function RunsPage() {
 
         {/* Error message */}
         {error && (
-          <div className="p-4 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-300 text-xs flex items-center justify-between gap-3">
+          <div className="p-4 rounded-[8px] bg-destructive/10 border border-destructive/25 text-destructive text-xs flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
-              <ShieldAlert className="w-4 h-4 text-rose-400 shrink-0" />
+              <ShieldAlert className="w-4 h-4 text-destructive shrink-0" />
               <span className="leading-relaxed">{humanizeErrorMessage(error)}</span>
             </div>
             <button
               type="button"
               onClick={() => refetchRuns()}
-              className="px-3 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 font-medium transition-colors cursor-pointer text-xs shrink-0"
+              className="px-3 py-1.5 rounded-[4px] bg-destructive/15 hover:bg-destructive/25 text-destructive font-medium transition-colors cursor-pointer text-xs shrink-0"
             >
               Retry
             </button>
@@ -271,17 +271,17 @@ export default function RunsPage() {
 
         {/* 4. Runs Table View */}
         {isLoading ? (
-          <div className="rounded-2xl border border-border bg-card p-6 space-y-4 animate-pulse">
-            <div className="h-4 bg-secondary rounded w-1/4" />
+          <div className="rounded-[8px] border border-border bg-card p-6 space-y-4 animate-pulse">
+            <div className="h-4 bg-secondary rounded-[4px] w-1/4" />
             <div className="space-y-3">
               {[1, 2, 3, 4, 5].map((i) => (
-                <div key={i} className="h-12 bg-secondary/50 rounded-xl" />
+                <div key={i} className="h-12 bg-secondary/50 rounded-[4px]" />
               ))}
             </div>
           </div>
         ) : filtered.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-border bg-card p-14 text-center">
-            <div className="w-12 h-12 rounded-2xl border border-border bg-secondary flex items-center justify-center mx-auto text-muted-foreground">
+          <div className="rounded-[8px] border border-dashed border-border bg-card p-14 text-center">
+            <div className="w-12 h-12 rounded-[8px] border border-border bg-secondary flex items-center justify-center mx-auto text-muted-foreground">
               <Play className="w-6 h-6 text-muted-foreground" />
             </div>
             <h3 className="text-sm font-semibold text-foreground mt-3">
@@ -294,7 +294,7 @@ export default function RunsPage() {
             </p>
           </div>
         ) : (
-          <div className="rounded-2xl border border-border bg-card shadow-sm overflow-hidden">
+          <div className="rounded-[8px] border border-border bg-card overflow-hidden">
             {/* Mobile Card List (< sm) */}
             <div className="block sm:hidden divide-y divide-border/60">
               {filtered.map((run) => {
@@ -309,7 +309,7 @@ export default function RunsPage() {
                   >
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex items-center gap-3 min-w-0">
-                        <div className="w-8 h-8 rounded-xl border border-border bg-secondary flex items-center justify-center shrink-0 text-foreground shadow-sm">
+                        <div className="w-8 h-8 rounded-[4px] border border-border bg-secondary flex items-center justify-center shrink-0 text-foreground">
                           <Play className="w-3.5 h-3.5 text-muted-foreground" />
                         </div>
                         <div className="min-w-0">
@@ -328,7 +328,7 @@ export default function RunsPage() {
                     </div>
 
                     {run.error && (
-                      <p className="text-[11px] text-rose-400 font-mono bg-rose-500/10 border border-rose-500/20 p-2 rounded-lg">
+                      <p className="text-[11px] text-destructive font-mono bg-destructive/10 border border-destructive/25 p-2 rounded-[4px]">
                         {humanizeErrorMessage(run.error)}
                       </p>
                     )}
@@ -385,8 +385,8 @@ export default function RunsPage() {
                       <tr
                         key={run.id}
                         className={cn(
-                          'group hover:bg-white/[0.03] transition-colors',
-                          isSelected && 'bg-accent/40'
+                          'group hover:bg-accent/40 transition-colors',
+                          isSelected && 'bg-accent/50'
                         )}
                       >
                         <td className="py-3.5 px-4">
@@ -394,14 +394,14 @@ export default function RunsPage() {
                             type="checkbox"
                             checked={isSelected}
                             onChange={() => handleSelectRow(run.id)}
-                            className="rounded border-border bg-secondary accent-foreground cursor-pointer"
+                            className="rounded-[2px] border-border bg-secondary accent-foreground cursor-pointer"
                           />
                         </td>
 
                         {/* Run ID */}
                         <td className="py-3.5 px-4">
                           <div className="flex items-center gap-3">
-                            <div className="w-8 h-8 rounded-xl border border-border bg-secondary flex items-center justify-center shrink-0 text-foreground shadow-sm">
+                            <div className="w-8 h-8 rounded-[4px] border border-border bg-secondary flex items-center justify-center shrink-0 text-foreground">
                               <Play className="w-3.5 h-3.5 text-muted-foreground" />
                             </div>
                             <div className="min-w-0">
@@ -412,7 +412,7 @@ export default function RunsPage() {
                                 {run.id}
                               </Link>
                               {run.error && (
-                                <span className="text-[11px] text-rose-400 truncate block max-w-sm mt-0.5 font-mono">
+                                <span className="text-[11px] text-destructive truncate block max-w-sm mt-0.5 font-mono">
                                   {humanizeErrorMessage(run.error)}
                                 </span>
                               )}
@@ -464,7 +464,7 @@ export default function RunsPage() {
             {/* Pagination footer */}
             <div className="border-t border-border px-4 py-3 bg-secondary/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs select-none">
               <div className="flex items-center gap-2 text-muted-foreground">
-                <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-border bg-card text-foreground text-xs font-medium">
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] border border-border bg-card text-foreground text-xs font-medium">
                   <span>10 records</span>
                   <ChevronDown className="w-3 h-3 text-muted-foreground" />
                 </div>
@@ -474,19 +474,19 @@ export default function RunsPage() {
                 <button
                   type="button"
                   disabled
-                  className="p-1 rounded-lg border border-border text-muted-foreground bg-card disabled:opacity-40 cursor-not-allowed"
+                  className="p-1 rounded-[4px] border border-border text-muted-foreground bg-card disabled:opacity-40 cursor-not-allowed"
                 >
                   <ChevronLeft className="w-3.5 h-3.5" />
                 </button>
                 <button
                   type="button"
-                  className="w-6 h-6 rounded-lg bg-foreground text-background font-semibold text-xs flex items-center justify-center shadow-sm"
+                  className="w-6 h-6 rounded-[4px] bg-primary text-primary-foreground font-semibold text-xs flex items-center justify-center"
                 >
                   1
                 </button>
                 <button
                   type="button"
-                  className="p-1 rounded-lg border border-border text-foreground bg-card hover:bg-secondary transition-colors cursor-pointer"
+                  className="p-1 rounded-[4px] border border-border text-foreground bg-card hover:bg-secondary transition-colors cursor-pointer"
                 >
                   <ChevronRight className="w-3.5 h-3.5" />
                 </button>

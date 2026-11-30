@@ -240,7 +240,7 @@ export default function WorkflowsPage() {
             <button
               type="button"
               onClick={() => setIsModalOpen(true)}
-              className="inline-flex items-center gap-2 rounded-xl bg-foreground px-4 py-2 text-xs sm:text-sm font-semibold text-background transition-opacity hover:opacity-90 shadow-sm cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-[4px] bg-primary px-4 py-2 text-xs sm:text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 cursor-pointer"
             >
               <Plus className="h-4 w-4" />
               <span>Create workflow</span>
@@ -257,7 +257,7 @@ export default function WorkflowsPage() {
                 downloadAnchor.click();
                 downloadAnchor.remove();
               }}
-              className="inline-flex items-center gap-2 rounded-xl border border-border bg-card px-3.5 py-2 text-xs sm:text-sm font-medium text-foreground transition-colors hover:bg-accent cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-[4px] border border-border bg-card px-3.5 py-2 text-xs sm:text-sm font-medium text-foreground transition-colors hover:bg-accent cursor-pointer"
             >
               <FileCode className="h-4 w-4 text-muted-foreground" />
               <span>Export</span>
@@ -268,7 +268,7 @@ export default function WorkflowsPage() {
         {/* 2. Stat / Metric Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {/* Card 1: Total Workflows */}
-          <div className="group relative flex min-h-[130px] flex-col justify-between rounded-2xl border border-border bg-card p-5 transition-all duration-200 hover:border-foreground/25 hover:bg-accent/40 shadow-sm">
+          <div className="group relative flex min-h-[130px] flex-col justify-between rounded-[8px] border border-border bg-card p-5 transition-colors duration-200 hover:border-foreground/25 hover:bg-accent/40">
             <div>
               <div className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground mb-1.5 flex items-center justify-between">
                 <span>TOTAL WORKFLOWS</span>
@@ -282,14 +282,14 @@ export default function WorkflowsPage() {
               <p className="text-[12.5px] leading-relaxed text-muted-foreground">
                 Configured pipeline graphs
               </p>
-              <span className="font-mono text-[11px] text-muted-foreground bg-secondary px-2 py-0.5 rounded-full border border-border tabular-nums">
+              <span className="font-mono text-[11px] text-muted-foreground bg-secondary px-2 py-0.5 rounded-[4px] border border-border tabular-nums">
                 {workflows.length} active
               </span>
             </div>
           </div>
 
           {/* Card 2: Active Runs */}
-          <div className="group relative flex min-h-[130px] flex-col justify-between rounded-2xl border border-border bg-card p-5 transition-all duration-200 hover:border-foreground/25 hover:bg-accent/40 shadow-sm">
+          <div className="group relative flex min-h-[130px] flex-col justify-between rounded-[8px] border border-border bg-card p-5 transition-colors duration-200 hover:border-foreground/25 hover:bg-accent/40">
             <div>
               <div className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground mb-1.5 flex items-center justify-between">
                 <span>ACTIVE EXECUTIONS</span>
@@ -312,11 +312,11 @@ export default function WorkflowsPage() {
           </div>
 
           {/* Card 3: Failed Runs */}
-          <div className="group relative flex min-h-[130px] flex-col justify-between rounded-2xl border border-border bg-card p-5 transition-all duration-200 hover:border-foreground/25 hover:bg-accent/40 shadow-sm">
+          <div className="group relative flex min-h-[130px] flex-col justify-between rounded-[8px] border border-border bg-card p-5 transition-colors duration-200 hover:border-foreground/25 hover:bg-accent/40">
             <div>
               <div className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground mb-1.5 flex items-center justify-between">
                 <span>FAILED RUNS</span>
-                <Clock className="w-4 h-4 text-rose-400" />
+                <Clock className="w-4 h-4 text-rose-600 dark:text-rose-400" />
               </div>
               <div className="text-3xl font-bold tracking-tight text-foreground tabular-nums">
                 {failedRunsCount}
@@ -334,11 +334,11 @@ export default function WorkflowsPage() {
           </div>
 
           {/* Card 4: Gates Awaiting Review */}
-          <div className="group relative flex min-h-[130px] flex-col justify-between rounded-2xl border border-border bg-card p-5 transition-all duration-200 hover:border-foreground/25 hover:bg-accent/40 shadow-sm">
+          <div className="group relative flex min-h-[130px] flex-col justify-between rounded-[8px] border border-border bg-card p-5 transition-colors duration-200 hover:border-foreground/25 hover:bg-accent/40">
             <div>
               <div className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground mb-1.5 flex items-center justify-between">
                 <span>PENDING APPROVALS</span>
-                <ShieldAlert className="w-4 h-4 text-amber-400" />
+                <ShieldAlert className="w-4 h-4 text-amber-600 dark:text-amber-400" />
               </div>
               <div className="text-3xl font-bold tracking-tight text-foreground tabular-nums">
                 {pendingGatesCount}
@@ -360,14 +360,14 @@ export default function WorkflowsPage() {
         {/* 3. Subheader: Segmented Tabs (Left) + Search & Filter & View Toggle (Right) */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pt-1">
           {/* Segmented Tabs */}
-          <div className="p-1 rounded-xl bg-secondary/60 border border-border inline-flex items-center gap-1">
+          <div className="p-1 rounded-[4px] bg-secondary/60 border border-border inline-flex items-center gap-1">
             <button
               type="button"
               onClick={() => setActiveTab('all')}
               className={cn(
-                'px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer',
+                'px-3.5 py-1.5 rounded-[2px] text-xs font-medium transition-colors cursor-pointer',
                 activeTab === 'all'
-                  ? 'bg-card text-foreground border border-border shadow-sm font-semibold'
+                  ? 'bg-primary text-primary-foreground font-medium'
                   : 'text-muted-foreground hover:text-foreground'
               )}
             >
@@ -377,9 +377,9 @@ export default function WorkflowsPage() {
               type="button"
               onClick={() => setActiveTab('active')}
               className={cn(
-                'px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer',
+                'px-3.5 py-1.5 rounded-[2px] text-xs font-medium transition-colors cursor-pointer',
                 activeTab === 'active'
-                  ? 'bg-card text-foreground border border-border shadow-sm font-semibold'
+                  ? 'bg-primary text-primary-foreground font-medium'
                   : 'text-muted-foreground hover:text-foreground'
               )}
             >
@@ -389,9 +389,9 @@ export default function WorkflowsPage() {
               type="button"
               onClick={() => setActiveTab('templates')}
               className={cn(
-                'px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer',
+                'px-3.5 py-1.5 rounded-[2px] text-xs font-medium transition-colors cursor-pointer',
                 activeTab === 'templates'
-                  ? 'bg-card text-foreground border border-border shadow-sm font-semibold'
+                  ? 'bg-primary text-primary-foreground font-medium'
                   : 'text-muted-foreground hover:text-foreground'
               )}
             >
@@ -409,7 +409,7 @@ export default function WorkflowsPage() {
                 placeholder="Filter workflows by name or ID..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="w-full bg-card border border-border rounded-xl pl-9 pr-7 py-2 text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-white/20 transition-all shadow-sm"
+                className="w-full bg-card border border-border rounded-[4px] pl-9 pr-7 py-2 text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-foreground/40 transition-colors"
               />
               {search && (
                 <button
@@ -423,13 +423,13 @@ export default function WorkflowsPage() {
             </div>
 
             {/* Table / Grid Mode Switcher */}
-            <div className="p-1 rounded-xl bg-secondary/60 inline-flex items-center border border-border">
+            <div className="p-1 rounded-[4px] bg-secondary/60 inline-flex items-center border border-border">
               <button
                 type="button"
                 onClick={() => setViewMode('table')}
                 className={cn(
-                  'p-1.5 rounded-lg transition-all cursor-pointer',
-                  viewMode === 'table' ? 'bg-card text-foreground border border-border shadow-sm' : 'text-muted-foreground hover:text-foreground'
+                  'p-1.5 rounded-[2px] transition-colors cursor-pointer',
+                  viewMode === 'table' ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground'
                 )}
                 title="Table view"
               >
@@ -439,8 +439,8 @@ export default function WorkflowsPage() {
                 type="button"
                 onClick={() => setViewMode('grid')}
                 className={cn(
-                  'p-1.5 rounded-lg transition-all cursor-pointer',
-                  viewMode === 'grid' ? 'bg-card text-foreground border border-border shadow-sm' : 'text-muted-foreground hover:text-foreground'
+                  'p-1.5 rounded-[2px] transition-colors cursor-pointer',
+                  viewMode === 'grid' ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground'
                 )}
                 title="Grid view"
               >
@@ -452,9 +452,9 @@ export default function WorkflowsPage() {
 
         {/* Error message */}
         {error && (
-          <div className="p-4 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-300 text-xs flex items-center justify-between gap-3">
+          <div className="p-4 rounded-[8px] bg-destructive/10 border border-destructive/25 text-destructive text-xs flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
-              <ShieldAlert className="w-4 h-4 text-rose-400 shrink-0" />
+              <ShieldAlert className="w-4 h-4 text-destructive shrink-0" />
               <span className="leading-relaxed">
                 {humanizeErrorMessage(error)}
               </span>
@@ -462,7 +462,7 @@ export default function WorkflowsPage() {
             <button
               type="button"
               onClick={() => refetchWorkflows()}
-              className="px-3 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 font-medium transition-colors cursor-pointer text-xs shrink-0"
+              className="px-3 py-1.5 rounded-[4px] bg-destructive/15 hover:bg-destructive/25 text-destructive font-medium transition-colors cursor-pointer text-xs shrink-0"
             >
               Retry
             </button>
@@ -472,18 +472,18 @@ export default function WorkflowsPage() {
         {/* 4. Main Content: Table or Grid */}
         {isLoading ? (
           /* Loading Skeleton */
-          <div className="rounded-2xl border border-border bg-card p-6 space-y-4 animate-pulse">
-            <div className="h-4 bg-secondary rounded w-1/4" />
+          <div className="rounded-[8px] border border-border bg-card p-6 space-y-4 animate-pulse">
+            <div className="h-4 bg-secondary rounded-[4px] w-1/4" />
             <div className="space-y-3">
               {[1, 2, 3, 4, 5].map((i) => (
-                <div key={i} className="h-12 bg-secondary/50 rounded-xl" />
+                <div key={i} className="h-12 bg-secondary/50 rounded-[4px]" />
               ))}
             </div>
           </div>
         ) : filtered.length === 0 ? (
           /* Empty State */
-          <div className="rounded-2xl border border-dashed border-border bg-card p-14 text-center">
-            <div className="w-12 h-12 rounded-2xl border border-border bg-secondary flex items-center justify-center mx-auto text-muted-foreground">
+          <div className="rounded-[8px] border border-dashed border-border bg-card p-14 text-center">
+            <div className="w-12 h-12 rounded-[8px] border border-border bg-secondary flex items-center justify-center mx-auto text-muted-foreground">
               <Network className="w-6 h-6 text-muted-foreground" />
             </div>
             <h3 className="text-sm font-semibold text-foreground mt-3">
@@ -498,14 +498,14 @@ export default function WorkflowsPage() {
               {search ? (
                 <button
                   onClick={() => setSearch('')}
-                  className="px-4 py-2 rounded-xl text-xs font-medium text-foreground bg-secondary hover:bg-accent transition-colors cursor-pointer"
+                  className="px-4 py-2 rounded-[4px] text-xs font-medium text-foreground bg-secondary hover:bg-accent transition-colors cursor-pointer"
                 >
                   Clear filter
                 </button>
               ) : (
                 <button
                   onClick={() => setIsModalOpen(true)}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 bg-foreground text-background rounded-xl text-xs font-medium hover:opacity-90 transition-opacity cursor-pointer shadow-md"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 bg-primary text-primary-foreground rounded-[4px] text-xs font-medium hover:opacity-90 transition-opacity cursor-pointer"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>Create Workflow</span>
@@ -515,7 +515,7 @@ export default function WorkflowsPage() {
           </div>
         ) : viewMode === 'table' ? (
           /* Table View */
-          <div className="rounded-2xl border border-border bg-card shadow-sm overflow-hidden">
+          <div className="rounded-[8px] border border-border bg-card overflow-hidden">
             {/* Mobile Card List (< sm) */}
             <div className="block sm:hidden divide-y divide-border/60">
               {filtered.map((wf) => {
@@ -530,7 +530,7 @@ export default function WorkflowsPage() {
                   >
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex items-center gap-3 min-w-0">
-                        <div className="w-9 h-9 rounded-xl border border-border bg-secondary flex items-center justify-center shrink-0 text-foreground font-semibold text-xs shadow-sm">
+                        <div className="w-9 h-9 rounded-[4px] border border-border bg-secondary flex items-center justify-center shrink-0 text-foreground font-semibold text-xs">
                           {wf.name.substring(0, 2).toUpperCase()}
                         </div>
                         <div className="min-w-0">
@@ -606,8 +606,8 @@ export default function WorkflowsPage() {
                       <tr
                         key={wf.id}
                         className={cn(
-                          'group hover:bg-white/[0.03] transition-colors',
-                          isSelected && 'bg-accent/40'
+                          'group hover:bg-accent/40 transition-colors',
+                          isSelected && 'bg-accent/50'
                         )}
                       >
                         {/* Checkbox */}
@@ -616,14 +616,14 @@ export default function WorkflowsPage() {
                             type="checkbox"
                             checked={isSelected}
                             onChange={() => handleSelectRow(wf.id)}
-                            className="rounded border-border bg-secondary accent-foreground cursor-pointer"
+                            className="rounded-[2px] border-border bg-secondary accent-foreground cursor-pointer"
                           />
                         </td>
 
                         {/* Name + Description */}
                         <td className="py-3.5 px-4">
                           <div className="flex items-center gap-3">
-                            <div className="w-8 h-8 rounded-xl border border-border bg-secondary flex items-center justify-center shrink-0 text-foreground font-semibold text-xs shadow-sm">
+                            <div className="w-8 h-8 rounded-[4px] border border-border bg-secondary flex items-center justify-center shrink-0 text-foreground font-semibold text-xs">
                               {wf.name.substring(0, 2).toUpperCase()}
                             </div>
                             <div className="min-w-0">
@@ -691,12 +691,12 @@ export default function WorkflowsPage() {
                             <DropdownMenu.Portal>
                               <DropdownMenu.Content
                                 align="end"
-                                className="z-50 min-w-[150px] rounded-xl bg-card border border-border p-1.5 text-xs shadow-2xl text-foreground"
+                                className="z-50 min-w-[150px] rounded-[8px] bg-popover border border-border p-1.5 text-xs shadow-lg text-popover-foreground"
                               >
                                 <DropdownMenu.Item asChild>
                                   <Link
                                     href={`/workflows/${wf.id}`}
-                                    className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg hover:bg-accent cursor-pointer outline-none transition-colors"
+                                    className="flex items-center gap-2 px-2.5 py-1.5 rounded-[4px] hover:bg-accent cursor-pointer outline-none transition-colors"
                                   >
                                     <ExternalLink className="w-3.5 h-3.5 text-muted-foreground" />
                                     <span>Open Editor</span>
@@ -704,7 +704,7 @@ export default function WorkflowsPage() {
                                 </DropdownMenu.Item>
                                 <DropdownMenu.Item
                                   onClick={(e) => handleCopyId(wf.id, e as any)}
-                                  className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg hover:bg-accent cursor-pointer outline-none transition-colors"
+                                  className="flex items-center gap-2 px-2.5 py-1.5 rounded-[4px] hover:bg-accent cursor-pointer outline-none transition-colors"
                                 >
                                   <Copy className="w-3.5 h-3.5 text-muted-foreground" />
                                   <span>Copy ID</span>
@@ -724,7 +724,7 @@ export default function WorkflowsPage() {
             <div className="border-t border-border px-4 py-3 bg-secondary/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs select-none">
               {/* Left: Records selector */}
               <div className="flex items-center gap-2 text-muted-foreground">
-                <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-border bg-card text-foreground text-xs font-medium">
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] border border-border bg-card text-foreground text-xs font-medium">
                   <span>10 records</span>
                   <ChevronDown className="w-3 h-3 text-muted-foreground" />
                 </div>
@@ -735,32 +735,32 @@ export default function WorkflowsPage() {
                 <button
                   type="button"
                   disabled
-                  className="p-1 rounded-lg border border-border text-muted-foreground bg-card disabled:opacity-40 cursor-not-allowed"
+                  className="p-1 rounded-[4px] border border-border text-muted-foreground bg-card disabled:opacity-40 cursor-not-allowed"
                 >
                   <ChevronLeft className="w-3.5 h-3.5" />
                 </button>
                 <button
                   type="button"
-                  className="w-6 h-6 rounded-lg bg-foreground text-background font-semibold text-xs flex items-center justify-center shadow-sm"
+                  className="w-6 h-6 rounded-[4px] bg-primary text-primary-foreground font-semibold text-xs flex items-center justify-center"
                 >
                   1
                 </button>
                 <button
                   type="button"
-                  className="w-6 h-6 rounded-lg hover:bg-secondary text-muted-foreground hover:text-foreground font-medium text-xs flex items-center justify-center transition-colors cursor-pointer"
+                  className="w-6 h-6 rounded-[4px] hover:bg-secondary text-muted-foreground hover:text-foreground font-medium text-xs flex items-center justify-center transition-colors cursor-pointer"
                 >
                   2
                 </button>
                 <button
                   type="button"
-                  className="w-6 h-6 rounded-lg hover:bg-secondary text-muted-foreground hover:text-foreground font-medium text-xs flex items-center justify-center transition-colors cursor-pointer"
+                  className="w-6 h-6 rounded-[4px] hover:bg-secondary text-muted-foreground hover:text-foreground font-medium text-xs flex items-center justify-center transition-colors cursor-pointer"
                 >
                   3
                 </button>
                 <span className="px-1 text-muted-foreground">...</span>
                 <button
                   type="button"
-                  className="p-1 rounded-lg border border-border text-foreground bg-card hover:bg-secondary transition-colors cursor-pointer"
+                  className="p-1 rounded-[4px] border border-border text-foreground bg-card hover:bg-secondary transition-colors cursor-pointer"
                 >
                   <ChevronRight className="w-3.5 h-3.5" />
                 </button>
@@ -784,12 +784,12 @@ export default function WorkflowsPage() {
               <motion.div
                 key={wf.id}
                 variants={cardItemVariants}
-                className="group relative flex min-h-[170px] flex-col justify-between rounded-2xl border border-border bg-card p-5 transition-all duration-200 hover:border-foreground/25 hover:bg-accent/40 shadow-sm"
+                className="group relative flex min-h-[170px] flex-col justify-between rounded-[8px] border border-border bg-card p-5 transition-colors duration-200 hover:border-foreground/25 hover:bg-accent/40"
               >
                 <div>
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-2.5 min-w-0">
-                      <div className="w-8 h-8 rounded-xl border border-border bg-secondary flex items-center justify-center font-bold text-xs text-foreground shadow-sm shrink-0">
+                      <div className="w-8 h-8 rounded-[4px] border border-border bg-secondary flex items-center justify-center font-bold text-xs text-foreground shrink-0">
                         {wf.name.substring(0, 2).toUpperCase()}
                       </div>
                       <Link
@@ -829,8 +829,8 @@ export default function WorkflowsPage() {
       {/* 'New Workflow' Modal */}
       <Dialog.Root open={isModalOpen} onOpenChange={setIsModalOpen}>
         <Dialog.Portal>
-          <Dialog.Overlay className="fixed inset-0 z-50 bg-black/75 backdrop-blur-md animate-in fade-in-0 duration-150" />
-          <Dialog.Content className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-50 w-full max-w-lg rounded-2xl bg-card border border-border shadow-2xl p-6 focus:outline-none animate-in fade-in-0 zoom-in-95 duration-150 text-foreground">
+          <Dialog.Overlay className="fixed inset-0 z-50 bg-black/50 dark:bg-black/70 backdrop-blur-sm animate-in fade-in-0 duration-150" />
+          <Dialog.Content className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-50 w-full max-w-lg rounded-[8px] bg-card border border-border shadow-xl p-6 focus:outline-none animate-in fade-in-0 zoom-in-95 duration-150 text-foreground">
             <div className="flex items-start justify-between">
               <div>
                 <Dialog.Title className="text-base font-bold tracking-tight text-foreground">
@@ -843,7 +843,7 @@ export default function WorkflowsPage() {
               <Dialog.Close asChild>
                 <button
                   type="button"
-                  className="rounded-lg p-1 text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors cursor-pointer"
+                  className="rounded-[4px] p-1 text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors cursor-pointer"
                   aria-label="Close dialog"
                 >
                   <X className="w-4 h-4" />
@@ -854,7 +854,7 @@ export default function WorkflowsPage() {
             <form onSubmit={handleCreateSubmit} className="mt-5 space-y-4">
               <div>
                 <label htmlFor="workflow-name" className="block text-xs font-semibold text-foreground mb-1.5">
-                  Workflow Name <span className="text-rose-400">*</span>
+                  Workflow Name <span className="text-destructive">*</span>
                 </label>
                 <input
                   id="workflow-name"
@@ -862,7 +862,7 @@ export default function WorkflowsPage() {
                   placeholder="e.g. customer-refund-triage"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="w-full bg-secondary border border-border rounded-xl px-3.5 py-2 text-xs text-foreground focus:outline-none focus:border-white/20 placeholder:text-muted-foreground transition-all"
+                  className="w-full bg-background border border-border rounded-[4px] px-3.5 py-2 text-xs text-foreground focus:outline-none focus:border-foreground/40 placeholder:text-muted-foreground transition-colors"
                   autoFocus
                 />
               </div>
@@ -877,7 +877,7 @@ export default function WorkflowsPage() {
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                   rows={3}
-                  className="w-full bg-secondary border border-border rounded-xl px-3.5 py-2 text-xs text-foreground focus:outline-none focus:border-white/20 placeholder:text-muted-foreground transition-all resize-none"
+                  className="w-full bg-background border border-border rounded-[4px] px-3.5 py-2 text-xs text-foreground focus:outline-none focus:border-foreground/40 placeholder:text-muted-foreground transition-colors resize-none"
                 />
               </div>
 
@@ -890,14 +890,14 @@ export default function WorkflowsPage() {
                     type="button"
                     onClick={() => setSelectedTemplate('triage')}
                     className={cn(
-                      'p-3.5 rounded-xl border text-left transition-all cursor-pointer relative',
+                      'p-3.5 rounded-[8px] border text-left transition-colors cursor-pointer relative',
                       selectedTemplate === 'triage'
-                        ? 'border-foreground bg-accent/80 ring-1 ring-foreground/20'
-                        : 'border-border bg-secondary/40 hover:bg-secondary/70'
+                        ? 'border-foreground bg-accent ring-1 ring-foreground/20'
+                        : 'border-border bg-background hover:bg-accent/50'
                     )}
                   >
                     <div className="flex items-center gap-2.5">
-                      <div className="w-7 h-7 rounded-lg border border-border bg-secondary text-foreground flex items-center justify-center">
+                      <div className="w-7 h-7 rounded-[4px] border border-border bg-secondary text-foreground flex items-center justify-center">
                         <Sparkles className="w-3.5 h-3.5" />
                       </div>
                       <div>
@@ -914,14 +914,14 @@ export default function WorkflowsPage() {
                     type="button"
                     onClick={() => setSelectedTemplate('blank')}
                     className={cn(
-                      'p-3.5 rounded-xl border text-left transition-all cursor-pointer relative',
+                      'p-3.5 rounded-[8px] border text-left transition-colors cursor-pointer relative',
                       selectedTemplate === 'blank'
-                        ? 'border-foreground bg-accent/80 ring-1 ring-foreground/20'
-                        : 'border-border bg-secondary/40 hover:bg-secondary/70'
+                        ? 'border-foreground bg-accent ring-1 ring-foreground/20'
+                        : 'border-border bg-background hover:bg-accent/50'
                     )}
                   >
                     <div className="flex items-center gap-2.5">
-                      <div className="w-7 h-7 rounded-lg border border-border bg-secondary text-foreground flex items-center justify-center">
+                      <div className="w-7 h-7 rounded-[4px] border border-border bg-secondary text-foreground flex items-center justify-center">
                         <Layers className="w-3.5 h-3.5" />
                       </div>
                       <div>
@@ -940,14 +940,14 @@ export default function WorkflowsPage() {
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="px-3.5 py-2 text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-secondary rounded-xl transition-colors cursor-pointer"
+                  className="px-3.5 py-2 text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-secondary rounded-[4px] transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={!name.trim() || createMutation.isPending}
-                  className="inline-flex items-center gap-1.5 bg-foreground text-background hover:opacity-90 font-medium px-4 py-2 rounded-xl text-xs transition-opacity disabled:opacity-50 cursor-pointer shadow-md"
+                  className="inline-flex items-center gap-1.5 bg-primary text-primary-foreground hover:opacity-90 font-medium px-4 py-2 rounded-[4px] text-xs transition-opacity disabled:opacity-50 cursor-pointer"
                 >
                   {createMutation.isPending ? (
                     <>

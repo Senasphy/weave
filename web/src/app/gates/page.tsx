@@ -80,7 +80,7 @@ export default function GatesPage() {
                 downloadAnchor.click();
                 downloadAnchor.remove();
               }}
-              className="inline-flex items-center gap-2 rounded-xl border border-border bg-card px-3.5 py-2 text-xs sm:text-sm font-medium text-foreground transition-colors hover:bg-accent cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-[4px] border border-border bg-card px-3.5 py-2 text-xs sm:text-sm font-medium text-foreground transition-colors hover:bg-accent cursor-pointer"
             >
               <FileCode className="h-4 w-4 text-muted-foreground" />
               <span>Export Queue</span>
@@ -90,11 +90,11 @@ export default function GatesPage() {
 
         {/* 2. Stat Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="group relative flex min-h-[140px] flex-col justify-between rounded-2xl border border-border bg-card p-5 transition-all duration-200 hover:border-foreground/25 hover:bg-accent/40 shadow-sm">
+          <div className="group relative flex min-h-[140px] flex-col justify-between rounded-[8px] border border-border bg-card p-5 transition-colors duration-200 hover:border-foreground/25 hover:bg-accent/40">
             <div>
               <div className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground mb-1.5 flex items-center justify-between">
                 <span>PENDING GATES</span>
-                <ShieldAlert className="w-4 h-4 text-amber-400" />
+                <ShieldAlert className="w-4 h-4 text-amber-600 dark:text-amber-400" />
               </div>
               <div className="text-3xl font-bold tracking-tight text-foreground tabular-nums">
                 {gates.length}
@@ -112,7 +112,7 @@ export default function GatesPage() {
             </div>
           </div>
 
-          <div className="group relative flex min-h-[140px] flex-col justify-between rounded-2xl border border-border bg-card p-5 transition-all duration-200 hover:border-foreground/25 hover:bg-accent/40 shadow-sm">
+          <div className="group relative flex min-h-[140px] flex-col justify-between rounded-[8px] border border-border bg-card p-5 transition-colors duration-200 hover:border-foreground/25 hover:bg-accent/40">
             <div>
               <div className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground mb-1.5 flex items-center justify-between">
                 <span>QUEUE STATUS</span>
@@ -126,13 +126,13 @@ export default function GatesPage() {
               <p className="text-[12.5px] leading-relaxed text-muted-foreground">
                 Operator intervention state
               </p>
-              <span className="font-mono text-[11px] text-muted-foreground bg-secondary px-2 py-0.5 rounded-full border border-border">
+              <span className="font-mono text-[11px] text-muted-foreground bg-secondary px-2 py-0.5 rounded-[4px] border border-border">
                 {gates.length === 0 ? 'Clear' : 'Pending'}
               </span>
             </div>
           </div>
 
-          <div className="group relative flex min-h-[140px] flex-col justify-between rounded-2xl border border-border bg-card p-5 transition-all duration-200 hover:border-foreground/25 hover:bg-accent/40 shadow-sm">
+          <div className="group relative flex min-h-[140px] flex-col justify-between rounded-[8px] border border-border bg-card p-5 transition-colors duration-200 hover:border-foreground/25 hover:bg-accent/40">
             <div>
               <div className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground mb-1.5 flex items-center justify-between">
                 <span>DEFAULT TIMEOUT</span>
@@ -146,13 +146,13 @@ export default function GatesPage() {
               <p className="text-[12.5px] leading-relaxed text-muted-foreground">
                 Automatic fallback expiration
               </p>
-              <span className="font-mono text-[11px] text-muted-foreground bg-secondary px-2 py-0.5 rounded-full border border-border">
+              <span className="font-mono text-[11px] text-muted-foreground bg-secondary px-2 py-0.5 rounded-[4px] border border-border">
                 Configured
               </span>
             </div>
           </div>
 
-          <div className="group relative flex min-h-[140px] flex-col justify-between rounded-2xl border border-border bg-card p-5 transition-all duration-200 hover:border-foreground/25 hover:bg-accent/40 shadow-sm">
+          <div className="group relative flex min-h-[140px] flex-col justify-between rounded-[8px] border border-border bg-card p-5 transition-colors duration-200 hover:border-foreground/25 hover:bg-accent/40">
             <div>
               <div className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground mb-1.5 flex items-center justify-between">
                 <span>CONCURRENCY</span>
@@ -166,7 +166,7 @@ export default function GatesPage() {
               <p className="text-[12.5px] leading-relaxed text-muted-foreground">
                 Strict single-resolution gate
               </p>
-              <span className="font-mono text-[11px] text-muted-foreground bg-secondary px-2 py-0.5 rounded-full border border-border">
+              <span className="font-mono text-[11px] text-muted-foreground bg-secondary px-2 py-0.5 rounded-[4px] border border-border">
                 Guaranteed
               </span>
             </div>
@@ -175,15 +175,15 @@ export default function GatesPage() {
 
         {/* Error message */}
         {error && (
-          <div className="p-4 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-300 text-xs flex items-center justify-between gap-3">
+          <div className="p-4 rounded-[8px] bg-destructive/10 border border-destructive/25 text-destructive text-xs flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
-              <ShieldAlert className="w-4 h-4 text-rose-400 shrink-0" />
+              <ShieldAlert className="w-4 h-4 text-destructive shrink-0" />
               <span className="leading-relaxed">{humanizeErrorMessage(error)}</span>
             </div>
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="px-3 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 font-medium transition-colors cursor-pointer text-xs shrink-0"
+              className="px-3 py-1.5 rounded-[4px] bg-destructive/15 hover:bg-destructive/25 text-destructive font-medium transition-colors cursor-pointer text-xs shrink-0"
             >
               Retry
             </button>
@@ -197,25 +197,25 @@ export default function GatesPage() {
               {[1, 2].map((i) => (
                 <div
                   key={i}
-                  className="rounded-2xl bg-card border border-border p-5 flex items-center justify-between animate-pulse"
+                  className="rounded-[8px] bg-card border border-border p-5 flex items-center justify-between animate-pulse"
                 >
                   <div className="flex items-start gap-3">
-                    <div className="w-8 h-8 rounded-xl bg-secondary" />
+                    <div className="w-8 h-8 rounded-[4px] bg-secondary" />
                     <div className="space-y-2">
-                      <div className="w-56 h-4 bg-secondary rounded-lg" />
-                      <div className="w-40 h-3 bg-secondary/50 rounded-lg" />
+                      <div className="w-56 h-4 bg-secondary rounded-[4px]" />
+                      <div className="w-40 h-3 bg-secondary/50 rounded-[4px]" />
                     </div>
                   </div>
                   <div className="flex items-center gap-2">
-                    <div className="w-20 h-9 bg-secondary rounded-xl" />
-                    <div className="w-20 h-9 bg-secondary rounded-xl" />
+                    <div className="w-20 h-9 bg-secondary rounded-[4px]" />
+                    <div className="w-20 h-9 bg-secondary rounded-[4px]" />
                   </div>
                 </div>
               ))}
             </div>
           ) : gates.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-border bg-card p-14 text-center">
-              <div className="w-12 h-12 rounded-2xl border border-border bg-secondary flex items-center justify-center mx-auto mb-3 text-muted-foreground">
+            <div className="rounded-[8px] border border-dashed border-border bg-card p-14 text-center">
+              <div className="w-12 h-12 rounded-[8px] border border-border bg-secondary flex items-center justify-center mx-auto mb-3 text-muted-foreground">
                 <UserCheck className="w-6 h-6" />
               </div>
               <h3 className="text-sm font-semibold text-foreground tracking-tight">Inbox Zero</h3>
@@ -241,11 +241,11 @@ export default function GatesPage() {
                       initial={{ opacity: 0, y: 4 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, scale: 0.98 }}
-                      className="group rounded-2xl border border-border bg-card hover:border-foreground/25 hover:bg-accent/40 p-5 transition-all shadow-sm"
+                      className="group rounded-[8px] border border-border bg-card hover:border-foreground/25 hover:bg-accent/40 p-5 transition-colors"
                     >
                       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                         <div className="flex items-start gap-3.5 min-w-0 flex-1">
-                          <div className="w-8 h-8 rounded-xl border border-amber-500/30 bg-amber-500/15 flex items-center justify-center shrink-0 text-amber-300 shadow-sm">
+                          <div className="w-8 h-8 rounded-[4px] border border-amber-500/30 bg-amber-500/10 flex items-center justify-center shrink-0 text-amber-700 dark:text-amber-300">
                             <ShieldAlert className="w-4 h-4" />
                           </div>
                           <div className="min-w-0 flex-1">
@@ -262,7 +262,7 @@ export default function GatesPage() {
                               {g.expires_at && (
                                 <>
                                   <span>•</span>
-                                  <span className="inline-flex items-center gap-1 text-amber-400">
+                                  <span className="inline-flex items-center gap-1 text-amber-700 dark:text-amber-400">
                                     <Clock className="w-3 h-3 shrink-0" />
                                     <span>expires {formatExpiry(g.expires_at)}</span>
                                   </span>
@@ -275,7 +275,7 @@ export default function GatesPage() {
                         <div className="flex items-center gap-2 flex-wrap w-full md:w-auto justify-end shrink-0 pt-2 md:pt-0 border-t md:border-t-0 border-border/40">
                           <Link
                             href={`/runs/${g.run_id}`}
-                            className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-foreground transition-colors px-3 py-2 rounded-xl hover:bg-secondary border border-border"
+                            className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-foreground transition-colors px-3 py-2 rounded-[4px] hover:bg-secondary border border-border"
                           >
                             <span>View Trace</span>
                             <ArrowRight className="w-3.5 h-3.5" />
@@ -287,7 +287,7 @@ export default function GatesPage() {
                             onClick={() =>
                               resolveMutation.mutate({ gateId: g.gate_id, resolution: 'reject' })
                             }
-                            className="inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-medium border border-rose-500/30 bg-rose-500/10 text-rose-300 hover:bg-rose-500/20 transition-all cursor-pointer disabled:opacity-50"
+                            className="inline-flex items-center gap-1.5 rounded-[4px] px-3.5 py-2 text-xs font-medium border border-rose-500/30 bg-rose-500/10 text-rose-700 dark:text-rose-300 hover:bg-rose-500/20 transition-colors cursor-pointer disabled:opacity-50"
                           >
                             {isRejectPending ? (
                               <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -303,7 +303,7 @@ export default function GatesPage() {
                             onClick={() =>
                               resolveMutation.mutate({ gateId: g.gate_id, resolution: 'approve' })
                             }
-                            className="inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-medium bg-foreground hover:bg-foreground/90 text-background transition-all cursor-pointer disabled:opacity-50 shadow-sm"
+                            className="inline-flex items-center gap-1.5 rounded-[4px] px-4 py-2 text-xs font-medium bg-primary hover:opacity-90 text-primary-foreground transition-opacity cursor-pointer disabled:opacity-50"
                           >
                             {isApprovePending ? (
                               <Loader2 className="w-3.5 h-3.5 animate-spin" />

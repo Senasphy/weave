@@ -41,7 +41,7 @@ export default function SettingsPage() {
           </div>
 
           <div className="flex items-center gap-2.5">
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-card border border-border text-xs font-mono text-foreground">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-[4px] bg-card border border-border text-xs font-mono text-foreground">
               <span className="w-1.5 h-1.5 rounded-full bg-muted-foreground" />
               <span>System: Operational</span>
             </div>
@@ -50,7 +50,7 @@ export default function SettingsPage() {
 
         {/* 2. Stat Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="group relative flex min-h-[130px] flex-col justify-between rounded-2xl border border-border bg-card p-5 transition-all duration-200 hover:border-foreground/25 hover:bg-accent/40 shadow-sm">
+          <div className="group relative flex min-h-[130px] flex-col justify-between rounded-[8px] border border-border bg-card p-5 transition-colors duration-200 hover:border-foreground/25 hover:bg-accent/40">
             <div>
               <div className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground mb-1.5 flex items-center justify-between">
                 <span>CONFIGURED MODELS</span>
@@ -64,13 +64,13 @@ export default function SettingsPage() {
               <p className="text-[12.5px] leading-relaxed text-muted-foreground">
                 Configured model rates
               </p>
-              <span className="font-mono text-[11px] text-muted-foreground bg-secondary px-2 py-0.5 rounded-full border border-border tabular-nums">
+              <span className="font-mono text-[11px] text-muted-foreground bg-secondary px-2 py-0.5 rounded-[4px] border border-border tabular-nums">
                 {models.length} models
               </span>
             </div>
           </div>
 
-          <div className="group relative flex min-h-[130px] flex-col justify-between rounded-2xl border border-border bg-card p-5 transition-all duration-200 hover:border-foreground/25 hover:bg-accent/40 shadow-sm">
+          <div className="group relative flex min-h-[130px] flex-col justify-between rounded-[8px] border border-border bg-card p-5 transition-colors duration-200 hover:border-foreground/25 hover:bg-accent/40">
             <div>
               <div className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground mb-1.5 flex items-center justify-between">
                 <span>AGENT TOOLS</span>
@@ -84,13 +84,13 @@ export default function SettingsPage() {
               <p className="text-[12.5px] leading-relaxed text-muted-foreground">
                 Sandboxed builtin tools
               </p>
-              <span className="font-mono text-[11px] text-muted-foreground bg-secondary px-2 py-0.5 rounded-full border border-border tabular-nums">
+              <span className="font-mono text-[11px] text-muted-foreground bg-secondary px-2 py-0.5 rounded-[4px] border border-border tabular-nums">
                 {tools.length} tools
               </span>
             </div>
           </div>
 
-          <div className="group relative flex min-h-[130px] flex-col justify-between rounded-2xl border border-border bg-card p-5 transition-all duration-200 hover:border-foreground/25 hover:bg-accent/40 shadow-sm">
+          <div className="group relative flex min-h-[130px] flex-col justify-between rounded-[8px] border border-border bg-card p-5 transition-colors duration-200 hover:border-foreground/25 hover:bg-accent/40">
             <div>
               <div className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground mb-1.5 flex items-center justify-between">
                 <span>PERMISSION GATING</span>
@@ -104,13 +104,13 @@ export default function SettingsPage() {
               <p className="text-[12.5px] leading-relaxed text-muted-foreground">
                 Side-effect authorization
               </p>
-              <span className="font-mono text-[11px] text-muted-foreground bg-secondary px-2 py-0.5 rounded-full border border-border">
+              <span className="font-mono text-[11px] text-muted-foreground bg-secondary px-2 py-0.5 rounded-[4px] border border-border">
                 Gated
               </span>
             </div>
           </div>
 
-          <div className="group relative flex min-h-[130px] flex-col justify-between rounded-2xl border border-border bg-card p-5 transition-all duration-200 hover:border-foreground/25 hover:bg-accent/40 shadow-sm">
+          <div className="group relative flex min-h-[130px] flex-col justify-between rounded-[8px] border border-border bg-card p-5 transition-colors duration-200 hover:border-foreground/25 hover:bg-accent/40">
             <div>
               <div className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground mb-1.5 flex items-center justify-between">
                 <span>DURABLE RUNTIME</span>
@@ -124,7 +124,7 @@ export default function SettingsPage() {
               <p className="text-[12.5px] leading-relaxed text-muted-foreground">
                 Attributable state &amp; checkpoints
               </p>
-              <span className="font-mono text-[11px] text-muted-foreground bg-secondary px-2 py-0.5 rounded-full border border-border">
+              <span className="font-mono text-[11px] text-muted-foreground bg-secondary px-2 py-0.5 rounded-[4px] border border-border">
                 Active
               </span>
             </div>
@@ -142,7 +142,7 @@ export default function SettingsPage() {
             </p>
           </div>
 
-          <div className="rounded-2xl border border-border bg-card shadow-sm overflow-hidden">
+          <div className="rounded-[8px] border border-border bg-card overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
@@ -171,7 +171,7 @@ export default function SettingsPage() {
                     models.map((m) => (
                       <tr
                         key={`${m.provider}:${m.model}`}
-                        className="hover:bg-white/[0.03] transition-colors"
+                        className="hover:bg-accent/40 transition-colors"
                       >
                         <td className="py-3.5 px-4 text-xs font-semibold text-foreground">
                           {m.provider}
@@ -186,7 +186,7 @@ export default function SettingsPage() {
                           ${m.output_per_mtok.toFixed(2)}
                         </td>
                         <td className="py-3.5 px-4 text-center">
-                          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border border-border bg-secondary text-foreground text-[11px] font-medium font-mono">
+                          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[4px] border border-border bg-secondary text-foreground text-[11px] font-medium font-mono">
                             <span className="w-1.5 h-1.5 rounded-full bg-muted-foreground" />
                             Active
                           </span>
@@ -211,7 +211,7 @@ export default function SettingsPage() {
             </p>
           </div>
 
-          <div className="rounded-2xl border border-border bg-card shadow-sm overflow-hidden">
+          <div className="rounded-[8px] border border-border bg-card overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
@@ -227,13 +227,13 @@ export default function SettingsPage() {
                   {tools.map((t) => (
                     <tr
                       key={t.id}
-                      className="hover:bg-white/[0.03] transition-colors"
+                      className="hover:bg-accent/40 transition-colors"
                     >
                       <td className="py-3.5 px-4 font-semibold text-xs font-mono text-foreground">
                         {t.id}
                       </td>
                       <td className="py-3.5 px-4 text-xs text-muted-foreground">
-                        <span className="px-2 py-0.5 rounded-md bg-secondary border border-border text-muted-foreground text-[11px] font-mono">
+                        <span className="px-2 py-0.5 rounded-[4px] bg-secondary border border-border text-muted-foreground text-[11px] font-mono">
                           {t.kind}
                         </span>
                       </td>
@@ -242,19 +242,19 @@ export default function SettingsPage() {
                       </td>
                       <td className="py-3.5 px-4 text-center">
                         {t.side_effect ? (
-                          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border border-amber-500/30 bg-amber-500/10 text-amber-300 text-[11px] font-medium font-mono">
-                            <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
+                          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[4px] border border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-300 text-[11px] font-medium font-mono">
+                            <span className="w-1.5 h-1.5 rounded-full bg-amber-600 dark:bg-amber-400" />
                             Side-Effects
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border border-border bg-secondary text-muted-foreground text-[11px] font-medium font-mono">
+                          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[4px] border border-border bg-secondary text-muted-foreground text-[11px] font-medium font-mono">
                             <span className="w-1.5 h-1.5 rounded-full bg-muted-foreground/60" />
                             Read-Only
                           </span>
                         )}
                       </td>
                       <td className="py-3.5 px-4 text-center">
-                        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border border-border bg-secondary text-foreground text-[11px] font-medium font-mono">
+                        <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[4px] border border-border bg-secondary text-foreground text-[11px] font-medium font-mono">
                           <span className="w-1.5 h-1.5 rounded-full bg-muted-foreground" />
                           Ready
                         </span>

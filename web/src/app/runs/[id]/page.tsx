@@ -238,7 +238,7 @@ export default function RunViewerPage() {
               type="button"
               disabled={cancelMutation.isPending}
               onClick={() => cancelMutation.mutate()}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium border border-rose-500/30 bg-rose-500/10 text-rose-300 hover:bg-rose-500/20 transition-all cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[4px] text-xs font-medium border border-rose-500/30 bg-rose-500/10 text-rose-700 dark:text-rose-300 hover:bg-rose-500/20 transition-colors cursor-pointer"
             >
               <StopCircle className="w-3.5 h-3.5" />
               <span>{cancelMutation.isPending ? 'Cancelling...' : 'Cancel'}</span>
@@ -249,7 +249,7 @@ export default function RunViewerPage() {
             type="button"
             disabled={replayMutation.isPending}
             onClick={() => replayMutation.mutate()}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-medium bg-card border border-border text-foreground hover:bg-secondary transition-all cursor-pointer shadow-sm"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-[4px] text-xs font-medium bg-card border border-border text-foreground hover:bg-secondary transition-colors cursor-pointer"
             title="Replay from recorded event logs"
           >
             <RotateCcw
@@ -364,13 +364,13 @@ export default function RunViewerPage() {
             transition={{ duration: 0.25, ease: 'easeInOut' }}
             className="overflow-hidden"
           >
-            <div className="bg-amber-500/15 border-b border-amber-500/30 px-6 py-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div className="bg-amber-500/10 border-b border-amber-500/30 px-6 py-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div className="flex items-center gap-3.5 min-w-0">
-                <div className="w-8 h-8 rounded-xl bg-amber-500/20 border border-amber-500/40 text-amber-300 flex items-center justify-center shrink-0">
+                <div className="w-8 h-8 rounded-[4px] bg-amber-500/15 border border-amber-500/35 text-amber-700 dark:text-amber-300 flex items-center justify-center shrink-0">
                   <ShieldAlert className="w-4 h-4" />
                 </div>
                 <div className="min-w-0">
-                  <span className="text-xs font-mono font-semibold text-amber-300 tracking-wide uppercase block">
+                  <span className="text-xs font-mono font-semibold text-amber-700 dark:text-amber-300 tracking-wide uppercase block">
                     Human Review Required
                   </span>
                   <p className="text-xs text-foreground mt-0.5 line-clamp-2">
@@ -384,7 +384,7 @@ export default function RunViewerPage() {
                   type="button"
                   disabled={resolveGateMutation.isPending}
                   onClick={() => resolveGateMutation.mutate('reject')}
-                  className="px-3.5 py-1.5 rounded-xl text-xs font-medium border border-rose-500/30 bg-rose-500/10 text-rose-300 hover:bg-rose-500/20 transition-all cursor-pointer"
+                  className="px-3.5 py-1.5 rounded-[4px] text-xs font-medium border border-rose-500/30 bg-rose-500/10 text-rose-700 dark:text-rose-300 hover:bg-rose-500/20 transition-colors cursor-pointer"
                 >
                   Reject
                 </button>
@@ -392,7 +392,7 @@ export default function RunViewerPage() {
                   type="button"
                   disabled={resolveGateMutation.isPending}
                   onClick={() => setIsResolveModalOpen(true)}
-                  className="px-3.5 py-1.5 rounded-xl text-xs font-medium bg-card border border-border text-foreground hover:bg-secondary transition-all cursor-pointer shadow-sm"
+                  className="px-3.5 py-1.5 rounded-[4px] text-xs font-medium bg-card border border-border text-foreground hover:bg-secondary transition-colors cursor-pointer"
                 >
                   Edit &amp; Approve...
                 </button>
@@ -400,7 +400,7 @@ export default function RunViewerPage() {
                   type="button"
                   disabled={resolveGateMutation.isPending}
                   onClick={() => resolveGateMutation.mutate('approve')}
-                  className="px-4 py-1.5 rounded-xl text-xs font-medium bg-foreground hover:bg-foreground/90 text-background transition-all cursor-pointer shadow-sm"
+                  className="px-4 py-1.5 rounded-[4px] text-xs font-medium bg-primary hover:opacity-90 text-primary-foreground transition-opacity cursor-pointer"
                 >
                   Approve
                 </button>
@@ -412,14 +412,14 @@ export default function RunViewerPage() {
 
       {/* Mobile Pane Switcher (< lg) */}
       <div className="lg:hidden px-3 py-2 bg-card border-b border-border flex items-center justify-between shrink-0 select-none">
-        <div className="inline-flex p-1 rounded-xl border border-border bg-secondary/60 gap-1 w-full sm:w-auto">
+        <div className="inline-flex p-1 rounded-[4px] border border-border bg-secondary/60 gap-1 w-full sm:w-auto">
           <button
             type="button"
             onClick={() => setMobilePane('timeline')}
             className={cn(
-              'flex-1 sm:flex-none px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all text-center',
+              'flex-1 sm:flex-none px-3.5 py-1.5 rounded-[2px] text-xs font-medium transition-colors text-center',
               mobilePane === 'timeline'
-                ? 'bg-card text-foreground border border-border shadow-sm font-semibold'
+                ? 'bg-primary text-primary-foreground font-medium'
                 : 'text-muted-foreground hover:text-foreground'
             )}
           >
@@ -429,9 +429,9 @@ export default function RunViewerPage() {
             type="button"
             onClick={() => setMobilePane('inspector')}
             className={cn(
-              'flex-1 sm:flex-none px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all text-center',
+              'flex-1 sm:flex-none px-3.5 py-1.5 rounded-[2px] text-xs font-medium transition-colors text-center',
               mobilePane === 'inspector'
-                ? 'bg-card text-foreground border border-border shadow-sm font-semibold'
+                ? 'bg-primary text-primary-foreground font-medium'
                 : 'text-muted-foreground hover:text-foreground'
             )}
           >
@@ -450,14 +450,14 @@ export default function RunViewerPage() {
           )}
         >
           <div className="h-12 px-4 border-b border-border flex items-center justify-between shrink-0 bg-card">
-            <div className="inline-flex p-1 rounded-xl border border-border bg-secondary/60 gap-1">
+            <div className="inline-flex p-1 rounded-[4px] border border-border bg-secondary/60 gap-1">
               <button
                 type="button"
                 onClick={() => setActiveTab('timeline')}
                 className={cn(
-                  'px-3 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer',
+                  'px-3 py-1 rounded-[2px] text-xs font-medium transition-colors cursor-pointer',
                   activeTab === 'timeline'
-                    ? 'bg-card text-foreground border border-border shadow-sm font-semibold'
+                    ? 'bg-primary text-primary-foreground font-medium'
                     : 'text-muted-foreground hover:text-foreground'
                 )}
               >
@@ -467,9 +467,9 @@ export default function RunViewerPage() {
                 type="button"
                 onClick={() => setActiveTab('narration')}
                 className={cn(
-                  'px-3 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer',
+                  'px-3 py-1 rounded-[2px] text-xs font-medium transition-colors cursor-pointer',
                   activeTab === 'narration'
-                    ? 'bg-card text-foreground border border-border shadow-sm font-semibold'
+                    ? 'bg-primary text-primary-foreground font-medium'
                     : 'text-muted-foreground hover:text-foreground'
                 )}
               >
@@ -511,7 +511,7 @@ export default function RunViewerPage() {
                         'py-3 px-4 flex items-start gap-3 cursor-pointer transition-colors group',
                         isSelected
                           ? 'bg-accent/80 border-l-2 border-foreground'
-                          : 'hover:bg-white/[0.02] border-l-2 border-transparent'
+                          : 'hover:bg-accent/35 border-l-2 border-transparent'
                       )}
                     >
                       <div className="text-[11px] tabular-nums font-mono text-muted-foreground w-7 text-right shrink-0 mt-0.5 select-none font-medium">
@@ -632,7 +632,7 @@ export default function RunViewerPage() {
                   <label className="block text-[11px] font-mono font-semibold text-muted-foreground uppercase tracking-wider">
                     Target Node
                   </label>
-                  <div className="bg-card border border-border rounded-xl px-3.5 py-2 text-xs text-foreground font-mono flex items-center gap-2 shadow-sm">
+                  <div className="bg-card border border-border rounded-[4px] px-3.5 py-2 text-xs text-foreground font-mono flex items-center gap-2">
                     <span className="w-1.5 h-1.5 rounded-full bg-foreground" />
                     <span>{selectedEvent.node_id}</span>
                   </div>
@@ -644,7 +644,7 @@ export default function RunViewerPage() {
                   <label className="block text-[11px] font-mono font-semibold text-muted-foreground uppercase tracking-wider">
                     Step ID
                   </label>
-                  <div className="bg-card border border-border rounded-xl px-3.5 py-2 text-xs text-foreground font-mono shadow-sm">
+                  <div className="bg-card border border-border rounded-[4px] px-3.5 py-2 text-xs text-foreground font-mono">
                     {selectedEvent.step_id}
                   </div>
                 </div>
@@ -675,7 +675,7 @@ export default function RunViewerPage() {
                     )}
                   </button>
                 </div>
-                <pre className="bg-card border border-border rounded-xl p-4 font-mono text-xs text-foreground overflow-x-auto whitespace-pre leading-relaxed select-text shadow-sm">
+                <pre className="bg-card border border-border rounded-[8px] p-4 font-mono text-xs text-foreground overflow-x-auto whitespace-pre leading-relaxed select-text">
                   {JSON.stringify(selectedEvent.payload, null, 2)}
                 </pre>
               </div>
@@ -688,7 +688,7 @@ export default function RunViewerPage() {
                       <span>Run Final Output</span>
                     </label>
                   </div>
-                  <pre className="bg-card border border-border rounded-xl p-4 font-mono text-xs text-foreground overflow-x-auto whitespace-pre leading-relaxed select-text shadow-sm">
+                  <pre className="bg-card border border-border rounded-[8px] p-4 font-mono text-xs text-foreground overflow-x-auto whitespace-pre leading-relaxed select-text">
                     {JSON.stringify(run?.output, null, 2)}
                   </pre>
                 </div>
@@ -696,11 +696,11 @@ export default function RunViewerPage() {
 
               {Boolean(run?.error) && (
                 <div className="space-y-1.5 pt-2">
-                  <label className="block text-[11px] font-mono font-semibold text-rose-400 uppercase tracking-wider flex items-center gap-1.5">
+                  <label className="block text-[11px] font-mono font-semibold text-destructive uppercase tracking-wider flex items-center gap-1.5">
                     <XCircle className="w-3.5 h-3.5" />
                     <span>Execution Error</span>
                   </label>
-                  <div className="bg-rose-500/10 border border-rose-500/20 rounded-xl p-4 font-mono text-xs text-rose-300 overflow-x-auto whitespace-pre-wrap select-text">
+                  <div className="bg-destructive/10 border border-destructive/25 rounded-[8px] p-4 font-mono text-xs text-destructive overflow-x-auto whitespace-pre-wrap select-text">
                     {humanizeErrorMessage(run?.error)}
                   </div>
                 </div>
@@ -718,8 +718,8 @@ export default function RunViewerPage() {
       {/* Edit & Approve Modal */}
       <Dialog.Root open={isResolveModalOpen} onOpenChange={setIsResolveModalOpen}>
         <Dialog.Portal>
-          <Dialog.Overlay className="fixed inset-0 z-50 bg-black/75 backdrop-blur-md animate-in fade-in-0 duration-150" />
-          <Dialog.Content className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-50 w-full max-w-lg bg-card border border-border rounded-2xl shadow-2xl p-6 focus:outline-none animate-in fade-in-0 zoom-in-95 duration-150 text-foreground">
+          <Dialog.Overlay className="fixed inset-0 z-50 bg-black/50 dark:bg-black/70 backdrop-blur-sm animate-in fade-in-0 duration-150" />
+          <Dialog.Content className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-50 w-full max-w-lg bg-card border border-border rounded-[8px] shadow-xl p-6 focus:outline-none animate-in fade-in-0 zoom-in-95 duration-150 text-foreground">
             <div className="flex items-center justify-between pb-3 border-b border-border">
               <Dialog.Title className="text-sm font-semibold text-foreground">
                 Edit &amp; Approve Parameters
@@ -727,7 +727,7 @@ export default function RunViewerPage() {
               <Dialog.Close asChild>
                 <button
                   type="button"
-                  className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors cursor-pointer"
+                  className="p-1.5 rounded-[4px] text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -743,7 +743,7 @@ export default function RunViewerPage() {
                 rows={7}
                 value={editedPayload}
                 onChange={(e) => setEditedPayload(e.target.value)}
-                className="w-full bg-secondary border border-border rounded-xl p-3 text-xs text-foreground font-mono focus:border-white/20 outline-none resize-none transition-colors"
+                className="w-full bg-background border border-border rounded-[4px] p-3 text-xs text-foreground font-mono focus:border-foreground/40 outline-none resize-none transition-colors"
                 placeholder="{\n  &quot;approved&quot;: true\n}"
               />
             </div>
@@ -752,7 +752,7 @@ export default function RunViewerPage() {
               <button
                 type="button"
                 onClick={() => setIsResolveModalOpen(false)}
-                className="px-3.5 py-2 rounded-xl text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors cursor-pointer"
+                className="px-3.5 py-2 rounded-[4px] text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors cursor-pointer"
               >
                 Cancel
               </button>
@@ -760,7 +760,7 @@ export default function RunViewerPage() {
                 type="button"
                 disabled={resolveGateMutation.isPending}
                 onClick={() => resolveGateMutation.mutate('edit')}
-                className="px-4 py-2 rounded-xl text-xs font-medium bg-foreground text-background hover:opacity-90 transition-opacity disabled:opacity-50 cursor-pointer shadow-md"
+                className="px-4 py-2 rounded-[4px] text-xs font-medium bg-primary text-primary-foreground hover:opacity-90 transition-opacity disabled:opacity-50 cursor-pointer"
               >
                 {resolveGateMutation.isPending ? 'Submitting...' : 'Submit Edited Approval'}
               </button>
