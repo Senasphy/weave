@@ -14,7 +14,7 @@ import {
   X,
   ArrowRight,
   UserCheck,
-  Sparkles,
+  Lock,
   Loader2,
   FileCode,
 } from 'lucide-react';
@@ -122,11 +122,11 @@ export default function GatesPage() {
                 {gates.length === 0 ? 'Inbox Zero' : 'Review Active'}
               </div>
             </div>
-            <div className="flex items-end justify-between pt-3">
+            <div className="flex items-end justify-between gap-2 pt-3">
               <p className="text-[12.5px] leading-relaxed text-muted-foreground">
                 Operator intervention state
               </p>
-              <span className="font-mono text-[11px] text-muted-foreground bg-secondary px-2 py-0.5 rounded-[4px] border border-border">
+              <span className="font-mono text-[11px] text-muted-foreground bg-secondary px-2 py-0.5 rounded-[4px] border border-border whitespace-nowrap shrink-0">
                 {gates.length === 0 ? 'Clear' : 'Pending'}
               </span>
             </div>
@@ -142,11 +142,11 @@ export default function GatesPage() {
                 24h
               </div>
             </div>
-            <div className="flex items-end justify-between pt-3">
+            <div className="flex items-end justify-between gap-2 pt-3">
               <p className="text-[12.5px] leading-relaxed text-muted-foreground">
                 Automatic fallback expiration
               </p>
-              <span className="font-mono text-[11px] text-muted-foreground bg-secondary px-2 py-0.5 rounded-[4px] border border-border">
+              <span className="font-mono text-[11px] text-muted-foreground bg-secondary px-2 py-0.5 rounded-[4px] border border-border whitespace-nowrap shrink-0">
                 Configured
               </span>
             </div>
@@ -156,17 +156,17 @@ export default function GatesPage() {
             <div>
               <div className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground mb-1.5 flex items-center justify-between">
                 <span>CONCURRENCY</span>
-                <Sparkles className="w-4 h-4 text-muted-foreground/60" />
+                <Lock className="w-4 h-4 text-muted-foreground/60" />
               </div>
               <div className="text-3xl font-bold tracking-tight text-foreground">
                 Atomic
               </div>
             </div>
-            <div className="flex items-end justify-between pt-3">
+            <div className="flex items-end justify-between gap-2 pt-3">
               <p className="text-[12.5px] leading-relaxed text-muted-foreground">
                 Strict single-resolution gate
               </p>
-              <span className="font-mono text-[11px] text-muted-foreground bg-secondary px-2 py-0.5 rounded-[4px] border border-border">
+              <span className="font-mono text-[11px] text-muted-foreground bg-secondary px-2 py-0.5 rounded-[4px] border border-border whitespace-nowrap shrink-0">
                 Guaranteed
               </span>
             </div>

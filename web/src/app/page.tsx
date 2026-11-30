@@ -10,6 +10,8 @@ import {
   Plus,
   Search,
   Network,
+  Activity,
+  AlertTriangle,
   Clock,
   ArrowRight,
   ArrowUpRight,
@@ -278,11 +280,11 @@ export default function WorkflowsPage() {
                 {workflows.length}
               </div>
             </div>
-            <div className="flex items-end justify-between pt-3">
+            <div className="flex items-end justify-between gap-2 pt-3">
               <p className="text-[12.5px] leading-relaxed text-muted-foreground">
                 Configured pipeline graphs
               </p>
-              <span className="font-mono text-[11px] text-muted-foreground bg-secondary px-2 py-0.5 rounded-[4px] border border-border tabular-nums">
+              <span className="font-mono text-[11px] text-muted-foreground bg-secondary px-2 py-0.5 rounded-[4px] border border-border tabular-nums whitespace-nowrap shrink-0">
                 {workflows.length} active
               </span>
             </div>
@@ -293,13 +295,13 @@ export default function WorkflowsPage() {
             <div>
               <div className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground mb-1.5 flex items-center justify-between">
                 <span>ACTIVE EXECUTIONS</span>
-                <Play className="w-4 h-4 text-muted-foreground/60" />
+                <Activity className="w-4 h-4 text-muted-foreground/60" />
               </div>
               <div className="text-3xl font-bold tracking-tight text-foreground tabular-nums">
                 {activeRunsCount}
               </div>
             </div>
-            <div className="flex items-end justify-between pt-3">
+            <div className="flex items-end justify-between gap-2 pt-3">
               <p className="text-[12.5px] leading-relaxed text-muted-foreground">
                 Currently active runs
               </p>
@@ -316,13 +318,13 @@ export default function WorkflowsPage() {
             <div>
               <div className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground mb-1.5 flex items-center justify-between">
                 <span>FAILED RUNS</span>
-                <Clock className="w-4 h-4 text-rose-600 dark:text-rose-400" />
+                <AlertTriangle className="w-4 h-4 text-rose-600 dark:text-rose-400" />
               </div>
               <div className="text-3xl font-bold tracking-tight text-foreground tabular-nums">
                 {failedRunsCount}
               </div>
             </div>
-            <div className="flex items-end justify-between pt-3">
+            <div className="flex items-end justify-between gap-2 pt-3">
               <p className="text-[12.5px] leading-relaxed text-muted-foreground">
                 Halted by budget or error
               </p>
@@ -344,7 +346,7 @@ export default function WorkflowsPage() {
                 {pendingGatesCount}
               </div>
             </div>
-            <div className="flex items-end justify-between pt-3">
+            <div className="flex items-end justify-between gap-2 pt-3">
               <p className="text-[12.5px] leading-relaxed text-muted-foreground">
                 Awaiting human review
               </p>
@@ -360,12 +362,12 @@ export default function WorkflowsPage() {
         {/* 3. Subheader: Segmented Tabs (Left) + Search & Filter & View Toggle (Right) */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pt-1">
           {/* Segmented Tabs */}
-          <div className="p-1 rounded-[4px] bg-secondary/60 border border-border inline-flex items-center gap-1">
+          <div className="p-1 rounded-[4px] bg-secondary/60 border border-border flex w-full md:w-auto md:inline-flex items-center gap-1">
             <button
               type="button"
               onClick={() => setActiveTab('all')}
               className={cn(
-                'px-3.5 py-1.5 rounded-[2px] text-xs font-medium transition-colors cursor-pointer',
+                'flex-1 md:flex-initial text-center px-3.5 py-1.5 rounded-[2px] text-xs font-medium transition-colors cursor-pointer whitespace-nowrap',
                 activeTab === 'all'
                   ? 'bg-primary text-primary-foreground font-medium'
                   : 'text-muted-foreground hover:text-foreground'
@@ -377,7 +379,7 @@ export default function WorkflowsPage() {
               type="button"
               onClick={() => setActiveTab('active')}
               className={cn(
-                'px-3.5 py-1.5 rounded-[2px] text-xs font-medium transition-colors cursor-pointer',
+                'flex-1 md:flex-initial text-center px-3.5 py-1.5 rounded-[2px] text-xs font-medium transition-colors cursor-pointer whitespace-nowrap',
                 activeTab === 'active'
                   ? 'bg-primary text-primary-foreground font-medium'
                   : 'text-muted-foreground hover:text-foreground'
@@ -389,7 +391,7 @@ export default function WorkflowsPage() {
               type="button"
               onClick={() => setActiveTab('templates')}
               className={cn(
-                'px-3.5 py-1.5 rounded-[2px] text-xs font-medium transition-colors cursor-pointer',
+                'flex-1 md:flex-initial text-center px-3.5 py-1.5 rounded-[2px] text-xs font-medium transition-colors cursor-pointer whitespace-nowrap',
                 activeTab === 'templates'
                   ? 'bg-primary text-primary-foreground font-medium'
                   : 'text-muted-foreground hover:text-foreground'

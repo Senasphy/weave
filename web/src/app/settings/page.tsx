@@ -60,11 +60,11 @@ export default function SettingsPage() {
                 {models.length}
               </div>
             </div>
-            <div className="flex items-end justify-between pt-3">
+            <div className="flex items-end justify-between gap-2 pt-3">
               <p className="text-[12.5px] leading-relaxed text-muted-foreground">
                 Configured model rates
               </p>
-              <span className="font-mono text-[11px] text-muted-foreground bg-secondary px-2 py-0.5 rounded-[4px] border border-border tabular-nums">
+              <span className="font-mono text-[11px] text-muted-foreground bg-secondary px-2 py-0.5 rounded-[4px] border border-border tabular-nums whitespace-nowrap shrink-0">
                 {models.length} models
               </span>
             </div>
@@ -80,11 +80,11 @@ export default function SettingsPage() {
                 {tools.length}
               </div>
             </div>
-            <div className="flex items-end justify-between pt-3">
+            <div className="flex items-end justify-between gap-2 pt-3">
               <p className="text-[12.5px] leading-relaxed text-muted-foreground">
                 Sandboxed builtin tools
               </p>
-              <span className="font-mono text-[11px] text-muted-foreground bg-secondary px-2 py-0.5 rounded-[4px] border border-border tabular-nums">
+              <span className="font-mono text-[11px] text-muted-foreground bg-secondary px-2 py-0.5 rounded-[4px] border border-border tabular-nums whitespace-nowrap shrink-0">
                 {tools.length} tools
               </span>
             </div>
@@ -100,11 +100,11 @@ export default function SettingsPage() {
                 Enforced
               </div>
             </div>
-            <div className="flex items-end justify-between pt-3">
+            <div className="flex items-end justify-between gap-2 pt-3">
               <p className="text-[12.5px] leading-relaxed text-muted-foreground">
                 Side-effect authorization
               </p>
-              <span className="font-mono text-[11px] text-muted-foreground bg-secondary px-2 py-0.5 rounded-[4px] border border-border">
+              <span className="font-mono text-[11px] text-muted-foreground bg-secondary px-2 py-0.5 rounded-[4px] border border-border whitespace-nowrap shrink-0">
                 Gated
               </span>
             </div>
@@ -120,11 +120,11 @@ export default function SettingsPage() {
                 Cloud Ledger
               </div>
             </div>
-            <div className="flex items-end justify-between pt-3">
+            <div className="flex items-end justify-between gap-2 pt-3">
               <p className="text-[12.5px] leading-relaxed text-muted-foreground">
                 Attributable state &amp; checkpoints
               </p>
-              <span className="font-mono text-[11px] text-muted-foreground bg-secondary px-2 py-0.5 rounded-[4px] border border-border">
+              <span className="font-mono text-[11px] text-muted-foreground bg-secondary px-2 py-0.5 rounded-[4px] border border-border whitespace-nowrap shrink-0">
                 Active
               </span>
             </div>

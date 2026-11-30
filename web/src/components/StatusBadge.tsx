@@ -108,7 +108,7 @@ export function StatusBadge({
   return (
     <span
       className={cn(
-        'inline-flex items-center font-medium border rounded-[4px] select-none transition-colors',
+        'inline-flex items-center font-medium border rounded-[4px] select-none transition-colors whitespace-nowrap shrink-0',
         size === 'xs'
           ? 'gap-1.5 px-2 py-0.5 text-[11px] leading-tight tracking-tight'
           : 'gap-2 px-2.5 py-1 text-xs leading-tight',

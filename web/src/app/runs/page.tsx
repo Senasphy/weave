@@ -139,11 +139,11 @@ export default function RunsPage() {
                 {runs.length}
               </div>
             </div>
-            <div className="flex items-end justify-between pt-3">
+            <div className="flex items-end justify-between gap-2 pt-3">
               <p className="text-[12.5px] leading-relaxed text-muted-foreground">
                 All workflow invocations
               </p>
-              <span className="font-mono text-[11px] text-muted-foreground bg-secondary px-2 py-0.5 rounded-[4px] border border-border tabular-nums">
+              <span className="font-mono text-[11px] text-muted-foreground bg-secondary px-2 py-0.5 rounded-[4px] border border-border tabular-nums whitespace-nowrap shrink-0">
                 {runs.length} total
               </span>
             </div>
@@ -217,7 +217,7 @@ export default function RunsPage() {
 
         {/* 3. Subheader: Filter Tabs & Search */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pt-1">
-          <div className="p-1 rounded-[4px] bg-secondary/60 border border-border inline-flex items-center gap-1 overflow-x-auto max-w-full">
+          <div className="p-1 rounded-[4px] bg-secondary/60 border border-border flex w-full md:w-auto md:inline-flex items-center gap-1 overflow-x-auto max-w-full">
             {FILTER_TABS.map((tab) => {
               const isActive = statusFilter === tab.value;
               return (
@@ -226,7 +226,7 @@ export default function RunsPage() {
                   type="button"
                   onClick={() => setStatusFilter(tab.value)}
                   className={cn(
-                    'px-3.5 py-1.5 rounded-[2px] text-xs font-medium transition-colors cursor-pointer whitespace-nowrap',
+                    'flex-1 md:flex-initial text-center px-3.5 py-1.5 rounded-[2px] text-xs font-medium transition-colors cursor-pointer whitespace-nowrap',
                     isActive
                       ? 'bg-primary text-primary-foreground font-medium'
                       : 'text-muted-foreground hover:text-foreground'
