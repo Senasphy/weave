@@ -113,7 +113,7 @@ export function EditorToolbar({
       role="toolbar"
       aria-label="Editor Palette & Controls"
       className={cn(
-        'absolute top-3 left-3 sm:top-4 sm:left-4 z-10 flex items-center gap-1 sm:gap-1.5 p-1 sm:p-1.5 rounded-2xl bg-card/90 border border-border select-none shadow-2xl backdrop-blur-md max-w-[calc(100vw-1.5rem)] overflow-x-auto no-scrollbar',
+        'absolute top-3 left-3 sm:top-4 sm:left-4 z-10 flex items-center gap-1 sm:gap-1.5 p-1 sm:p-1.5 rounded-[8px] bg-card/95 border border-border select-none shadow-md backdrop-blur-md max-w-[calc(100vw-1.5rem)] overflow-x-auto no-scrollbar',
         className
       )}
     >
@@ -124,7 +124,7 @@ export function EditorToolbar({
           draggable
           onDragStart={(e) => handleDragStart(e, 'agent')}
           onClick={() => handleAddNode('agent')}
-          className="group flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-secondary transition-all cursor-grab active:cursor-grabbing"
+          className="group flex items-center gap-1.5 px-2.5 py-1.5 rounded-[4px] text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors cursor-grab active:cursor-grabbing"
           title="Click to add at center, or drag onto canvas"
         >
           <GripVertical className="w-3 h-3 text-muted-foreground/30 group-hover:text-muted-foreground/80 transition-colors" />
@@ -137,7 +137,7 @@ export function EditorToolbar({
           draggable
           onDragStart={(e) => handleDragStart(e, 'gate')}
           onClick={() => handleAddNode('gate')}
-          className="group flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-secondary transition-all cursor-grab active:cursor-grabbing"
+          className="group flex items-center gap-1.5 px-2.5 py-1.5 rounded-[4px] text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors cursor-grab active:cursor-grabbing"
           title="Click to add at center, or drag onto canvas"
         >
           <GripVertical className="w-3 h-3 text-muted-foreground/30 group-hover:text-muted-foreground/80 transition-colors" />
@@ -150,7 +150,7 @@ export function EditorToolbar({
           draggable
           onDragStart={(e) => handleDragStart(e, 'router')}
           onClick={() => handleAddNode('router')}
-          className="group flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-secondary transition-all cursor-grab active:cursor-grabbing"
+          className="group flex items-center gap-1.5 px-2.5 py-1.5 rounded-[4px] text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors cursor-grab active:cursor-grabbing"
           title="Click to add at center, or drag onto canvas"
         >
           <GripVertical className="w-3 h-3 text-muted-foreground/30 group-hover:text-muted-foreground/80 transition-colors" />
@@ -163,7 +163,7 @@ export function EditorToolbar({
           draggable
           onDragStart={(e) => handleDragStart(e, 'fan_out')}
           onClick={() => handleAddNode('fan_out')}
-          className="group flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-secondary transition-all cursor-grab active:cursor-grabbing"
+          className="group flex items-center gap-1.5 px-2.5 py-1.5 rounded-[4px] text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors cursor-grab active:cursor-grabbing"
           title="Click to add at center, or drag onto canvas"
         >
           <GripVertical className="w-3 h-3 text-muted-foreground/30 group-hover:text-muted-foreground/80 transition-colors" />
@@ -203,7 +203,7 @@ export function EditorToolbar({
       <div className="h-4 w-px bg-border mx-0.5" />
 
       {/* View Mode Toggle: Canvas vs Outline */}
-      <div className="flex items-center gap-0.5 p-1 rounded-xl bg-secondary/60 border border-border">
+      <div className="flex items-center gap-0.5 p-1 rounded-[4px] bg-secondary/60 border border-border">
         <button
           type="button"
           onClick={() => {
@@ -213,9 +213,9 @@ export function EditorToolbar({
             }
           }}
           className={cn(
-            'p-1.5 rounded-lg transition-all cursor-pointer',
+            'p-1.5 rounded-[2px] transition-colors cursor-pointer',
             currentViewMode === 'canvas'
-              ? 'bg-card text-foreground border border-border shadow-sm'
+              ? 'bg-primary text-primary-foreground'
               : 'text-muted-foreground hover:text-foreground'
           )}
           title="Canvas Visual View"
@@ -227,9 +227,9 @@ export function EditorToolbar({
           type="button"
           onClick={() => handleSetViewMode('outline')}
           className={cn(
-            'p-1.5 rounded-lg transition-all cursor-pointer',
+            'p-1.5 rounded-[2px] transition-colors cursor-pointer',
             currentViewMode === 'outline'
-              ? 'bg-card text-foreground border border-border shadow-sm'
+              ? 'bg-primary text-primary-foreground'
               : 'text-muted-foreground hover:text-foreground'
           )}
           title="Outline Tree View"

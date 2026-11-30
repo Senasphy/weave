@@ -55,7 +55,7 @@ export function OutlineView() {
       case 'on_success':
         return 'bg-secondary text-foreground border-border';
       case 'on_failure':
-        return 'bg-rose-500/10 text-rose-300 border-rose-500/20';
+        return 'bg-rose-500/10 text-rose-700 dark:text-rose-300 border-rose-500/25';
       case 'when':
         return 'bg-secondary text-foreground border-border';
       case 'default':
@@ -83,10 +83,10 @@ export function OutlineView() {
         </div>
 
         <div className="flex items-center gap-2 text-xs font-mono text-muted-foreground tabular-nums">
-          <span className="px-2.5 py-1 rounded-lg bg-card border border-border">
+          <span className="px-2.5 py-1 rounded-[4px] bg-card border border-border">
             {graph.nodes.length} nodes
           </span>
-          <span className="px-2.5 py-1 rounded-lg bg-card border border-border">
+          <span className="px-2.5 py-1 rounded-[4px] bg-card border border-border">
             {graph.edges.length} edges
           </span>
         </div>
@@ -94,7 +94,7 @@ export function OutlineView() {
 
       {/* Nodes list */}
       {(graph?.nodes || []).length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-border bg-card p-12 text-center">
+        <div className="rounded-[8px] border border-dashed border-border bg-card p-12 text-center">
           <p className="text-xs text-muted-foreground">
             Workflow graph has no nodes. Use the palette toolbar above to add your first agent.
           </p>
@@ -113,10 +113,10 @@ export function OutlineView() {
                 tabIndex={0}
                 onClick={() => selectNode(node.id)}
                 className={cn(
-                  'rounded-2xl border p-4 transition-all text-left group bg-card shadow-sm cursor-pointer',
+                  'rounded-[8px] border p-4 transition-colors text-left group bg-card cursor-pointer',
                   isSelected
-                    ? 'border-foreground/80 ring-1 ring-foreground/20 shadow-md'
-                    : 'border-border hover:border-white/20'
+                    ? 'border-foreground ring-1 ring-foreground/20'
+                    : 'border-border hover:border-foreground/30'
                 )}
               >
                 <div className="flex items-start justify-between gap-4">
@@ -124,7 +124,7 @@ export function OutlineView() {
                     <span className="text-xs font-mono font-semibold text-muted-foreground w-6 tabular-nums">
                       #{index + 1}
                     </span>
-                    <div className="w-7 h-7 rounded-lg border border-border bg-secondary flex items-center justify-center shrink-0 shadow-sm">
+                    <div className="w-7 h-7 rounded-[4px] border border-border bg-secondary flex items-center justify-center shrink-0">
                       {visual.icon}
                     </div>
 
@@ -133,11 +133,11 @@ export function OutlineView() {
                         <span className="text-xs font-semibold text-foreground truncate">
                           {node.label || node.id}
                         </span>
-                        <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded-full bg-secondary text-muted-foreground border border-border font-medium">
+                        <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded-[4px] bg-secondary text-muted-foreground border border-border font-medium">
                           {node.type}
                         </span>
                         {node.is_entry && (
-                          <span className="rounded-full bg-secondary text-foreground border border-border px-2 py-0.5 text-[10px] flex items-center gap-1 font-mono font-medium">
+                          <span className="rounded-[4px] bg-secondary text-foreground border border-border px-2 py-0.5 text-[10px] flex items-center gap-1 font-mono font-medium">
                             entry
                           </span>
                         )}
@@ -155,7 +155,7 @@ export function OutlineView() {
                       e.stopPropagation();
                       deleteNode(node.id);
                     }}
-                    className="text-muted-foreground hover:text-rose-400 p-1.5 rounded-lg hover:bg-rose-500/10 transition-colors opacity-60 group-hover:opacity-100 shrink-0 cursor-pointer"
+                    className="text-muted-foreground hover:text-destructive p-1.5 rounded-[4px] hover:bg-destructive/10 transition-colors opacity-60 group-hover:opacity-100 shrink-0 cursor-pointer"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>

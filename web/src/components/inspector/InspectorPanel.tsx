@@ -49,7 +49,7 @@ function ToggleSwitch({ checked, onChange, label, description, disabled }: Toggl
         }
       }}
       className={cn(
-        'flex items-center justify-between gap-3 p-3 rounded-xl bg-secondary/60 border border-border hover:bg-accent/40 transition-colors cursor-pointer select-none group',
+        'flex items-center justify-between gap-3 p-3 rounded-[4px] bg-secondary/60 border border-border hover:bg-accent/40 transition-colors cursor-pointer select-none group',
         disabled && 'opacity-50 cursor-not-allowed'
       )}
     >
@@ -81,13 +81,13 @@ function ToggleSwitch({ checked, onChange, label, description, disabled }: Toggl
 }
 
 const inputClass =
-  'w-full rounded-xl bg-secondary border border-border focus:border-white/20 px-3 py-2 text-xs text-foreground placeholder:text-muted-foreground transition-all focus:outline-none';
+  'w-full rounded-[4px] bg-background border border-border focus:border-foreground/40 px-3 py-2 text-xs text-foreground placeholder:text-muted-foreground transition-colors focus:outline-none';
 
 const selectClass =
-  'w-full rounded-xl bg-secondary border border-border focus:border-white/20 px-3 py-2 text-xs text-foreground transition-all focus:outline-none [&>option]:bg-card [&>option]:text-foreground';
+  'w-full rounded-[4px] bg-background border border-border focus:border-foreground/40 px-3 py-2 text-xs text-foreground transition-colors focus:outline-none [&>option]:bg-card [&>option]:text-foreground';
 
 const textareaClass =
-  'w-full rounded-xl bg-secondary border border-border focus:border-white/20 p-3 text-xs font-mono min-h-[80px] text-foreground placeholder:text-muted-foreground transition-all focus:outline-none resize-y';
+  'w-full rounded-[4px] bg-background border border-border focus:border-foreground/40 p-3 text-xs font-mono min-h-[80px] text-foreground placeholder:text-muted-foreground transition-colors focus:outline-none resize-y';
 
 export function InspectorPanel() {
   const {
@@ -254,7 +254,7 @@ export function InspectorPanel() {
               if (selectedNodeId) deleteNode(selectedNodeId);
               if (selectedEdgeId) deleteEdge(selectedEdgeId);
             }}
-            className="p-1.5 rounded-lg text-rose-400 hover:text-rose-300 hover:bg-rose-500/10 transition-colors cursor-pointer"
+            className="p-1.5 rounded-[4px] text-destructive hover:bg-destructive/10 transition-colors cursor-pointer"
           >
             <Trash2 className="w-3.5 h-3.5" />
           </button>
@@ -453,7 +453,7 @@ export function InspectorPanel() {
                       type="button"
                       onClick={handleAddTool}
                       disabled={!newToolInput.trim()}
-                      className="px-3.5 py-2 rounded-xl bg-foreground text-background text-xs font-medium disabled:opacity-40 disabled:cursor-not-allowed hover:opacity-90 transition-opacity shrink-0 cursor-pointer shadow-sm"
+                      className="px-3.5 py-2 rounded-[4px] bg-primary text-primary-foreground text-xs font-medium disabled:opacity-40 disabled:cursor-not-allowed hover:opacity-90 transition-opacity shrink-0 cursor-pointer"
                     >
                       Add
                     </button>
@@ -690,7 +690,7 @@ export function InspectorPanel() {
             selectNode(null);
             selectEdge(null);
           }}
-          className="flex-1 py-2 px-3 rounded-xl bg-foreground hover:opacity-90 text-background text-xs font-semibold shadow-sm transition-opacity flex items-center justify-center gap-1.5 cursor-pointer"
+          className="flex-1 py-2 px-3 rounded-[4px] bg-primary hover:opacity-90 text-primary-foreground text-xs font-medium transition-opacity flex items-center justify-center gap-1.5 cursor-pointer"
           title="Done configuring and view on canvas"
         >
           <Check className="w-3.5 h-3.5" />
@@ -702,7 +702,7 @@ export function InspectorPanel() {
             if (selectedNodeId) deleteNode(selectedNodeId);
             if (selectedEdgeId) deleteEdge(selectedEdgeId);
           }}
-          className="p-2 rounded-xl text-rose-400 hover:text-rose-300 hover:bg-rose-500/10 border border-border/60 transition-colors flex items-center justify-center cursor-pointer"
+          className="p-2 rounded-[4px] text-destructive hover:bg-destructive/10 border border-border transition-colors flex items-center justify-center cursor-pointer"
           title={selectedNode ? 'Delete Node' : 'Delete Edge'}
         >
           <Trash2 className="w-4 h-4" />

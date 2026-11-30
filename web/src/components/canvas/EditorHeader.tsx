@@ -136,13 +136,13 @@ export function EditorHeader() {
 
         <Link
           href="/"
-          className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors shrink-0"
+          className="p-1.5 rounded-[4px] text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors shrink-0"
           title="Back to workflows"
         >
           <ArrowLeft className="w-4 h-4" />
         </Link>
 
-        <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl border border-border bg-secondary text-foreground hidden sm:flex items-center justify-center shrink-0 shadow-sm">
+        <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-[4px] border border-border bg-secondary text-foreground hidden sm:flex items-center justify-center shrink-0">
           <Workflow className="w-4 h-4" />
         </div>
 
@@ -153,8 +153,8 @@ export function EditorHeader() {
 
           {/* Unsaved changes badge */}
           {isDirty && (
-            <span className="inline-flex items-center gap-1.5 text-[10px] font-mono text-amber-300 bg-amber-500/10 border border-amber-500/20 px-2 py-0.5 rounded-full shrink-0">
-              <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
+            <span className="inline-flex items-center gap-1.5 text-[10px] font-mono text-amber-700 dark:text-amber-300 bg-amber-500/10 border border-amber-500/25 px-2 py-0.5 rounded-[4px] shrink-0">
+              <span className="w-1.5 h-1.5 rounded-full bg-amber-600 dark:bg-amber-400" />
               <span className="hidden sm:inline">unsaved changes</span>
             </span>
           )}
@@ -162,7 +162,7 @@ export function EditorHeader() {
           {/* Hash badge */}
           {semanticHash && (
             <span
-              className="text-[10px] font-mono text-muted-foreground bg-secondary border border-border px-2 py-0.5 rounded-full hidden sm:inline-block"
+              className="text-[10px] font-mono text-muted-foreground bg-secondary border border-border px-2 py-0.5 rounded-[4px] hidden sm:inline-block"
               title={`Semantic Hash: ${semanticHash}`}
             >
               hash: {semanticHash.slice(0, 8)}
@@ -175,7 +175,7 @@ export function EditorHeader() {
       <div className="flex items-center gap-2">
         {/* Published success banner */}
         {publishSuccess && (
-          <span className="inline-flex items-center gap-1.5 text-xs text-foreground bg-secondary border border-border px-2.5 py-1 rounded-md font-mono">
+          <span className="inline-flex items-center gap-1.5 text-xs text-foreground bg-secondary border border-border px-2.5 py-1 rounded-[4px] font-mono">
             <Check className="w-3.5 h-3.5 text-muted-foreground" />
             <span>published v{publishSuccess}</span>
           </span>
@@ -186,7 +186,7 @@ export function EditorHeader() {
           type="button"
           onClick={handleSave}
           disabled={isSaving}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium text-foreground hover:bg-secondary bg-card border border-border transition-all disabled:opacity-40 cursor-pointer shadow-sm"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[4px] text-xs font-medium text-foreground hover:bg-secondary bg-card border border-border transition-colors disabled:opacity-40 cursor-pointer"
         >
           {isSaving ? (
             <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -201,7 +201,7 @@ export function EditorHeader() {
           type="button"
           onClick={handleValidate}
           disabled={isValidating}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium text-foreground hover:bg-secondary bg-card border border-border transition-all disabled:opacity-40 cursor-pointer shadow-sm"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[4px] text-xs font-medium text-foreground hover:bg-secondary bg-card border border-border transition-colors disabled:opacity-40 cursor-pointer"
         >
           {isValidating ? (
             <Loader2 className="w-3.5 h-3.5 animate-spin text-muted-foreground" />
@@ -216,7 +216,7 @@ export function EditorHeader() {
           type="button"
           onClick={handlePublish}
           disabled={isPublishing}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium text-foreground hover:bg-secondary bg-card border border-border transition-all disabled:opacity-40 cursor-pointer shadow-sm"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[4px] text-xs font-medium text-foreground hover:bg-secondary bg-card border border-border transition-colors disabled:opacity-40 cursor-pointer"
         >
           {isPublishing ? (
             <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -230,7 +230,7 @@ export function EditorHeader() {
         <button
           type="button"
           onClick={() => setIsRunModalOpen(true)}
-          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-medium bg-foreground text-background hover:opacity-90 transition-opacity cursor-pointer shadow-md"
+          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-[4px] text-xs font-medium bg-primary text-primary-foreground hover:opacity-90 transition-opacity cursor-pointer"
         >
           <Play className="w-3 h-3 fill-current" />
           <span>Run</span>
@@ -240,12 +240,12 @@ export function EditorHeader() {
       {/* Radix UI Dialog Run Modal */}
       <Dialog.Root open={isRunModalOpen} onOpenChange={setIsRunModalOpen}>
         <Dialog.Portal>
-          <Dialog.Overlay className="fixed inset-0 z-50 bg-black/75 backdrop-blur-md animate-in fade-in-0 duration-150" />
-          <Dialog.Content className="fixed left-[50%] top-[50%] z-50 translate-x-[-50%] translate-y-[-50%] w-full max-w-md bg-card border border-border rounded-2xl p-6 shadow-2xl focus:outline-none animate-in fade-in-0 zoom-in-95 duration-150 text-foreground">
+          <Dialog.Overlay className="fixed inset-0 z-50 bg-black/50 dark:bg-black/70 backdrop-blur-sm animate-in fade-in-0 duration-150" />
+          <Dialog.Content className="fixed left-[50%] top-[50%] z-50 translate-x-[-50%] translate-y-[-50%] w-full max-w-md bg-card border border-border rounded-[8px] p-6 shadow-xl focus:outline-none animate-in fade-in-0 zoom-in-95 duration-150 text-foreground">
             {/* Modal Header */}
             <div className="flex items-start justify-between">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-xl border border-border bg-secondary text-foreground flex items-center justify-center shadow-sm">
+                <div className="w-8 h-8 rounded-[4px] border border-border bg-secondary text-foreground flex items-center justify-center">
                   <Play className="w-3.5 h-3.5 fill-current ml-0.5" />
                 </div>
                 <div>
@@ -261,7 +261,7 @@ export function EditorHeader() {
               <Dialog.Close asChild>
                 <button
                   type="button"
-                  className="rounded-lg p-1.5 text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors cursor-pointer"
+                  className="rounded-[4px] p-1.5 text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors cursor-pointer"
                   aria-label="Close"
                 >
                   <X className="w-4 h-4" />
@@ -279,7 +279,7 @@ export function EditorHeader() {
                 value={runInput}
                 onChange={(e) => setRunInput(e.target.value)}
                 placeholder='{\n  "ticket": "Customer issue..."\n}'
-                className="w-full bg-secondary border border-border rounded-xl p-3 text-xs text-foreground font-mono placeholder:text-muted-foreground focus:outline-none focus:border-white/20 transition-all resize-none"
+                className="w-full bg-background border border-border rounded-[4px] p-3 text-xs text-foreground font-mono placeholder:text-muted-foreground focus:outline-none focus:border-foreground/40 transition-colors resize-none"
               />
             </div>
 
@@ -288,7 +288,7 @@ export function EditorHeader() {
               <Dialog.Close asChild>
                 <button
                   type="button"
-                  className="px-3.5 py-2 rounded-xl text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors cursor-pointer"
+                  className="px-3.5 py-2 rounded-[4px] text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>
@@ -298,7 +298,7 @@ export function EditorHeader() {
                 type="button"
                 disabled={isStartingRun}
                 onClick={handleStartRun}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-medium bg-foreground text-background hover:opacity-90 transition-opacity disabled:opacity-50 cursor-pointer shadow-md"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[4px] text-xs font-medium bg-primary text-primary-foreground hover:opacity-90 transition-opacity disabled:opacity-50 cursor-pointer"
               >
                 {isStartingRun ? (
                   <>

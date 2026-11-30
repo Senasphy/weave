@@ -45,16 +45,16 @@ export function ValidationPanel() {
             {isValid ? (
               <CheckCircle2 className="w-4 h-4 text-foreground shrink-0" />
             ) : (
-              <XCircle className="w-4 h-4 text-red-400 shrink-0" />
+              <XCircle className="w-4 h-4 text-destructive shrink-0" />
             )}
             <span className="text-xs font-semibold text-foreground tracking-tight">Diagnostics</span>
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="rounded-full bg-rose-500/10 text-rose-400 border border-rose-500/20 px-2 py-0.5 text-[10px] tabular-nums font-medium">
+            <span className="rounded-[4px] bg-rose-500/10 text-rose-700 dark:text-rose-400 border border-rose-500/25 px-2 py-0.5 text-[10px] tabular-nums font-medium">
               {errors.length} {errors.length === 1 ? 'error' : 'errors'}
             </span>
-            <span className="rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20 px-2 py-0.5 text-[10px] tabular-nums font-medium">
+            <span className="rounded-[4px] bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/25 px-2 py-0.5 text-[10px] tabular-nums font-medium">
               {warnings.length} {warnings.length === 1 ? 'warning' : 'warnings'}
             </span>
           </div>

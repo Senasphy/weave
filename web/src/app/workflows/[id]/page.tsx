@@ -234,19 +234,19 @@ function WorkflowEditorContent() {
       selected: e.id === selectedEdgeId,
       label: e.kind === 'when' ? `when: ${e.expr || ''}` : e.kind !== 'always' ? e.kind : undefined,
       labelStyle: {
-        fill: 'rgba(255, 255, 255, 0.75)',
+        fill: 'var(--foreground)',
         fontSize: 10,
         fontFamily: 'var(--font-mono, monospace)',
         fontWeight: 600,
         letterSpacing: '0.02em',
       },
       labelBgStyle: {
-        fill: '#111215',
-        stroke: 'rgba(255, 255, 255, 0.12)',
+        fill: 'var(--card)',
+        stroke: 'var(--border)',
         strokeWidth: 1,
       },
       labelBgPadding: [6, 3] as [number, number],
-      labelBgBorderRadius: 6,
+      labelBgBorderRadius: 4,
       data: e as any,
     }));
   }, [graph, selectedEdgeId]);
@@ -345,21 +345,21 @@ function WorkflowEditorContent() {
                 minZoom={0.15}
                 maxZoom={2.5}
                 proOptions={{ hideAttribution: true }}
-                className="w-full h-full bg-background dark"
+                className="w-full h-full bg-background"
               >
                 <Background
                   variant={BackgroundVariant.Dots}
                   gap={24}
                   size={1.2}
-                  color="rgba(255, 255, 255, 0.08)"
+                  color="var(--border)"
                 />
                 <Controls
                   showInteractive={false}
-                  className="!bg-card/90 !backdrop-blur-md !border !border-border !rounded-xl !shadow-xl overflow-hidden !m-4"
+                  className="!bg-card !border !border-border !rounded-[8px] overflow-hidden !m-4"
                 />
                 <MiniMap
                   style={{
-                    backgroundColor: '#0c0d12',
+                    backgroundColor: 'var(--card)',
                   }}
                   nodeColor={(node) => {
                     switch (node.type) {
@@ -371,23 +371,23 @@ function WorkflowEditorContent() {
                         return '#06b6d4';
                       case 'fan_out':
                       case 'join':
-                        return '#a855f7';
+                        return '#8566ec';
                       default:
-                        return '#64748b';
+                        return '#736761';
                     }
                   }}
                   nodeStrokeColor="transparent"
                   nodeBorderRadius={4}
-                  maskColor="rgba(9, 10, 13, 0.85)"
-                  className="!bg-card/90 !backdrop-blur-md !border !border-border !rounded-xl !shadow-xl overflow-hidden !m-4"
+                  maskColor="rgba(125, 125, 125, 0.14)"
+                  className="!bg-card !border !border-border !rounded-[8px] overflow-hidden !m-4"
                 />
               </ReactFlow>
 
               {/* Empty Canvas Starter Guide Overlay */}
               {flowNodes.length === 0 && (
                 <div className="absolute inset-0 pointer-events-none flex items-center justify-center z-10 p-4">
-                  <div className="pointer-events-auto max-w-md w-full rounded-2xl bg-card/90 backdrop-blur-md border border-border p-6 shadow-2xl text-center space-y-4 animate-in fade-in-0 zoom-in-95 duration-150">
-                    <div className="w-12 h-12 rounded-2xl bg-secondary border border-border flex items-center justify-center mx-auto text-foreground shadow-sm">
+                  <div className="pointer-events-auto max-w-md w-full rounded-[8px] bg-card/95 backdrop-blur-md border border-border p-6 shadow-lg text-center space-y-4 animate-in fade-in-0 zoom-in-95 duration-150">
+                    <div className="w-12 h-12 rounded-[8px] bg-secondary border border-border flex items-center justify-center mx-auto text-foreground">
                       <Workflow className="w-6 h-6 text-foreground" />
                     </div>
                     <div>
@@ -401,7 +401,7 @@ function WorkflowEditorContent() {
                       <button
                         type="button"
                         onClick={() => addNode('agent', { x: 260, y: 180 })}
-                        className="px-3.5 py-2 rounded-xl bg-foreground text-background text-xs font-semibold hover:opacity-90 transition-opacity flex items-center gap-1.5 cursor-pointer shadow-sm"
+                        className="px-3.5 py-2 rounded-[4px] bg-primary text-primary-foreground text-xs font-medium hover:opacity-90 transition-opacity flex items-center gap-1.5 cursor-pointer"
                       >
                         <Bot className="w-3.5 h-3.5" />
                         <span>+ Add Agent Worker</span>
@@ -409,7 +409,7 @@ function WorkflowEditorContent() {
                       <button
                         type="button"
                         onClick={() => addNode('gate', { x: 260, y: 180 })}
-                        className="px-3.5 py-2 rounded-xl bg-secondary hover:bg-secondary/80 border border-border text-foreground text-xs font-medium transition-colors flex items-center gap-1.5 cursor-pointer"
+                        className="px-3.5 py-2 rounded-[4px] bg-secondary hover:bg-accent border border-border text-foreground text-xs font-medium transition-colors flex items-center gap-1.5 cursor-pointer"
                       >
                         <UserCheck className="w-3.5 h-3.5" />
                         <span>+ Gate</span>
@@ -417,7 +417,7 @@ function WorkflowEditorContent() {
                       <button
                         type="button"
                         onClick={() => addNode('router', { x: 260, y: 180 })}
-                        className="px-3.5 py-2 rounded-xl bg-secondary hover:bg-secondary/80 border border-border text-foreground text-xs font-medium transition-colors flex items-center gap-1.5 cursor-pointer"
+                        className="px-3.5 py-2 rounded-[4px] bg-secondary hover:bg-accent border border-border text-foreground text-xs font-medium transition-colors flex items-center gap-1.5 cursor-pointer"
                       >
                         <GitFork className="w-3.5 h-3.5" />
                         <span>+ Router</span>
@@ -430,7 +430,7 @@ function WorkflowEditorContent() {
                         onClick={loadTriageTemplate}
                         className="text-xs text-muted-foreground hover:text-foreground font-medium flex items-center justify-center gap-1.5 mx-auto transition-colors cursor-pointer group"
                       >
-                        <Sparkles className="w-3.5 h-3.5 text-amber-400 group-hover:scale-110 transition-transform" />
+                        <Sparkles className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 group-hover:scale-110 transition-transform" />
                         <span>Load Support Triage Starter Template</span>
                       </button>
                     </div>
@@ -442,9 +442,9 @@ function WorkflowEditorContent() {
             {/* Error overlay if workflow failed to load */}
             {workflowError && !workflow && (
               <div className="absolute inset-0 z-50 flex items-center justify-center p-6 bg-background/80 backdrop-blur-sm">
-                <div className="max-w-md w-full bg-card border border-rose-500/20 rounded-2xl p-6 shadow-2xl text-center space-y-4">
-                  <div className="w-12 h-12 rounded-2xl border border-rose-500/20 bg-rose-500/10 flex items-center justify-center mx-auto text-rose-400">
-                    <ShieldAlert className="w-6 h-6 text-rose-400" />
+                <div className="max-w-md w-full bg-card border border-destructive/25 rounded-[8px] p-6 shadow-lg text-center space-y-4">
+                  <div className="w-12 h-12 rounded-[8px] border border-destructive/25 bg-destructive/10 flex items-center justify-center mx-auto text-destructive">
+                    <ShieldAlert className="w-6 h-6 text-destructive" />
                   </div>
                   <div>
                     <h3 className="text-base font-semibold text-foreground">Workflow unavailable</h3>
@@ -456,13 +456,13 @@ function WorkflowEditorContent() {
                     <button
                       type="button"
                       onClick={() => window.location.reload()}
-                      className="px-4 py-2 rounded-xl bg-foreground text-background text-xs font-semibold hover:opacity-90 transition-opacity cursor-pointer"
+                      className="px-4 py-2 rounded-[4px] bg-primary text-primary-foreground text-xs font-medium hover:opacity-90 transition-opacity cursor-pointer"
                     >
                       Retry
                     </button>
                     <Link
                       href="/"
-                      className="px-4 py-2 rounded-xl border border-border bg-secondary text-foreground text-xs font-medium hover:bg-accent transition-colors"
+                      className="px-4 py-2 rounded-[4px] border border-border bg-secondary text-foreground text-xs font-medium hover:bg-accent transition-colors"
                     >
                       Return to Workflows
                     </Link>
