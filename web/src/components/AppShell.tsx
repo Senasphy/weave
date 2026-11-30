@@ -8,6 +8,7 @@ import { Menu, Search } from 'lucide-react';
 import { Sidebar } from './Sidebar';
 import { CommandMenu } from './CommandMenu';
 import { WeaveLogo } from './WeaveLogo';
+import { ThemeToggle } from './ThemeToggle';
 import { useSession } from '@/lib/auth-client';
 import { cn } from '@/lib/cn';
 
@@ -76,8 +77,23 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   if (isAuthPage) {
     return (
-      <div className="min-h-screen w-full bg-background text-foreground flex flex-col items-center justify-center">
-        {children}
+      <div className="relative min-h-screen w-full bg-background text-foreground flex flex-col items-center justify-center overflow-hidden">
+        <div className="pointer-events-none absolute inset-0 overflow-hidden">
+          <div className="absolute inset-0 cad-grid opacity-45 dark:opacity-35" />
+          <div
+            className="absolute -right-24 -top-24 h-[420px] w-[420px] rounded-full opacity-35 blur-3xl dark:opacity-20"
+            style={{
+              background:
+                'radial-gradient(circle, rgba(163, 146, 243, 0.38) 0%, rgba(189, 180, 248, 0.16) 50%, transparent 72%)',
+            }}
+          />
+        </div>
+        <div className="absolute top-4 right-4 sm:top-6 sm:right-6 z-20">
+          <ThemeToggle />
+        </div>
+        <div className="relative z-10 w-full flex flex-col items-center justify-center">
+          {children}
+        </div>
       </div>
     );
   }
@@ -173,10 +189,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               </div>
 
               <div className="flex items-center gap-1.5">
+                <ThemeToggle />
                 <button
                   type="button"
                   onClick={() => setCommandMenuOpen(true)}
-                  className="p-1.5 rounded-xl text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors cursor-pointer"
+                  className="p-1.5 rounded-[4px] text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors cursor-pointer"
                   title="Search (⌘K)"
                   aria-label="Search"
                 >

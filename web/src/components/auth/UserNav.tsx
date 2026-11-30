@@ -46,7 +46,7 @@ export function UserNav() {
     return (
       <Link
         href="/login"
-        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-foreground hover:opacity-90 text-background text-xs font-medium shadow-sm transition-opacity"
+        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-[4px] bg-primary hover:opacity-90 text-primary-foreground text-xs font-medium transition-opacity"
       >
         <LogIn className="w-3.5 h-3.5" />
         <span>Sign In</span>
@@ -119,7 +119,7 @@ export function UserNav() {
       <DropdownMenu.Trigger asChild>
         <button
           type="button"
-          className="flex items-center gap-2 p-1 pl-1.5 pr-2.5 rounded-full border border-border bg-card/60 hover:bg-card hover:border-white/20 transition-all cursor-pointer outline-none shadow-sm"
+          className="flex items-center gap-2 p-1 pl-1.5 pr-2.5 rounded-[4px] border border-border bg-card hover:bg-accent hover:border-foreground/25 transition-colors cursor-pointer outline-none"
         >
           {user.image ? (
             // eslint-disable-next-line @next/next/no-img-element
@@ -144,7 +144,7 @@ export function UserNav() {
         <DropdownMenu.Content
           align="end"
           sideOffset={8}
-          className="z-50 min-w-[240px] bg-card rounded-2xl shadow-2xl border border-border p-1.5 text-xs select-none animate-in fade-in-0 zoom-in-95 text-foreground"
+          className="z-50 min-w-[240px] bg-popover rounded-[8px] shadow-lg border border-border p-1.5 text-xs select-none animate-in fade-in-0 zoom-in-95 text-popover-foreground"
         >
           {/* User profile header */}
           <div className="px-3 py-2 border-b border-border mb-1">
@@ -163,8 +163,8 @@ export function UserNav() {
           <DropdownMenu.Item
             onClick={() => handleSwitchOrg(null)}
             className={cn(
-              'flex items-center justify-between px-3 py-2 rounded-xl cursor-pointer outline-none hover:bg-accent hover:text-foreground transition-all',
-              !activeOrg && 'bg-accent/80 font-semibold text-foreground border border-white/[0.08]'
+              'flex items-center justify-between px-3 py-2 rounded-[4px] cursor-pointer outline-none hover:bg-accent hover:text-foreground transition-colors',
+              !activeOrg && 'bg-accent font-semibold text-foreground border border-border'
             )}
           >
             <div className="flex items-center gap-2.5 truncate">
@@ -184,8 +184,8 @@ export function UserNav() {
                     key={org.id}
                     onClick={() => handleSwitchOrg(org.id)}
                     className={cn(
-                      'flex items-center justify-between px-3 py-2 rounded-xl cursor-pointer outline-none hover:bg-accent hover:text-foreground transition-all',
-                      isActive && 'bg-accent/80 font-semibold text-foreground border border-white/[0.08]'
+                      'flex items-center justify-between px-3 py-2 rounded-[4px] cursor-pointer outline-none hover:bg-accent hover:text-foreground transition-colors',
+                      isActive && 'bg-accent font-semibold text-foreground border border-border'
                     )}
                   >
                     <div className="flex items-center gap-2.5 truncate">
@@ -210,20 +210,20 @@ export function UserNav() {
                 placeholder="Team name..."
                 value={newOrgName}
                 onChange={(e) => setNewOrgName(e.target.value)}
-                className="w-full px-2.5 py-1.5 text-xs rounded-xl bg-secondary border border-border text-foreground focus:outline-none focus:border-white/20 mb-2"
+                className="w-full px-2.5 py-1.5 text-xs rounded-[4px] bg-background border border-border text-foreground focus:outline-none focus:border-foreground/40 mb-2"
               />
               <div className="flex items-center gap-1.5 justify-end">
                 <button
                   type="button"
                   onClick={() => setIsCreatingOrg(false)}
-                  className="px-2.5 py-1 rounded-lg text-[11px] text-muted-foreground hover:text-foreground hover:bg-secondary cursor-pointer"
+                  className="px-2.5 py-1 rounded-[4px] text-[11px] text-muted-foreground hover:text-foreground hover:bg-secondary cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isSubmittingOrg || !newOrgName.trim()}
-                  className="px-2.5 py-1 rounded-lg text-[11px] bg-foreground text-background font-medium disabled:opacity-50 cursor-pointer"
+                  className="px-2.5 py-1 rounded-[4px] text-[11px] bg-primary text-primary-foreground font-medium disabled:opacity-50 cursor-pointer"
                 >
                   {isSubmittingOrg ? 'Creating...' : 'Create'}
                 </button>
@@ -235,7 +235,7 @@ export function UserNav() {
                 e.preventDefault();
                 setIsCreatingOrg(true);
               }}
-              className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-muted-foreground hover:text-foreground hover:bg-accent cursor-pointer outline-none transition-all"
+              className="flex items-center gap-2.5 px-3 py-2 rounded-[4px] text-muted-foreground hover:text-foreground hover:bg-accent cursor-pointer outline-none transition-colors"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Create organization</span>
@@ -248,7 +248,7 @@ export function UserNav() {
           <DropdownMenu.Item asChild>
             <Link
               href="/settings"
-              className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-muted-foreground hover:text-foreground hover:bg-accent cursor-pointer outline-none transition-all"
+              className="flex items-center gap-2.5 px-3 py-2 rounded-[4px] text-muted-foreground hover:text-foreground hover:bg-accent cursor-pointer outline-none transition-colors"
             >
               <Settings className="w-3.5 h-3.5" />
               <span>Settings</span>
@@ -258,7 +258,7 @@ export function UserNav() {
           {/* Sign out */}
           <DropdownMenu.Item
             onClick={handleSignOut}
-            className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-rose-400 hover:bg-rose-500/10 cursor-pointer outline-none transition-all"
+            className="flex items-center gap-2.5 px-3 py-2 rounded-[4px] text-destructive hover:bg-destructive/10 cursor-pointer outline-none transition-colors"
           >
             <LogOut className="w-3.5 h-3.5" />
             <span>Sign Out</span>

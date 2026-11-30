@@ -145,11 +145,11 @@ export function CommandMenu({ isOpen, onClose }: CommandMenuProps) {
       role="dialog"
       aria-modal="true"
       aria-label="Command search menu"
-      className="fixed inset-0 z-50 flex items-start justify-center pt-14 sm:pt-24 px-3 sm:px-4 bg-black/75 backdrop-blur-md animate-in fade-in duration-150"
+      className="fixed inset-0 z-50 flex items-start justify-center pt-14 sm:pt-24 px-3 sm:px-4 bg-black/50 dark:bg-black/70 backdrop-blur-sm animate-in fade-in duration-150"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-xl bg-card border border-border rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[70vh]"
+        className="w-full max-w-xl bg-card border border-border rounded-[8px] shadow-xl overflow-hidden flex flex-col max-h-[70vh]"
         onClick={(e) => e.stopPropagation()}
         onKeyDown={handleKeyDown}
       >
@@ -195,14 +195,14 @@ export function CommandMenu({ isOpen, onClose }: CommandMenuProps) {
                     type="button"
                     onClick={() => handleSelect(item)}
                     onMouseEnter={() => setSelectedIndex(idx)}
-                    className={`w-full flex items-center justify-between px-3 py-2 text-left rounded-xl cursor-pointer transition-all ${
+                    className={`w-full flex items-center justify-between px-3 py-2 text-left rounded-[4px] cursor-pointer transition-colors ${
                       isSelected
-                        ? 'bg-accent text-foreground border border-white/[0.08] shadow-sm'
-                        : 'text-muted-foreground hover:bg-white/[0.04] hover:text-foreground border border-transparent'
+                        ? 'bg-accent text-foreground border border-border'
+                        : 'text-muted-foreground hover:bg-accent/50 hover:text-foreground border border-transparent'
                     }`}
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <div className="w-7 h-7 rounded-lg border border-border bg-secondary flex items-center justify-center text-foreground shrink-0">
+                      <div className="w-7 h-7 rounded-[4px] border border-border bg-secondary flex items-center justify-center text-foreground shrink-0">
                         <Icon className="w-3.5 h-3.5" />
                       </div>
                       <div className="truncate">

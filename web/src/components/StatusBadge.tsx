@@ -64,23 +64,23 @@ export function StatusBadge({
     case 'waiting_human':
     case 'pending':
     case 'waiting':
-      bgClass = 'bg-amber-500/15 text-amber-300 border-amber-500/30';
-      dotClass = 'bg-amber-400';
+      bgClass = 'bg-amber-500/10 text-amber-700 dark:text-amber-300 border-amber-500/25';
+      dotClass = 'bg-amber-600 dark:bg-amber-400';
       defaultLabel = norm === 'waiting_human' ? 'Pending Gate' : 'Pending';
       break;
 
     case 'failed':
     case 'error':
     case 'rejected':
-      bgClass = 'bg-rose-500/15 text-rose-300 border-rose-500/30';
-      dotClass = 'bg-rose-400';
+      bgClass = 'bg-rose-500/10 text-rose-700 dark:text-rose-300 border-rose-500/25';
+      dotClass = 'bg-rose-600 dark:bg-rose-400';
       defaultLabel = norm === 'rejected' ? 'Rejected' : 'Failed';
       break;
 
     case 'budget_exceeded':
     case 'capped':
-      bgClass = 'bg-orange-500/15 text-orange-300 border-orange-500/30';
-      dotClass = 'bg-orange-400';
+      bgClass = 'bg-orange-500/10 text-orange-700 dark:text-orange-300 border-orange-500/25';
+      dotClass = 'bg-orange-600 dark:bg-orange-400';
       defaultLabel = 'Budget Capped';
       break;
 
@@ -108,10 +108,10 @@ export function StatusBadge({
   return (
     <span
       className={cn(
-        'inline-flex items-center font-medium border rounded-full select-none transition-colors backdrop-blur-sm',
+        'inline-flex items-center font-medium border rounded-[4px] select-none transition-colors',
         size === 'xs'
-          ? 'gap-1.5 px-2.5 py-0.5 text-[11px] leading-tight tracking-tight'
-          : 'gap-2 px-3 py-1 text-xs leading-tight',
+          ? 'gap-1.5 px-2 py-0.5 text-[11px] leading-tight tracking-tight'
+          : 'gap-2 px-2.5 py-1 text-xs leading-tight',
         bgClass,
         className
       )}

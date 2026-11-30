@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import { cn } from '@/lib/cn';
 import { WeaveLogo } from '@/components/WeaveLogo';
+import { ThemeToggle } from '@/components/ThemeToggle';
 import { useQuery } from '@tanstack/react-query';
 import { api } from '@/lib/api';
 import { useSession, useActiveOrganization, signOut } from '@/lib/auth-client';
@@ -170,13 +171,13 @@ export function Sidebar({
             <button
               type="button"
               onClick={onOpenSearch}
-              className="w-full flex items-center justify-between px-3 py-2 rounded-xl border border-border bg-card/60 hover:bg-card hover:border-white/20 text-xs text-muted-foreground hover:text-foreground transition-all cursor-pointer text-left shadow-sm group"
+              className="w-full flex items-center justify-between px-3 py-2 rounded-[4px] border border-border bg-card hover:bg-accent hover:border-foreground/25 text-xs text-muted-foreground hover:text-foreground transition-colors cursor-pointer text-left group"
             >
               <span className="flex items-center gap-2.5">
                 <Search className="w-3.5 h-3.5 text-muted-foreground group-hover:text-foreground transition-colors" />
                 <span className="truncate">Search...</span>
               </span>
-              <kbd className="px-1.5 py-0.5 rounded-md text-[10px] text-muted-foreground bg-secondary border border-border leading-none font-mono">
+              <kbd className="px-1.5 py-0.5 rounded-[2px] text-[10px] text-muted-foreground bg-secondary border border-border leading-none font-mono">
                 ⌘K
               </kbd>
             </button>
@@ -198,10 +199,10 @@ export function Sidebar({
                 href="/"
                 onClick={isMobileDrawer ? onCloseMobileDrawer : undefined}
                 className={cn(
-                  'group relative flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium transition-all select-none',
+                  'group relative flex items-center gap-3 px-3 py-2 rounded-[4px] text-xs font-medium transition-colors select-none',
                   isWorkflowsActive
-                    ? 'bg-accent/80 text-foreground font-semibold border border-white/[0.08] shadow-sm'
-                    : 'text-muted-foreground hover:text-foreground hover:bg-white/[0.04]',
+                    ? 'bg-accent text-foreground font-semibold border border-border'
+                    : 'text-muted-foreground hover:text-foreground hover:bg-accent/50 border border-transparent',
                   collapsed && !isMobileDrawer && 'justify-center px-0'
                 )}
                 title="Workflows"
@@ -216,7 +217,7 @@ export function Sidebar({
                   <div className="flex-1 flex items-center justify-between min-w-0">
                     <span className="truncate">Workflows</span>
                     {workflows.length > 0 && (
-                      <span className="text-[11px] font-mono tabular-nums px-2 py-0.5 rounded-full bg-secondary/80 border border-border text-muted-foreground">
+                      <span className="text-[11px] font-mono tabular-nums px-1.5 py-0.5 rounded-[4px] bg-secondary border border-border text-muted-foreground">
                         {workflows.length}
                       </span>
                     )}
@@ -229,10 +230,10 @@ export function Sidebar({
                 href="/runs"
                 onClick={isMobileDrawer ? onCloseMobileDrawer : undefined}
                 className={cn(
-                  'group relative flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium transition-all select-none',
+                  'group relative flex items-center gap-3 px-3 py-2 rounded-[4px] text-xs font-medium transition-colors select-none',
                   isRunsActive
-                    ? 'bg-accent/80 text-foreground font-semibold border border-white/[0.08] shadow-sm'
-                    : 'text-muted-foreground hover:text-foreground hover:bg-white/[0.04]',
+                    ? 'bg-accent text-foreground font-semibold border border-border'
+                    : 'text-muted-foreground hover:text-foreground hover:bg-accent/50 border border-transparent',
                   collapsed && !isMobileDrawer && 'justify-center px-0'
                 )}
                 title="Runs"
@@ -247,13 +248,13 @@ export function Sidebar({
                   <div className="flex-1 flex items-center justify-between min-w-0">
                     <span className="truncate">Runs</span>
                     {activeRunsCount > 0 ? (
-                      <span className="inline-flex items-center gap-1.5 text-[11px] font-medium tabular-nums px-2 py-0.5 rounded-full border border-border bg-secondary text-foreground font-mono">
+                      <span className="inline-flex items-center gap-1.5 text-[11px] font-medium tabular-nums px-1.5 py-0.5 rounded-[4px] border border-border bg-secondary text-foreground font-mono">
                         <span className="inline-flex rounded-full h-1.5 w-1.5 bg-foreground" />
                         {activeRunsCount}
                       </span>
                     ) : (
                       runs.length > 0 && (
-                        <span className="text-[11px] font-mono tabular-nums px-2 py-0.5 rounded-full bg-secondary/80 border border-border text-muted-foreground">
+                        <span className="text-[11px] font-mono tabular-nums px-1.5 py-0.5 rounded-[4px] bg-secondary border border-border text-muted-foreground">
                           {runs.length}
                         </span>
                       )
@@ -267,10 +268,10 @@ export function Sidebar({
                 href="/gates"
                 onClick={isMobileDrawer ? onCloseMobileDrawer : undefined}
                 className={cn(
-                  'group relative flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium transition-all select-none',
+                  'group relative flex items-center gap-3 px-3 py-2 rounded-[4px] text-xs font-medium transition-colors select-none',
                   isGatesActive
-                    ? 'bg-accent/80 text-foreground font-semibold border border-white/[0.08] shadow-sm'
-                    : 'text-muted-foreground hover:text-foreground hover:bg-white/[0.04]',
+                    ? 'bg-accent text-foreground font-semibold border border-border'
+                    : 'text-muted-foreground hover:text-foreground hover:bg-accent/50 border border-transparent',
                   collapsed && !isMobileDrawer && 'justify-center px-0'
                 )}
                 title="Approvals"
@@ -285,8 +286,8 @@ export function Sidebar({
                   <div className="flex-1 flex items-center justify-between min-w-0">
                     <span className="truncate">Approvals</span>
                     {pendingGatesCount > 0 && (
-                      <span className="inline-flex items-center gap-1.5 text-[11px] font-medium tabular-nums px-2 py-0.5 rounded-full border border-amber-500/30 bg-amber-500/10 text-amber-400 font-mono">
-                        <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
+                      <span className="inline-flex items-center gap-1.5 text-[11px] font-medium tabular-nums px-1.5 py-0.5 rounded-[4px] border border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-300 font-mono">
+                        <span className="w-1.5 h-1.5 rounded-full bg-amber-600 dark:bg-amber-400" />
                         {pendingGatesCount}
                       </span>
                     )}
@@ -308,10 +309,10 @@ export function Sidebar({
                 href="/settings"
                 onClick={isMobileDrawer ? onCloseMobileDrawer : undefined}
                 className={cn(
-                  'group relative flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium transition-all select-none',
+                  'group relative flex items-center gap-3 px-3 py-2 rounded-[4px] text-xs font-medium transition-colors select-none',
                   isSettingsActive
-                    ? 'bg-accent/80 text-foreground font-semibold border border-white/[0.08] shadow-sm'
-                    : 'text-muted-foreground hover:text-foreground hover:bg-white/[0.04]',
+                    ? 'bg-accent text-foreground font-semibold border border-border'
+                    : 'text-muted-foreground hover:text-foreground hover:bg-accent/50 border border-transparent',
                   collapsed && !isMobileDrawer && 'justify-center px-0'
                 )}
                 title="Settings"
@@ -332,7 +333,7 @@ export function Sidebar({
                 rel="noopener noreferrer"
                 onClick={isMobileDrawer ? onCloseMobileDrawer : undefined}
                 className={cn(
-                  'group flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-white/[0.04] transition-all select-none',
+                  'group flex items-center gap-3 px-3 py-2 rounded-[4px] text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors select-none',
                   collapsed && !isMobileDrawer && 'justify-center px-0'
                 )}
                 title="Open Documentation Site"
@@ -350,8 +351,16 @@ export function Sidebar({
         </div>
       </div>
 
-      {/* Bottom Footer: Workspace & Account Card with Logout Dropdown */}
-      <div className="p-3 border-t border-border bg-background">
+      {/* Bottom Footer: Theme Switcher + Workspace & Account Card */}
+      <div className="p-3 border-t border-border bg-background space-y-2.5">
+        {(!collapsed || isMobileDrawer) && (
+          <div className="flex items-center justify-between px-1">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-muted-foreground">
+              Theme
+            </span>
+            <ThemeToggle />
+          </div>
+        )}
         <DropdownMenu.Root>
           <DropdownMenu.Trigger asChild>
             {collapsed && !isMobileDrawer ? (
@@ -361,18 +370,18 @@ export function Sidebar({
                 title={`${workspaceName} • Account & logout`}
                 aria-label="Account menu"
               >
-                <div className="w-8 h-8 rounded-xl bg-secondary border border-border text-foreground font-semibold text-xs flex items-center justify-center shadow-sm group-hover:border-foreground/40 transition-colors">
+                <div className="w-8 h-8 rounded-[4px] bg-secondary border border-border text-foreground font-semibold text-xs flex items-center justify-center group-hover:border-foreground/40 transition-colors">
                   {workspaceInitial}
                 </div>
               </button>
             ) : (
               <button
                 type="button"
-                className="w-full flex items-center justify-between p-2 rounded-xl bg-card border border-border hover:border-border/80 hover:bg-accent/40 transition-all cursor-pointer group shadow-sm text-left outline-none"
+                className="w-full flex items-center justify-between p-2 rounded-[4px] bg-card border border-border hover:border-foreground/25 hover:bg-accent/40 transition-colors cursor-pointer group text-left outline-none"
                 aria-label="Account and workspace menu"
               >
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <div className="w-7 h-7 rounded-lg bg-secondary border border-border text-foreground font-semibold text-xs flex items-center justify-center shrink-0 shadow-sm">
+                  <div className="w-7 h-7 rounded-[4px] bg-secondary border border-border text-foreground font-semibold text-xs flex items-center justify-center shrink-0">
                     {workspaceInitial}
                   </div>
                   <div className="min-w-0 flex-1">
@@ -394,7 +403,7 @@ export function Sidebar({
               side="top"
               align={collapsed ? 'start' : 'center'}
               sideOffset={10}
-              className="z-50 min-w-[220px] bg-card rounded-2xl shadow-2xl border border-border p-1.5 text-xs select-none animate-in fade-in-0 zoom-in-95 text-foreground"
+              className="z-50 min-w-[220px] bg-popover rounded-[8px] shadow-lg border border-border p-1.5 text-xs select-none animate-in fade-in-0 zoom-in-95 text-popover-foreground"
             >
               {/* User details header */}
               <div className="px-3 py-2 border-b border-border mb-1">
@@ -420,7 +429,7 @@ export function Sidebar({
               <DropdownMenu.Item asChild>
                 <Link
                   href="/settings"
-                  className="flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-accent text-foreground transition-colors cursor-pointer outline-none"
+                  className="flex items-center gap-2 px-3 py-2 rounded-[4px] hover:bg-accent text-foreground transition-colors cursor-pointer outline-none"
                 >
                   <Settings className="w-3.5 h-3.5 text-muted-foreground" />
                   <span>Workspace Settings</span>
@@ -432,7 +441,7 @@ export function Sidebar({
               {/* Logout Option */}
               <DropdownMenu.Item
                 onSelect={handleSignOut}
-                className="flex items-center gap-2 px-3 py-2 rounded-xl text-rose-400 hover:bg-rose-500/10 hover:text-rose-300 transition-colors cursor-pointer outline-none font-medium"
+                className="flex items-center gap-2 px-3 py-2 rounded-[4px] text-destructive hover:bg-destructive/10 transition-colors cursor-pointer outline-none font-medium"
               >
                 <LogOut className="w-3.5 h-3.5 shrink-0" />
                 <span>Log out</span>

@@ -1,11 +1,13 @@
 import type { Metadata, Viewport } from 'next';
-import { Geist, Geist_Mono } from 'next/font/google';
+import { Geist_Mono, Host_Grotesk } from 'next/font/google';
 import './globals.css';
 import { Providers } from './providers';
+import { ThemeProvider } from '@/components/ThemeProvider';
 import { AppShell } from '@/components/AppShell';
 
-const geistSans = Geist({
+const hostGrotesk = Host_Grotesk({
   subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
   variable: '--font-sans',
   display: 'swap',
 });
@@ -35,8 +37,10 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#090a0d',
-  colorScheme: 'dark',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#fafaf8' },
+    { media: '(prefers-color-scheme: dark)', color: '#130d0b' },
+  ],
   width: 'device-width',
   initialScale: 1,
 };
@@ -49,16 +53,22 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`h-full dark ${geistSans.variable} ${geistMono.variable}`}
-      style={{ colorScheme: 'dark' }}
+      className={`h-full ${hostGrotesk.variable} ${geistMono.variable}`}
       suppressHydrationWarning
     >
-      <body className="h-full bg-background text-foreground font-sans antialiased selection:bg-foreground/20 selection:text-foreground">
-        <Providers>
-          <AppShell>
-            {children}
-          </AppShell>
-        </Providers>
+      <body className="h-full bg-background text-foreground font-sans antialiased selection:bg-[#bdb4f8] selection:text-[#130d0b]">
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="system"
+          enableSystem
+          disableTransitionOnChange
+        >
+          <Providers>
+            <AppShell>
+              {children}
+            </AppShell>
+          </Providers>
+        </ThemeProvider>
       </body>
     </html>
   );
