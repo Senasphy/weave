@@ -94,7 +94,7 @@ function SignUpForm() {
 
   return (
     <div className="relative w-full max-w-[460px] px-4 py-8">
-      <div className="relative bg-card rounded-2xl border border-border shadow-2xl p-8 sm:p-10 overflow-hidden">
+      <div className="relative bg-card rounded-[8px] border border-border p-8 sm:p-10 overflow-hidden">
         {/* Header */}
         <div className="relative flex flex-col items-center text-center mb-8">
           <Link href="/" className="mb-4 hover:opacity-90 transition-opacity">
@@ -110,8 +110,8 @@ function SignUpForm() {
 
         {/* Error Alert */}
         {errorMessage && (
-          <div className="mb-6 p-3 rounded-xl bg-destructive/10 border border-destructive/20 text-xs text-rose-400 flex items-start gap-2">
-            <AlertCircle className="w-4 h-4 shrink-0 text-rose-400 mt-0.5" />
+          <div className="mb-6 p-3 rounded-[4px] bg-destructive/10 border border-destructive/25 text-xs text-destructive flex items-start gap-2">
+            <AlertCircle className="w-4 h-4 shrink-0 text-destructive mt-0.5" />
             <span className="leading-relaxed">{errorMessage}</span>
           </div>
         )}
@@ -122,7 +122,7 @@ function SignUpForm() {
             type="button"
             onClick={() => handleSocialSignIn('github')}
             disabled={!!oauthLoading || isLoading}
-            className="w-full flex items-center justify-center gap-3 px-4 py-2.5 rounded-xl border border-border bg-accent/30 hover:bg-accent/70 hover:border-white/20 text-xs font-medium text-foreground shadow-sm transition-all duration-150 disabled:opacity-60 cursor-pointer"
+            className="w-full flex items-center justify-center gap-3 px-4 py-2.5 rounded-[4px] border border-border bg-background hover:bg-accent hover:border-foreground/25 text-xs font-medium text-foreground transition-colors duration-150 disabled:opacity-60 cursor-pointer"
           >
             {oauthLoading === 'github' ? (
               <Loader2 className="w-4 h-4 animate-spin text-muted-foreground" />
@@ -138,7 +138,7 @@ function SignUpForm() {
             type="button"
             onClick={() => handleSocialSignIn('google')}
             disabled={!!oauthLoading || isLoading}
-            className="w-full flex items-center justify-center gap-3 px-4 py-2.5 rounded-xl border border-border bg-accent/30 hover:bg-accent/70 hover:border-white/20 text-xs font-medium text-foreground shadow-sm transition-all duration-150 disabled:opacity-60 cursor-pointer"
+            className="w-full flex items-center justify-center gap-3 px-4 py-2.5 rounded-[4px] border border-border bg-background hover:bg-accent hover:border-foreground/25 text-xs font-medium text-foreground transition-colors duration-150 disabled:opacity-60 cursor-pointer"
           >
             {oauthLoading === 'google' ? (
               <Loader2 className="w-4 h-4 animate-spin text-muted-foreground" />
@@ -190,7 +190,7 @@ function SignUpForm() {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Ada Lovelace"
-                className="w-full pl-9 pr-3 py-2.5 text-xs rounded-xl bg-background border border-border text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:ring-1 focus:ring-white/20 focus:border-white/20 transition-colors"
+                className="w-full pl-9 pr-3 py-2.5 text-xs rounded-[4px] bg-background border border-border text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:border-foreground/40 transition-colors"
               />
             </div>
           </div>
@@ -207,7 +207,7 @@ function SignUpForm() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="ada@company.com"
-                className="w-full pl-9 pr-3 py-2.5 text-xs rounded-xl bg-background border border-border text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:ring-1 focus:ring-white/20 focus:border-white/20 transition-colors"
+                className="w-full pl-9 pr-3 py-2.5 text-xs rounded-[4px] bg-background border border-border text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:border-foreground/40 transition-colors"
               />
             </div>
           </div>
@@ -225,12 +225,12 @@ function SignUpForm() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••••••"
-                className="w-full pl-9 pr-10 py-2.5 text-xs rounded-xl bg-background border border-border text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:ring-1 focus:ring-white/20 focus:border-white/20 transition-colors"
+                className="w-full pl-9 pr-10 py-2.5 text-xs rounded-[4px] bg-background border border-border text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:border-foreground/40 transition-colors"
               />
               <button
                 type="button"
                 onClick={() => setShowPassword((prev) => !prev)}
-                className="absolute right-2.5 top-2.5 p-1 rounded-lg text-muted-foreground hover:text-foreground hover:bg-accent transition-colors cursor-pointer"
+                className="absolute right-2.5 top-2.5 p-1 rounded-[4px] text-muted-foreground hover:text-foreground hover:bg-accent transition-colors cursor-pointer"
                 title={showPassword ? 'Hide password' : 'Show password'}
                 aria-label={showPassword ? 'Hide password' : 'Show password'}
               >
@@ -250,7 +250,7 @@ function SignUpForm() {
                 value={orgName}
                 onChange={(e) => setOrgName(e.target.value)}
                 placeholder="Acme AI Labs"
-                className="w-full pl-9 pr-3 py-2.5 text-xs rounded-xl bg-background border border-border text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:ring-1 focus:ring-white/20 focus:border-white/20 transition-colors"
+                className="w-full pl-9 pr-3 py-2.5 text-xs rounded-[4px] bg-background border border-border text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:border-foreground/40 transition-colors"
               />
             </div>
           </div>
@@ -258,10 +258,10 @@ function SignUpForm() {
           <button
             type="submit"
             disabled={isLoading || !!oauthLoading}
-            className="w-full flex items-center justify-center gap-2 mt-2 px-4 py-2.5 rounded-xl bg-foreground hover:bg-foreground/90 text-background text-xs font-semibold shadow transition-all duration-150 disabled:opacity-60 cursor-pointer"
+            className="w-full flex items-center justify-center gap-2 mt-2 px-4 py-2.5 rounded-[4px] bg-primary hover:opacity-90 text-primary-foreground text-xs font-medium transition-opacity duration-150 disabled:opacity-60 cursor-pointer"
           >
             {isLoading ? (
-              <Loader2 className="w-4 h-4 animate-spin text-background" />
+              <Loader2 className="w-4 h-4 animate-spin text-primary-foreground" />
             ) : (
               <>
                 <span>Create Account</span>

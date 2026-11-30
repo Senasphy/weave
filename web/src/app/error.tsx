@@ -31,8 +31,8 @@ export default function RootError({
 
   return (
     <div className="flex-1 flex flex-col items-center justify-center p-8 text-center select-none bg-background min-h-[60vh]">
-      <div className="w-12 h-12 rounded-2xl border border-destructive/20 bg-destructive/10 flex items-center justify-center mb-4 text-rose-400 shadow-lg">
-        <AlertCircle className="w-6 h-6 text-rose-400" />
+      <div className="w-12 h-12 rounded-[8px] border border-destructive/25 bg-destructive/10 flex items-center justify-center mb-4 text-destructive">
+        <AlertCircle className="w-6 h-6 text-destructive" />
       </div>
       <h2 className="text-base font-semibold text-foreground tracking-tight">View loading error</h2>
       <p className="text-xs text-muted-foreground mt-1.5 max-w-md leading-relaxed">
@@ -42,7 +42,7 @@ export default function RootError({
         <button
           type="button"
           onClick={() => window.location.reload()}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-foreground text-background text-xs font-semibold hover:bg-foreground/90 transition-all cursor-pointer shadow-sm"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-[4px] bg-primary text-primary-foreground text-xs font-medium hover:opacity-90 transition-opacity cursor-pointer"
         >
           <RefreshCw className="w-3.5 h-3.5" />
           <span>Reload Page</span>
@@ -50,7 +50,7 @@ export default function RootError({
         <button
           type="button"
           onClick={() => reset()}
-          className="px-4 py-2 rounded-xl border border-border bg-card text-foreground text-xs font-medium hover:bg-accent hover:border-white/20 transition-all cursor-pointer"
+          className="px-4 py-2 rounded-[4px] border border-border bg-card text-foreground text-xs font-medium hover:bg-accent hover:border-foreground/25 transition-colors cursor-pointer"
         >
           Try Again
         </button>
