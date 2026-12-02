@@ -5,9 +5,40 @@ import (
 	"encoding/json"
 	"fmt"
 	"strings"
+	"time"
 
 	"weave/internal/graph"
 )
+
+func effectiveRunBudgets(g *graph.WorkflowGraph) *graph.Budgets {
+	if g.Budgets != nil {
+		return g.Budgets
+	}
+	if g.Defaults != nil {
+		return g.Defaults.Budgets
+	}
+	return nil
+}
+
+func effectiveNodeBudgets(g *graph.WorkflowGraph, node *graph.Node) *graph.Budgets {
+	if node.Budgets != nil {
+		return node.Budgets
+	}
+	if g.Defaults != nil {
+		return g.Defaults.Budgets
+	}
+	return nil
+}
+
+func effectiveNodeRetry(g *graph.WorkflowGraph, node *graph.Node) *graph.RetryPolicy {
+	if node.Retry != nil {
+		return node.Retry
+	}
+	if g.Defaults != nil {
+		return g.Defaults.Retry
+	}
+	return nil
+}
 
 func (e *Engine) executeAgentNode(ctx context.Context, g *graph.WorkflowGraph, runID, stepID string, node *graph.Node, step *StepState) error {
 	state, err := e.store.GetRunState(ctx, runID)
@@ -33,9 +64,17 @@ func (e *Engine) executeAgentNode(ctx context.Context, g *graph.WorkflowGraph, r
 		})
 	}
 
+	// Enforce input_schema if declared
+	if len(node.InputSchema) > 0 && !isOutputSchemaSatisfied(step.Input, node.InputSchema) {
+		return e.handleStepFailure(ctx, g, runID, stepID, node, step, "step input does not satisfy node.input_schema")
+	}
+
+	nodeBudgets := effectiveNodeBudgets(g, node)
+	runBudgets := effectiveRunBudgets(g)
+
 	maxTurns := 6
-	if node.Budgets != nil && node.Budgets.MaxTurns > 0 {
-		maxTurns = node.Budgets.MaxTurns
+	if nodeBudgets != nil && nodeBudgets.MaxTurns > 0 {
+		maxTurns = nodeBudgets.MaxTurns
 	}
 
 	var history []LLMMessage
@@ -51,10 +90,10 @@ func (e *Engine) executeAgentNode(ctx context.Context, g *graph.WorkflowGraph, r
 			}
 		}
 		// Budget pre-call check
-		if err := CheckRunBudgetPreCall(state.Usage, g.Budgets, 500, 0.005, state.Usage.StartedAt, e.clock.Now()); err != nil {
+		if err := CheckRunBudgetPreCall(state.Usage, runBudgets, 500, 0.005, state.Usage.StartedAt, e.clock.Now()); err != nil {
 			return e.terminateBudgetExceeded(ctx, runID, err.Error())
 		}
-		if err := CheckStepBudget(turn, stepTokens, stepCostUSD, node.Budgets); err != nil {
+		if err := CheckStepBudget(turn, stepTokens, stepCostUSD, nodeBudgets); err != nil {
 			return e.handleStepFailure(ctx, g, runID, stepID, node, step, fmt.Sprintf("step budget exceeded: %v", err))
 		}
 
@@ -149,8 +188,11 @@ func (e *Engine) executeAgentNode(ctx context.Context, g *graph.WorkflowGraph, r
 						break
 					}
 				}
-				if !toolAllowed {
+				if !toolAllowed || (tc.ToolName == "http_request" && (node.Permissions == nil || !node.Permissions.Network)) {
 					unauthMsg := fmt.Sprintf("tool '%s' is not declared or permitted for node '%s'", tc.ToolName, node.ID)
+					if toolAllowed {
+						unauthMsg = fmt.Sprintf("network permission required to call 'http_request' on node '%s'", node.ID)
+					}
 					unauthPayload, _ := json.Marshal(map[string]any{
 						"tool_id": tc.ID,
 						"name":    tc.ToolName,
@@ -470,14 +512,41 @@ func validateValueAgainstSchema(val any, schema map[string]any) bool {
 	return true
 }
 
+func shouldRetryError(retryPolicy *graph.RetryPolicy, errMsg string) bool {
+	if retryPolicy == nil || len(retryPolicy.RetryOn) == 0 {
+		return true
+	}
+	lowerErr := strings.ToLower(errMsg)
+	for _, pattern := range retryPolicy.RetryOn {
+		if strings.Contains(lowerErr, strings.ToLower(pattern)) {
+			return true
+		}
+	}
+	return false
+}
+
 func (e *Engine) handleStepFailure(ctx context.Context, g *graph.WorkflowGraph, runID, stepID string, node *graph.Node, step *StepState, errMsg string) error {
-	// Check retry policy
+	retryPolicy := effectiveNodeRetry(g, node)
 	maxAttempts := 1
-	if node.Retry != nil && node.Retry.MaxAttempts > 1 {
-		maxAttempts = node.Retry.MaxAttempts
+	if retryPolicy != nil && retryPolicy.MaxAttempts > 1 {
+		maxAttempts = retryPolicy.MaxAttempts
 	}
 
-	if step.Attempt < maxAttempts {
+	if step.Attempt < maxAttempts && shouldRetryError(retryPolicy, errMsg) {
+		if retryPolicy != nil && retryPolicy.InitialIntervalSeconds > 0 && retryPolicy.Backoff != "none" {
+			delay := time.Duration(retryPolicy.InitialIntervalSeconds * float64(time.Second))
+			if retryPolicy.Backoff == "exponential" && step.Attempt > 1 {
+				delay = delay << uint(step.Attempt-1)
+			}
+			if delay > 30*time.Second {
+				delay = 30 * time.Second
+			}
+			select {
+			case <-time.After(delay):
+			case <-ctx.Done():
+				return ctx.Err()
+			}
+		}
 		// Emit StepRetried
 		retryEv := Event{
 			ID:        e.idGen.NewID(),

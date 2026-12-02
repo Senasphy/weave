@@ -172,6 +172,27 @@ func (e *Engine) CreateRunWithID(ctx context.Context, runID string, g *graph.Wor
 		return nil, fmt.Errorf("failed to append EventRunCreated: %w", err)
 	}
 
+	// Initialize declared state defaults
+	for key, decl := range g.State {
+		if decl.Default == nil {
+			continue
+		}
+		writePayload, err := json.Marshal(map[string]any{
+			"key":   key,
+			"value": decl.Default,
+		})
+		if err != nil {
+			continue
+		}
+		_ = e.AppendEvent(ctx, Event{
+			ID:        e.idGen.NewID(),
+			RunID:     runID,
+			Timestamp: e.clock.Now(),
+			Type:      EventStateWritten,
+			Payload:   writePayload,
+		})
+	}
+
 	return e.store.GetRunState(ctx, runID)
 }
 
