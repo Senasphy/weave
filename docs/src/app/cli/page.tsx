@@ -82,8 +82,7 @@ export default function CliReferencePage() {
           code={`weave validate <file.json> [flags]
 
 Flags:
-  --json     Output diagnostics as machine-readable JSON
-  --strict   Treat warnings as validation errors`}
+  --json     Output diagnostics as machine-readable JSON`}
           language="bash"
           filename="Usage"
         />
@@ -107,10 +106,7 @@ Workflow is valid and ready for publishing.`}
           code={`weave run <file.json> [flags]
 
 Flags:
-  --input string      JSON string payload provided as initial workflow input
-  --input-file string Path to a JSON file containing input parameters
-  --mock              Force the use of the Mock LLM provider (zero API keys required)
-  --verbose           Enable detailed debug logging of prompts and token math`}
+  --input string      JSON string payload provided as initial workflow input (default "{}")`}
           language="bash"
           filename="Usage"
         />
@@ -134,21 +130,16 @@ Flags:
         <p>In production, scale the HTTP API and workers independently.</p>
         <h3>weave serve</h3>
         <CodeBlock
-          code={`weave serve --port 8080 --host 0.0.0.0
+          code={`weave serve --port 8080
 
 Flags:
-  --port int    Port to listen on (default 8080, or env PORT)
-  --host string Bind host (default "0.0.0.0")`}
+  --port int    Port to listen on (default 8080, or env PORT)`}
           language="bash"
           filename="Serve"
         />
         <h3>weave worker</h3>
         <CodeBlock
-          code={`weave worker --concurrency 8 --poll-interval 250ms
-
-Flags:
-  --concurrency int      Number of concurrent step workers (default 4)
-  --poll-interval string Polling interval for queued leases (default "500ms")`}
+          code={`weave worker`}
           language="bash"
           filename="Worker"
         />

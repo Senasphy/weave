@@ -106,7 +106,7 @@ export default function GettingStartedPage() {
         <div id="step-2-keys">
           <h3>2. Configure Model Providers</h3>
           <p>
-            Go to <strong>Settings</strong> to connect your model providers. Weave supports Google Gemini, Anthropic Claude, and OpenAI models. If you prefer to test workflows without spending tokens, select the built-in <code>mock</code> provider.
+            Configure provider API keys (<code>GEMINI_API_KEY</code>, <code>OPENAI_API_KEY</code>, <code>ANTHROPIC_API_KEY</code>) in your backend environment, and open <strong>Settings</strong> in Studio to inspect available models and tool sandboxing. If no API keys are set, Weave automatically uses the built-in <code>mock</code> provider.
           </p>
         </div>
 
@@ -126,10 +126,9 @@ export default function GettingStartedPage() {
             Click <strong>Run</strong> in the visual editor to trigger execution interactively, or invoke your workflow via the Cloud REST API:
           </p>
           <CodeBlock
-            code={`curl -X POST https://weave-orchestrator-main.vercel.app/api/v1/runs \\
+            code={`curl -X POST https://weave-orchestrator-main.vercel.app/api/v1/workflows/wf_support_triage/versions/1/runs \\
   -H "Content-Type: application/json" \\
   -d '{
-    "workflow_id": "wf_support_triage",
     "input": {
       "ticket": "Customer requesting $150 refund for defective unit"
     }

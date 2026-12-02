@@ -124,10 +124,9 @@ export default function DeploymentPage() {
           Trigger workflow executions and stream results directly into your backend applications:
         </p>
         <CodeBlock
-          code={`curl -X POST https://weave-orchestrator-main.vercel.app/api/v1/runs \\
+          code={`curl -X POST https://weave-orchestrator-main.vercel.app/api/v1/workflows/wf_finance_review/versions/1/runs \\
   -H "Content-Type: application/json" \\
   -d '{
-    "workflow_id": "wf_finance_review",
     "input": {
       "transaction_id": "tx_90123",
       "amount": 2500
