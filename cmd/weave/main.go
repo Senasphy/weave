@@ -93,23 +93,7 @@ func runValidate(args []string) {
 		os.Exit(1)
 	}
 
-	cfg := &graph.WorkspaceConfig{
-		AllowedTools: map[string]graph.ToolDeclaration{
-			"echo":          {ID: "echo", Kind: "builtin", SideEffects: false},
-			"calculator":    {ID: "calculator", Kind: "builtin", SideEffects: false},
-			"http_request":  {ID: "http_request", Kind: "http", SideEffects: true},
-			"kb_search":     {ID: "kb_search", Kind: "builtin", SideEffects: false},
-			"stripe_refund": {ID: "stripe_refund", Kind: "http", SideEffects: true},
-		},
-		KnownModelPrices:         llm.KnownModelKeys(),
-		RequireGateForSideEffects: true,
-		DefaultBudgets: graph.Budgets{
-			MaxWallSeconds: 300,
-			MaxCostUSD:     1.0,
-		},
-	}
-
-	diags := graph.Validate(&g, cfg)
+	diags := graph.Validate(&g, defaultWorkspaceConfig())
 	hasErrors := false
 	for _, d := range diags {
 		if d.Severity == graph.SeverityError {
@@ -123,8 +107,12 @@ func runValidate(args []string) {
 		fmt.Println(string(enc))
 	} else {
 		if len(diags) == 0 {
-			hash, _ := graph.SemanticHash(&g)
-			fmt.Printf("✓ Workflow '%s' is valid. (Semantic Hash: %s)\n", g.Name, hash[:12])
+			hash, hashErr := graph.SemanticHash(&g)
+			shortHash := hash
+			if hashErr == nil && len(shortHash) > 12 {
+				shortHash = shortHash[:12]
+			}
+			fmt.Printf("✓ Workflow '%s' is valid. (Semantic Hash: %s)\n", g.Name, shortHash)
 		} else {
 			fmt.Printf("Validation results for '%s':\n", filePath)
 			for _, d := range diags {
@@ -146,6 +134,24 @@ func runValidate(args []string) {
 
 	if hasErrors {
 		os.Exit(1)
+	}
+}
+
+func defaultWorkspaceConfig() *graph.WorkspaceConfig {
+	return &graph.WorkspaceConfig{
+		AllowedTools: map[string]graph.ToolDeclaration{
+			"echo":          {ID: "echo", Kind: "builtin", SideEffects: false},
+			"calculator":    {ID: "calculator", Kind: "builtin", SideEffects: false},
+			"http_request":  {ID: "http_request", Kind: "http", SideEffects: true},
+			"kb_search":     {ID: "kb_search", Kind: "builtin", SideEffects: false},
+			"stripe_refund": {ID: "stripe_refund", Kind: "http", SideEffects: true},
+		},
+		KnownModelPrices:          llm.KnownModelKeys(),
+		RequireGateForSideEffects: true,
+		DefaultBudgets: graph.Budgets{
+			MaxWallSeconds: 300,
+			MaxCostUSD:     1.0,
+		},
 	}
 }
 
@@ -172,12 +178,22 @@ func runLocalWorkflow(args []string) {
 		os.Exit(1)
 	}
 
+	for _, d := range graph.Validate(&g, defaultWorkspaceConfig()) {
+		if d.Severity == graph.SeverityError {
+			fmt.Fprintf(os.Stderr, "Validation error (%s): %s\n", d.Code, d.Message)
+			os.Exit(1)
+		}
+	}
+
 	var input any
-	_ = json.Unmarshal([]byte(*inputStr), &input)
+	if err := json.Unmarshal([]byte(*inputStr), &input); err != nil {
+		fmt.Fprintf(os.Stderr, "Error parsing --input JSON: %v\n", err)
+		os.Exit(1)
+	}
 
 	store := engine.NewMemStore()
 	llmProvider := llm.NewMultiProvider()
-	toolRunner := tools.NewDefaultToolRunner("")
+	toolRunner := tools.NewDefaultToolRunner(os.Getenv("MCP_SERVER_URL"))
 	clock := engine.RealClock{}
 	idGen := engine.DefaultIDGen{}
 
@@ -243,9 +259,9 @@ func parsePort(args []string, flagName string) int {
 	return *port
 }
 
-func startServer(ctx context.Context, st *store.PostgresStore, port int) {
+func startServer(ctx context.Context, st *store.PostgresStore, port int, withWorker bool) {
 	llmProvider := llm.NewMultiProvider()
-	toolRunner := tools.NewDefaultToolRunner("")
+	toolRunner := tools.NewDefaultToolRunner(os.Getenv("MCP_SERVER_URL"))
 	clock := engine.RealClock{}
 	idGen := engine.DefaultIDGen{}
 
@@ -255,16 +271,19 @@ func startServer(ctx context.Context, st *store.PostgresStore, port int) {
 		os.Exit(1)
 	}
 
-	// SMELL-2 fix: Run background worker alongside API server to handle queued jobs
-	go startWorkerLoop(ctx, st, eng)
+	if withWorker {
+		go startWorkerLoop(ctx, st, eng)
+	}
 
 	srv := api.NewServer(eng, st)
 	srv.StartTimeoutScheduler(ctx, 30*time.Second)
 
 	addr := fmt.Sprintf(":%d", port)
 	httpServer := &http.Server{
-		Addr:    addr,
-		Handler: srv.Router(),
+		Addr:              addr,
+		Handler:           srv.Router(),
+		ReadHeaderTimeout: 10 * time.Second,
+		IdleTimeout:       120 * time.Second,
 	}
 
 	go func() {
@@ -361,7 +380,7 @@ func runServer(args []string) {
 	}
 	defer st.Close()
 
-	startServer(ctx, st, port)
+	startServer(ctx, st, port, false)
 }
 
 func runWorker(args []string) {
@@ -376,7 +395,7 @@ func runWorker(args []string) {
 	defer st.Close()
 
 	llmProvider := llm.NewMultiProvider()
-	toolRunner := tools.NewDefaultToolRunner("")
+	toolRunner := tools.NewDefaultToolRunner(os.Getenv("MCP_SERVER_URL"))
 	clock := engine.RealClock{}
 	idGen := engine.DefaultIDGen{}
 
@@ -410,5 +429,5 @@ func runAll(args []string) {
 	defer st.Close()
 
 	// Run server with embedded background worker
-	startServer(ctx, st, port)
+	startServer(ctx, st, port, true)
 }
