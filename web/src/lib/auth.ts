@@ -75,8 +75,16 @@ const staticOrigins = [
   'http://127.0.0.1:3000',
   'http://127.0.0.1:3456',
   'http://127.0.0.1:8080',
+  'https://weave-orchestrator-main.vercel.app',
+  'https://weave-jet-three.vercel.app',
 ];
 if (baseURL && !staticOrigins.includes(baseURL)) staticOrigins.push(baseURL);
+if (process.env.VERCEL_PROJECT_PRODUCTION_URL) {
+  staticOrigins.push(`https://${process.env.VERCEL_PROJECT_PRODUCTION_URL.trim()}`);
+}
+if (process.env.VERCEL_URL) {
+  staticOrigins.push(`https://${process.env.VERCEL_URL.trim()}`);
+}
 if (process.env.NEXT_PUBLIC_APP_URL) staticOrigins.push(process.env.NEXT_PUBLIC_APP_URL.trim().replace(/^['"]|['"]$/g, '').replace(/\/+$/, ''));
 if (process.env.APP_URL) staticOrigins.push(process.env.APP_URL.trim().replace(/^['"]|['"]$/g, '').replace(/\/+$/, ''));
 
@@ -100,29 +108,18 @@ export const auth = betterAuth({
     const origins = [...staticOrigins];
     if (request) {
       const originHeader = request.headers.get('origin') || request.headers.get('referer');
-      const hostHeader = request.headers.get('x-forwarded-host') || request.headers.get('host');
-      const protoHeader = request.headers.get('x-forwarded-proto') || 'https';
-
-      if (hostHeader) {
-        origins.push(`${protoHeader}://${hostHeader}`);
-        origins.push(`http://${hostHeader}`);
-        origins.push(`https://${hostHeader}`);
-      }
 
       if (originHeader) {
         try {
           const originUrl = new URL(originHeader);
-          if (
-            allowAllOrigins ||
-            originUrl.origin === baseURL ||
-            originUrl.hostname === 'localhost' ||
-            originUrl.hostname === '127.0.0.1' ||
-            originUrl.hostname.endsWith('.vercel.app')
-          ) {
+          const isDevLocal =
+            process.env.NODE_ENV !== 'production' &&
+            (originUrl.hostname === 'localhost' || originUrl.hostname === '127.0.0.1');
+          if (allowAllOrigins || originUrl.origin === baseURL || isDevLocal) {
             origins.push(originUrl.origin);
           }
           for (const s of staticOrigins) {
-            if (s === originUrl.origin || s === originUrl.host || s === originUrl.hostname) {
+            if (s === originUrl.origin) {
               origins.push(originUrl.origin);
             }
           }

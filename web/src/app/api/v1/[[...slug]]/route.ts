@@ -20,17 +20,24 @@ function matchOriginPattern(pattern: string, origin: string): boolean {
     }
   }
 
-  // Wildcard pattern matching e.g. "https://*.vercel.app" or "*.vercel.app"
+  // Wildcard pattern matching e.g. "https://*.example.com" or "*.example.com"
   if (normPattern.includes('*')) {
+    let requiredScheme = '';
     let hostPat = normPattern;
-    if (hostPat.startsWith('https://')) hostPat = hostPat.slice('https://'.length);
-    else if (hostPat.startsWith('http://')) hostPat = hostPat.slice('http://'.length);
+    if (hostPat.startsWith('https://')) {
+      requiredScheme = 'https:';
+      hostPat = hostPat.slice('https://'.length);
+    } else if (hostPat.startsWith('http://')) {
+      requiredScheme = 'http:';
+      hostPat = hostPat.slice('http://'.length);
+    }
 
     try {
       const url = new URL(normOrigin);
+      if (requiredScheme && url.protocol !== requiredScheme) return false;
       const reqHost = url.hostname;
       if (hostPat.startsWith('*.')) {
-        const suffix = hostPat.slice(1); // .vercel.app
+        const suffix = hostPat.slice(1); // .example.com
         if (reqHost.endsWith(suffix)) return true;
       }
     } catch {}
@@ -47,8 +54,16 @@ function getCorsHeaders(req?: Request): HeadersInit {
     'http://127.0.0.1:3000',
     'http://127.0.0.1:3456',
     'http://127.0.0.1:8080',
-    'https://*.vercel.app',
+    'https://weave-orchestrator-main.vercel.app',
+    'https://weave-jet-three.vercel.app',
   ];
+
+  if (process.env.VERCEL_PROJECT_PRODUCTION_URL) {
+    configuredPatterns.push(`https://${normalizeOrigin(process.env.VERCEL_PROJECT_PRODUCTION_URL)}`);
+  }
+  if (process.env.VERCEL_URL) {
+    configuredPatterns.push(`https://${normalizeOrigin(process.env.VERCEL_URL)}`);
+  }
 
   if (process.env.NEXT_PUBLIC_APP_URL) {
     const trimmed = normalizeOrigin(process.env.NEXT_PUBLIC_APP_URL);
