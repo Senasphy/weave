@@ -135,6 +135,12 @@ func (p *PostgresStore) AppendEvent(ctx context.Context, ev engine.Event) error 
 	}
 	defer tx.Rollback(ctx)
 
+	// Lock the parent run row to serialize sequence number assignment per run
+	var lockedRunID string
+	if err := tx.QueryRow(ctx, `SELECT id FROM runs WHERE id = $1 FOR UPDATE`, ev.RunID).Scan(&lockedRunID); err != nil {
+		return fmt.Errorf("failed to lock run %s for event append: %w", ev.RunID, err)
+	}
+
 	// Compute strictly monotonic sequence number per run
 	var nextSeq int64
 	err = tx.QueryRow(ctx,
@@ -159,9 +165,10 @@ func (p *PostgresStore) AppendEvent(ctx context.Context, ev engine.Event) error 
 	}
 
 	// Update projections on runs table
+	var projErr error
 	switch ev.Type {
 	case engine.EventRunStarted:
-		_, _ = tx.Exec(ctx, `UPDATE runs SET status = 'running', started_at = $2 WHERE id = $1`, ev.RunID, ev.Timestamp)
+		_, projErr = tx.Exec(ctx, `UPDATE runs SET status = 'running', started_at = $2 WHERE id = $1`, ev.RunID, ev.Timestamp)
 
 	case engine.EventRunSucceeded:
 		var pld struct {
@@ -169,26 +176,29 @@ func (p *PostgresStore) AppendEvent(ctx context.Context, ev engine.Event) error 
 		}
 		_ = json.Unmarshal(ev.Payload, &pld)
 		outJSON, _ := json.Marshal(pld.Output)
-		_, _ = tx.Exec(ctx, `UPDATE runs SET status = 'succeeded', output = $2, ended_at = $3 WHERE id = $1`, ev.RunID, outJSON, ev.Timestamp)
+		_, projErr = tx.Exec(ctx, `UPDATE runs SET status = 'succeeded', output = $2, ended_at = $3 WHERE id = $1`, ev.RunID, outJSON, ev.Timestamp)
 
 	case engine.EventRunFailed:
 		var pld struct {
 			Error string `json:"error"`
 		}
 		_ = json.Unmarshal(ev.Payload, &pld)
-		_, _ = tx.Exec(ctx, `UPDATE runs SET status = 'failed', error = $2, ended_at = $3 WHERE id = $1`, ev.RunID, pld.Error, ev.Timestamp)
+		_, projErr = tx.Exec(ctx, `UPDATE runs SET status = 'failed', error = $2, ended_at = $3 WHERE id = $1`, ev.RunID, pld.Error, ev.Timestamp)
 
 	case engine.EventRunCancelled:
-		_, _ = tx.Exec(ctx, `UPDATE runs SET status = 'cancelled', ended_at = $2 WHERE id = $1`, ev.RunID, ev.Timestamp)
+		_, projErr = tx.Exec(ctx, `UPDATE runs SET status = 'cancelled', ended_at = $2 WHERE id = $1`, ev.RunID, ev.Timestamp)
 
 	case engine.EventRunBudgetExceeded:
-		_, _ = tx.Exec(ctx, `UPDATE runs SET status = 'budget_exceeded', ended_at = $2 WHERE id = $1`, ev.RunID, ev.Timestamp)
+		_, projErr = tx.Exec(ctx, `UPDATE runs SET status = 'budget_exceeded', ended_at = $2 WHERE id = $1`, ev.RunID, ev.Timestamp)
 
 	case engine.EventGateOpened:
-		_, _ = tx.Exec(ctx, `UPDATE runs SET status = 'waiting_human' WHERE id = $1`, ev.RunID)
+		_, projErr = tx.Exec(ctx, `UPDATE runs SET status = 'waiting_human' WHERE id = $1`, ev.RunID)
 
 	case engine.EventGateResolved:
-		_, _ = tx.Exec(ctx, `UPDATE runs SET status = 'running' WHERE id = $1`, ev.RunID)
+		_, projErr = tx.Exec(ctx, `UPDATE runs SET status = 'running' WHERE id = $1`, ev.RunID)
+	}
+	if projErr != nil {
+		return fmt.Errorf("failed to update runs projection for %s: %w", ev.Type, projErr)
 	}
 
 	// Update projections on steps table
@@ -201,14 +211,14 @@ func (p *PostgresStore) AppendEvent(ctx context.Context, ev engine.Event) error 
 		}
 		_ = json.Unmarshal(ev.Payload, &pld)
 		inputJSON, _ := json.Marshal(pld.Input)
-		_, _ = tx.Exec(ctx, `
+		_, projErr = tx.Exec(ctx, `
 			INSERT INTO steps (run_id, step_id, node_id, attempt, status, input)
 			VALUES ($1, $2, $3, $4, 'pending', $5)
 			ON CONFLICT (run_id, step_id, attempt) DO NOTHING
 		`, ev.RunID, ev.StepID, pld.NodeID, pld.Attempt, inputJSON)
 
 	case engine.EventStepStarted:
-		_, _ = tx.Exec(ctx, `
+		_, projErr = tx.Exec(ctx, `
 			UPDATE steps SET status = 'running', started_at = $3
 			WHERE run_id = $1 AND step_id = $2
 		`, ev.RunID, ev.StepID, ev.Timestamp)
@@ -219,7 +229,7 @@ func (p *PostgresStore) AppendEvent(ctx context.Context, ev engine.Event) error 
 		}
 		_ = json.Unmarshal(ev.Payload, &pld)
 		outJSON, _ := json.Marshal(pld.Output)
-		_, _ = tx.Exec(ctx, `
+		_, projErr = tx.Exec(ctx, `
 			UPDATE steps SET status = 'succeeded', output = $3, ended_at = $4
 			WHERE run_id = $1 AND step_id = $2
 		`, ev.RunID, ev.StepID, outJSON, ev.Timestamp)
@@ -229,10 +239,13 @@ func (p *PostgresStore) AppendEvent(ctx context.Context, ev engine.Event) error 
 			Error string `json:"error"`
 		}
 		_ = json.Unmarshal(ev.Payload, &pld)
-		_, _ = tx.Exec(ctx, `
+		_, projErr = tx.Exec(ctx, `
 			UPDATE steps SET status = 'failed', error = $3, ended_at = $4
 			WHERE run_id = $1 AND step_id = $2
 		`, ev.RunID, ev.StepID, pld.Error, ev.Timestamp)
+	}
+	if projErr != nil {
+		return fmt.Errorf("failed to update steps projection for %s: %w", ev.Type, projErr)
 	}
 
 	return tx.Commit(ctx)
