@@ -31,6 +31,8 @@ services:
     environment:
       DATABASE_URL: "postgres://postgres:password@postgres:5432/weave?sslmode=disable"
       PORT: "8080"
+      WEAVE_AUTH_REQUIRED: "false"
+      ALLOWED_ORIGINS: "http://localhost:3000"
     ports:
       - "8080:8080"
 
@@ -43,7 +45,10 @@ services:
     depends_on:
       - backend
     environment:
-      NEXT_PUBLIC_API_URL: "http://localhost:8080/v1"
+      BACKEND_URL: "http://backend:8080/v1"
+      NEXT_PUBLIC_API_URL: "/api/v1"
+      DATABASE_URL: "postgres://postgres:password@postgres:5432/weave?sslmode=disable"
+      BETTER_AUTH_SECRET: "weave-local-dev-secret-change-in-production"
     ports:
       - "3000:3000"
 

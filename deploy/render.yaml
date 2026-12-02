@@ -41,10 +41,7 @@ services:
           name: weave-backend
           property: host
       - key: NEXT_PUBLIC_API_URL
-        fromService:
-          type: web
-          name: weave-backend
-          property: host
+        value: /api/v1
       - key: DATABASE_URL
         sync: false
       - key: BETTER_AUTH_SECRET

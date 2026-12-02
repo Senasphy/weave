@@ -8,11 +8,12 @@ COPY . .
 RUN CGO_ENABLED=0 GOOS=linux go build -o /app/bin/weave ./cmd/weave
 
 FROM alpine:3.20
-RUN apk add --no-cache ca-certificates
+RUN apk add --no-cache ca-certificates && adduser -D -H appuser
 WORKDIR /app
 COPY --from=builder /app/bin/weave /usr/local/bin/weave
 COPY --from=builder /app/examples /app/examples
 
+USER appuser
 EXPOSE 8080
 ENTRYPOINT ["weave"]
 CMD ["all"]
