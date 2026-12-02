@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useEditorStore } from '@/store/editorStore';
 import { cn } from '@/lib/cn';
 import {
@@ -20,6 +20,12 @@ export function ValidationPanel() {
 
   // Collapse by default unless there are blocking errors
   const [isExpanded, setIsExpanded] = useState(errors.length > 0);
+
+  useEffect(() => {
+    if (errors.length > 0) {
+      setIsExpanded(true);
+    }
+  }, [errors.length]);
 
   return (
     <section

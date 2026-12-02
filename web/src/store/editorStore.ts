@@ -97,7 +97,12 @@ export const useEditorStore = create<EditorState>((set, get) => ({
   onNodesChange: (changes) => {
     const current = get();
     const currentNodes = Array.isArray(current.graph?.nodes) ? current.graph.nodes : [];
-    // Convert GraphNodes to flow nodes representation
+    const currentEdges = Array.isArray(current.graph?.edges) ? current.graph.edges : [];
+    const hasRemoval = changes.some((c) => c.type === 'remove');
+    const hasMutatingChange = changes.some(
+      (c) => c.type !== 'select' && c.type !== 'dimensions'
+    );
+
     const flowNodes: FlowNode[] = currentNodes.map((n) => ({
       id: n.id,
       type: n.type,
@@ -113,16 +118,26 @@ export const useEditorStore = create<EditorState>((set, get) => ({
         position: fn.position,
       };
     });
+    const remainingIds = new Set(updatedGraphNodes.map((n) => n.id));
+    const nextEdges = hasRemoval
+      ? currentEdges.filter((e) => remainingIds.has(e.from) && remainingIds.has(e.to))
+      : currentEdges;
 
     set({
-      graph: { ...current.graph, nodes: updatedGraphNodes },
-      isDirty: true,
+      ...(hasRemoval ? { past: [...current.past, { nodes: currentNodes, edges: currentEdges }], future: [] } : {}),
+      graph: { ...current.graph, nodes: updatedGraphNodes, edges: nextEdges },
+      selectedNodeId: current.selectedNodeId && !remainingIds.has(current.selectedNodeId) ? null : current.selectedNodeId,
+      isDirty: hasMutatingChange ? true : current.isDirty,
     });
   },
 
   onEdgesChange: (changes) => {
     const current = get();
+    const currentNodes = Array.isArray(current.graph?.nodes) ? current.graph.nodes : [];
     const currentEdges = Array.isArray(current.graph?.edges) ? current.graph.edges : [];
+    const hasRemoval = changes.some((c) => c.type === 'remove');
+    const hasMutatingChange = changes.some((c) => c.type !== 'select');
+
     const flowEdges: FlowEdge[] = currentEdges.map((e) => ({
       id: e.id,
       source: e.from,
@@ -141,10 +156,13 @@ export const useEditorStore = create<EditorState>((set, get) => ({
       };
       return orig;
     });
+    const remainingEdgeIds = new Set(updatedGraphEdges.map((e) => e.id));
 
     set({
+      ...(hasRemoval ? { past: [...current.past, { nodes: currentNodes, edges: currentEdges }], future: [] } : {}),
       graph: { ...current.graph, edges: updatedGraphEdges },
-      isDirty: true,
+      selectedEdgeId: current.selectedEdgeId && !remainingEdgeIds.has(current.selectedEdgeId) ? null : current.selectedEdgeId,
+      isDirty: hasMutatingChange ? true : current.isDirty,
     });
   },
 

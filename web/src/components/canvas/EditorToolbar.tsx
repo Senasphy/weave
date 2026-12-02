@@ -5,6 +5,7 @@ import {
   Bot,
   UserCheck,
   GitFork,
+  GitMerge,
   Network,
   Undo2,
   Redo2,
@@ -169,6 +170,19 @@ export function EditorToolbar({
           <GripVertical className="w-3 h-3 text-muted-foreground/30 group-hover:text-muted-foreground/80 transition-colors" />
           <Network className="w-3.5 h-3.5 text-muted-foreground group-hover:text-foreground" />
           <span className="hidden sm:inline">Fan-Out</span>
+        </button>
+
+        <button
+          type="button"
+          draggable
+          onDragStart={(e) => handleDragStart(e, 'join')}
+          onClick={() => handleAddNode('join')}
+          className="group flex items-center gap-1.5 px-2.5 py-1.5 rounded-[4px] text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors cursor-grab active:cursor-grabbing"
+          title="Click to add at center, or drag onto canvas"
+        >
+          <GripVertical className="w-3 h-3 text-muted-foreground/30 group-hover:text-muted-foreground/80 transition-colors" />
+          <GitMerge className="w-3.5 h-3.5 text-muted-foreground group-hover:text-foreground" />
+          <span className="hidden sm:inline">Join</span>
         </button>
       </div>
 
