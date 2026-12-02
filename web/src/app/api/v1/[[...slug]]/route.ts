@@ -175,17 +175,6 @@ async function proxyToBackend(req: NextRequest, slug: string[]): Promise<Respons
     });
     clearTimeout(timer);
 
-    // If backend is sleeping/waking (502, 503, 504) or requires auth for an unauthenticated read request:
-    if (
-      !backendRes.ok &&
-      req.method === 'GET' &&
-      (backendRes.status === 401 || backendRes.status >= 502) &&
-      process.env.DISABLE_MOCK_FALLBACK !== 'true'
-    ) {
-      console.warn(`[Proxy] Backend returned ${backendRes.status} for ${targetUrl}, falling back to serverStore`);
-      return null;
-    }
-
     const resHeaders = new Headers(backendRes.headers);
     const cors = getCorsHeaders(req);
     Object.entries(cors).forEach(([k, v]) => {
@@ -199,7 +188,7 @@ async function proxyToBackend(req: NextRequest, slug: string[]): Promise<Respons
     });
   } catch (err) {
     console.warn(`[Proxy] Connection failed to ${targetUrl}:`, err);
-    if (process.env.DISABLE_MOCK_FALLBACK === 'true') {
+    if (!isMockFallbackEnabled()) {
       return NextResponse.json(
         {
           error: 'Bad Gateway',
@@ -210,6 +199,12 @@ async function proxyToBackend(req: NextRequest, slug: string[]): Promise<Respons
     }
     return null;
   }
+}
+
+function isMockFallbackEnabled(): boolean {
+  if (process.env.DISABLE_MOCK_FALLBACK === 'true') return false;
+  if (process.env.ENABLE_MOCK_FALLBACK === 'true') return true;
+  return process.env.NODE_ENV !== 'production';
 }
 
 export async function OPTIONS(req: NextRequest) {
@@ -228,7 +223,11 @@ export async function GET(
 
   // Proxy to real Go backend first
   const proxied = await proxyToBackend(req, slug);
-  if (proxied && (proxied.ok || process.env.DISABLE_MOCK_FALLBACK === 'true')) return proxied;
+  if (proxied) return proxied;
+
+  if (!isMockFallbackEnabled()) {
+    return error('Backend service unavailable', 503, req);
+  }
 
   const searchParams = req.nextUrl.searchParams;
 
@@ -358,7 +357,11 @@ export async function POST(
   const path = slug.join('/');
 
   const proxied = await proxyToBackend(req, slug);
-  if (proxied && (proxied.ok || process.env.DISABLE_MOCK_FALLBACK === 'true')) return proxied;
+  if (proxied) return proxied;
+
+  if (!isMockFallbackEnabled()) {
+    return error('Backend service unavailable', 503, req);
+  }
 
   let body: any = {};
   try {
@@ -446,7 +449,11 @@ export async function PUT(
   const { slug = [] } = await params;
 
   const proxied = await proxyToBackend(req, slug);
-  if (proxied && (proxied.ok || process.env.DISABLE_MOCK_FALLBACK === 'true')) return proxied;
+  if (proxied) return proxied;
+
+  if (!isMockFallbackEnabled()) {
+    return error('Backend service unavailable', 503, req);
+  }
 
   let body: any = {};
   try {
@@ -471,7 +478,11 @@ export async function DELETE(
 ) {
   const { slug = [] } = await params;
   const proxied = await proxyToBackend(req, slug);
-  if (proxied && (proxied.ok || process.env.DISABLE_MOCK_FALLBACK === 'true')) return proxied;
+  if (proxied) return proxied;
+
+  if (!isMockFallbackEnabled()) {
+    return error('Backend service unavailable', 503, req);
+  }
   return error('Not found', 404);
 }
 
@@ -481,6 +492,10 @@ export async function PATCH(
 ) {
   const { slug = [] } = await params;
   const proxied = await proxyToBackend(req, slug);
-  if (proxied && (proxied.ok || process.env.DISABLE_MOCK_FALLBACK === 'true')) return proxied;
+  if (proxied) return proxied;
+
+  if (!isMockFallbackEnabled()) {
+    return error('Backend service unavailable', 503, req);
+  }
   return error('Not found', 404);
 }
