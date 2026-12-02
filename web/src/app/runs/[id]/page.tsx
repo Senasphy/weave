@@ -78,10 +78,10 @@ export default function RunViewerPage() {
 
   // Connect to Server-Sent Events (SSE) for live streaming events
   useEffect(() => {
-    const sseUrl = `${API_BASE}/runs/${runId}/events`;
-    const eventSource = new EventSource(sseUrl);
+    const sseUrl = `${API_BASE}/runs/${runId}/stream`;
+    const eventSource = new EventSource(sseUrl, { withCredentials: true });
 
-    eventSource.onmessage = (e) => {
+    const handleEvent = (e: MessageEvent) => {
       try {
         const parsed = JSON.parse(e.data) as RunEvent;
         setEvents((prev) => {
@@ -93,8 +93,43 @@ export default function RunViewerPage() {
       }
     };
 
+    const eventTypes = [
+      'run.created',
+      'run.started',
+      'run.succeeded',
+      'run.failed',
+      'run.cancelled',
+      'run.budget_exceeded',
+      'run.timed_out',
+      'step.ready',
+      'step.started',
+      'step.retried',
+      'step.completed',
+      'step.succeeded',
+      'step.failed',
+      'tool.called',
+      'tool.completed',
+      'llm.called',
+      'llm.completed',
+      'edge.evaluated',
+      'state.written',
+      'gate.opened',
+      'gate.waiting',
+      'gate.resolved',
+      'gate.timed_out',
+      'budget.warning',
+      'budget.exceeded',
+    ];
+
+    eventSource.onmessage = handleEvent;
+    for (const type of eventTypes) {
+      eventSource.addEventListener(type, handleEvent as EventListener);
+    }
+
     eventSource.onerror = () => {
-      eventSource.close();
+      if (eventSource.readyState === EventSource.CLOSED) {
+        eventSource.close();
+      }
     };
 
     return () => {
@@ -140,7 +175,7 @@ export default function RunViewerPage() {
           throw new Error('Edited payload must be valid JSON');
         }
         return api.resolveGate(gateId, {
-          resolution: 'approve',
+          resolution: 'edit',
           payload: parsed,
         });
       }
@@ -172,10 +207,10 @@ export default function RunViewerPage() {
     run?.status === 'waiting_human' ||
     events.some(
       (e) =>
-        e.type === 'gate.opened' &&
+        (e.type === 'gate.opened' || e.type === 'gate.waiting') &&
         !events.some((r) => r.type === 'gate.resolved' || r.type === 'gate.timed_out')
     );
-  const gatePrompt = events.find((e) => e.type === 'gate.opened')?.payload?.prompt;
+  const gatePrompt = events.find((e) => e.type === 'gate.opened' || e.type === 'gate.waiting')?.payload?.prompt;
 
   const selectedEvent = events.find((e) => e.seq === selectedEventSeq) || events[events.length - 1];
 
@@ -190,12 +225,14 @@ export default function RunViewerPage() {
   const costPct = Math.min(100, Math.max(0, Math.round((totalCost / maxCost) * 100)));
 
   const maxWall = run?.budgets?.max_wall_seconds || 900;
-  const wallSeconds = run?.started_at
+  const startedAt = run?.started_at ?? run?.usage?.started_at;
+  const endedAt = run?.ended_at ?? run?.usage?.ended_at;
+  const wallSeconds = startedAt
     ? Math.max(
         0,
         Math.round(
-          ((run.ended_at ? new Date(run.ended_at).getTime() : now) -
-            new Date(run.started_at).getTime()) /
+          ((endedAt ? new Date(endedAt).getTime() : now) -
+            new Date(startedAt).getTime()) /
             1000
         )
       )
