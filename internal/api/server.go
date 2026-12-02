@@ -79,16 +79,22 @@ func matchOriginPattern(pattern string, origin string) bool {
 			return true
 		}
 	}
-	// Wildcard pattern matching e.g. "https://*.vercel.app" or "*.vercel.app"
+	// Wildcard pattern matching e.g. "https://*.example.com" or "*.example.com"
 	if strings.Contains(normPattern, "*") {
+		requiredScheme := ""
 		hostPat := normPattern
 		if strings.HasPrefix(hostPat, "https://") {
+			requiredScheme = "https"
 			hostPat = strings.TrimPrefix(hostPat, "https://")
 		} else if strings.HasPrefix(hostPat, "http://") {
+			requiredScheme = "http"
 			hostPat = strings.TrimPrefix(hostPat, "http://")
 		}
 		u, err := url.Parse(normOrigin)
 		if err == nil && u.Host != "" {
+			if requiredScheme != "" && u.Scheme != requiredScheme {
+				return false
+			}
 			reqHost := u.Hostname()
 			if strings.HasPrefix(hostPat, "*.") {
 				suffix := strings.TrimPrefix(hostPat, "*")
@@ -124,7 +130,8 @@ func (s *Server) setupMiddleware() {
 		"http://127.0.0.1:3000",
 		"http://127.0.0.1:3456",
 		"http://127.0.0.1:8080",
-		"https://*.vercel.app",
+		"https://weave-orchestrator-main.vercel.app",
+		"https://weave-jet-three.vercel.app",
 	}
 
 	if custom := os.Getenv("ALLOWED_ORIGINS"); custom != "" {

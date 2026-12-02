@@ -272,7 +272,7 @@ func TestAPI_CORS_Rejection(t *testing.T) {
 		t.Fatalf("expected http://localhost:3000 to be allowed by CORS, got %s", rec2.Header().Get("Access-Control-Allow-Origin"))
 	}
 
-	// Allowed Vercel domain pattern
+	// Allowed explicit Vercel deployment domain
 	req3 := httptest.NewRequest(http.MethodOptions, "/v1/workflows", nil)
 	req3.Header.Set("Origin", "https://weave-jet-three.vercel.app")
 	req3.Header.Set("Access-Control-Request-Method", "GET")
@@ -283,6 +283,16 @@ func TestAPI_CORS_Rejection(t *testing.T) {
 	}
 	if rec3.Header().Get("Access-Control-Allow-Credentials") != "true" {
 		t.Fatalf("expected Access-Control-Allow-Credentials: true, got %s", rec3.Header().Get("Access-Control-Allow-Credentials"))
+	}
+
+	// Arbitrary *.vercel.app subdomain must NOT be allowed by default
+	req4 := httptest.NewRequest(http.MethodOptions, "/v1/workflows", nil)
+	req4.Header.Set("Origin", "https://evil-attacker.vercel.app")
+	req4.Header.Set("Access-Control-Request-Method", "GET")
+	rec4 := httptest.NewRecorder()
+	srv.Router().ServeHTTP(rec4, req4)
+	if rec4.Header().Get("Access-Control-Allow-Origin") != "" {
+		t.Fatalf("CORS vulnerability: arbitrary vercel.app subdomain was allowed: %s", rec4.Header().Get("Access-Control-Allow-Origin"))
 	}
 }
 
