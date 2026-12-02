@@ -44,6 +44,16 @@ func (r *DefaultToolRunner) Execute(ctx context.Context, req engine.ToolRequest)
 		return ExecuteCalculator(req)
 	case "http_request":
 		return ExecuteHTTP(ctx, req)
+	case "kb_search":
+		if r.mcpClient != nil && r.mcpClient.serverURL != "" {
+			return r.mcpClient.Execute(ctx, req)
+		}
+		return ExecuteKBSearch(req)
+	case "stripe_refund":
+		if r.mcpClient != nil && r.mcpClient.serverURL != "" {
+			return r.mcpClient.Execute(ctx, req)
+		}
+		return ExecuteStripeRefund(req)
 	default:
 		// Try MCP client if configured
 		if r.mcpClient != nil && r.mcpClient.serverURL != "" {

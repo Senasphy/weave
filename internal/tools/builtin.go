@@ -20,8 +20,18 @@ func ExecuteEcho(req engine.ToolRequest) (*engine.ToolResponse, error) {
 // ExecuteCalculator evaluates basic arithmetic (+, -, *, /, sqrt, pow).
 func ExecuteCalculator(req engine.ToolRequest) (*engine.ToolResponse, error) {
 	op, _ := req.Arguments["operation"].(string)
-	a, _ := toFloat(req.Arguments["a"])
-	b, _ := toFloat(req.Arguments["b"])
+	a, errA := toFloat(req.Arguments["a"])
+	if errA != nil {
+		return nil, fmt.Errorf("invalid operand 'a': %w", errA)
+	}
+	var b float64
+	if strings.ToLower(op) != "sqrt" {
+		var errB error
+		b, errB = toFloat(req.Arguments["b"])
+		if errB != nil {
+			return nil, fmt.Errorf("invalid operand 'b': %w", errB)
+		}
+	}
 
 	var res float64
 	switch strings.ToLower(op) {
@@ -47,8 +57,60 @@ func ExecuteCalculator(req engine.ToolRequest) (*engine.ToolResponse, error) {
 		return nil, fmt.Errorf("unknown calculator operation '%s'", op)
 	}
 
+	if math.IsNaN(res) || math.IsInf(res, 0) {
+		return nil, fmt.Errorf("calculator produced non-finite result")
+	}
+
 	return &engine.ToolResponse{
 		Output:  map[string]any{"result": res},
+		CostUSD: 0.0,
+	}, nil
+}
+
+// ExecuteKBSearch performs a deterministic built-in knowledge-base lookup when no external MCP server is configured.
+func ExecuteKBSearch(req engine.ToolRequest) (*engine.ToolResponse, error) {
+	query, _ := req.Arguments["query"].(string)
+	if strings.TrimSpace(query) == "" {
+		return nil, fmt.Errorf("kb_search requires a non-empty 'query' argument")
+	}
+	return &engine.ToolResponse{
+		Output: map[string]any{
+			"query": query,
+			"results": []map[string]any{
+				{
+					"id":      "kb-refund-policy",
+					"title":   "Standard Refund & Billing Policy",
+					"snippet": "Full refunds are eligible within 30 days of charge; duplicate charges are refunded immediately.",
+					"score":   0.92,
+				},
+			},
+		},
+		CostUSD: 0.0,
+	}, nil
+}
+
+// ExecuteStripeRefund processes a sandboxed refund request when no external MCP server is configured.
+func ExecuteStripeRefund(req engine.ToolRequest) (*engine.ToolResponse, error) {
+	chargeID, _ := req.Arguments["charge_id"].(string)
+	if strings.TrimSpace(chargeID) == "" {
+		chargeID, _ = req.Arguments["payment_intent"].(string)
+	}
+	if strings.TrimSpace(chargeID) == "" {
+		return nil, fmt.Errorf("stripe_refund requires 'charge_id' or 'payment_intent'")
+	}
+	reason, _ := req.Arguments["reason"].(string)
+	if reason == "" {
+		reason = "requested_by_customer"
+	}
+	return &engine.ToolResponse{
+		Output: map[string]any{
+			"refund_id": "re_sandbox_" + req.StepID,
+			"charge_id": chargeID,
+			"amount":    req.Arguments["amount"],
+			"reason":    reason,
+			"status":    "succeeded",
+			"sandbox":   true,
+		},
 		CostUSD: 0.0,
 	}, nil
 }
