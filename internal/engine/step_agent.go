@@ -45,6 +45,11 @@ func (e *Engine) executeAgentNode(ctx context.Context, g *graph.WorkflowGraph, r
 
 	// 3. Agent turn loop
 	for turn := 1; turn <= maxTurns; turn++ {
+		if turn > 1 {
+			if refreshed, err := e.store.GetRunState(ctx, runID); err == nil {
+				state = refreshed
+			}
+		}
 		// Budget pre-call check
 		if err := CheckRunBudgetPreCall(state.Usage, g.Budgets, 500, 0.005, state.Usage.StartedAt, e.clock.Now()); err != nil {
 			return e.terminateBudgetExceeded(ctx, runID, err.Error())
@@ -279,22 +284,31 @@ func (e *Engine) executeAgentNode(ctx context.Context, g *graph.WorkflowGraph, r
 		break
 	}
 
-	// 6. Apply state writes
-	if outMap, ok := lastOutput.(map[string]any); ok {
+	// 6. Apply state writes under per-run lock so parallel branches do not clobber reducers
+	if outMap, ok := lastOutput.(map[string]any); ok && len(node.Writes) > 0 {
+		rmu := e.runMu(runID)
+		rmu.Lock()
+		freshState, stateErr := e.store.GetRunState(ctx, runID)
+		if stateErr != nil {
+			rmu.Unlock()
+			return stateErr
+		}
 		for _, writeKey := range node.Writes {
 			if val, exists := outMap[writeKey]; exists {
 				stateDecl := g.State[writeKey]
-				currentVal := state.State[writeKey]
+				currentVal := freshState.State[writeKey]
 				newVal, redErr := ApplyReducer(stateDecl.Reducer, currentVal, val)
 				if redErr != nil {
+					rmu.Unlock()
 					return e.handleStepFailure(ctx, g, runID, stepID, node, step, fmt.Sprintf("reducer error on key '%s': %v", writeKey, redErr))
 				}
+				freshState.State[writeKey] = newVal
 
 				writePayload, _ := json.Marshal(map[string]any{
 					"key":   writeKey,
 					"value": newVal,
 				})
-				_ = e.AppendEvent(ctx, Event{
+				if err := e.AppendEvent(ctx, Event{
 					ID:        e.idGen.NewID(),
 					RunID:     runID,
 					StepID:    stepID,
@@ -302,9 +316,13 @@ func (e *Engine) executeAgentNode(ctx context.Context, g *graph.WorkflowGraph, r
 					Timestamp: e.clock.Now(),
 					Type:      EventStateWritten,
 					Payload:   writePayload,
-				})
+				}); err != nil {
+					rmu.Unlock()
+					return err
+				}
 			}
 		}
+		rmu.Unlock()
 	}
 
 	// 7. Mark StepSucceeded

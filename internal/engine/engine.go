@@ -30,6 +30,7 @@ type Engine struct {
 
 	mu       sync.Mutex
 	graphs   map[string]*graph.WorkflowGraph // runID -> graph
+	runMus   map[string]*sync.Mutex          // runID -> per-run serialization mutex
 	stepWork chan stepJob
 }
 
@@ -60,8 +61,24 @@ func NewEngine(store Store, llm LLM, toolRunner ToolRunner, clock Clock, idGen I
 		celCompiler: compiler,
 		broker:      NewEventBroker(),
 		graphs:      make(map[string]*graph.WorkflowGraph),
+		runMus:      make(map[string]*sync.Mutex),
 		stepWork:    make(chan stepJob, 500),
 	}, nil
+}
+
+// runMu returns a per-run mutex for serializing state-mutating graph transitions.
+func (e *Engine) runMu(runID string) *sync.Mutex {
+	e.mu.Lock()
+	defer e.mu.Unlock()
+	if e.runMus == nil {
+		e.runMus = make(map[string]*sync.Mutex)
+	}
+	m, ok := e.runMus[runID]
+	if !ok {
+		m = &sync.Mutex{}
+		e.runMus[runID] = m
+	}
+	return m
 }
 
 // AppendEvent sanitizes, persists the event to the store, and publishes it to real-time subscribers.
@@ -165,19 +182,7 @@ func (e *Engine) StartRun(ctx context.Context, runID string) error {
 		return err
 	}
 
-	// 1. Emit RunStarted
-	startEv := Event{
-		ID:        e.idGen.NewID(),
-		RunID:     runID,
-		Timestamp: e.clock.Now(),
-		Type:      EventRunStarted,
-		Payload:   json.RawMessage("{}"),
-	}
-	if err := e.AppendEvent(ctx, startEv); err != nil {
-		return err
-	}
-
-	// 2. Locate entry node
+	// Locate entry node
 	var entryNode *graph.Node
 	for i := range g.Nodes {
 		if g.Nodes[i].IsEntry {
@@ -202,12 +207,33 @@ func (e *Engine) StartRun(ctx context.Context, runID string) error {
 		return fmt.Errorf("no entry node found in graph")
 	}
 
-	// 3. Emit StepReady for entry node
+	rmu := e.runMu(runID)
+	rmu.Lock()
+
 	state, err := e.store.GetRunState(ctx, runID)
 	if err != nil {
+		rmu.Unlock()
+		return err
+	}
+	if state.Status != RunStatusQueued {
+		rmu.Unlock()
+		return nil
+	}
+
+	// 1. Emit RunStarted
+	startEv := Event{
+		ID:        e.idGen.NewID(),
+		RunID:     runID,
+		Timestamp: e.clock.Now(),
+		Type:      EventRunStarted,
+		Payload:   json.RawMessage("{}"),
+	}
+	if err := e.AppendEvent(ctx, startEv); err != nil {
+		rmu.Unlock()
 		return err
 	}
 
+	// 2. Emit StepReady for entry node
 	stepID := e.idGen.NewID()
 	stepReadyPayload, _ := json.Marshal(map[string]any{
 		"node_id": entryNode.ID,
@@ -224,10 +250,12 @@ func (e *Engine) StartRun(ctx context.Context, runID string) error {
 		Payload:   stepReadyPayload,
 	}
 	if err := e.AppendEvent(ctx, stepReadyEv); err != nil {
+		rmu.Unlock()
 		return err
 	}
+	rmu.Unlock()
 
-	// 4. Execute the entry step
+	// 3. Execute the entry step
 	return e.ExecuteStep(ctx, runID, stepID)
 }
 

@@ -3,7 +3,9 @@ package api
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
+	"io"
 	"net/http"
 	"strconv"
 	"time"
@@ -46,7 +48,10 @@ func (s *Server) handleCreateRun(w http.ResponseWriter, r *http.Request) {
 		BudgetOverrides *graph.Budgets `json:"budget_overrides"`
 		Mock            bool           `json:"mock"`
 	}
-	_ = json.NewDecoder(r.Body).Decode(&req)
+	if err := json.NewDecoder(r.Body).Decode(&req); err != nil && !errors.Is(err, io.EOF) {
+		WriteProblem(w, http.StatusBadRequest, "invalid_json", "Invalid request body", err.Error())
+		return
+	}
 
 	var g graph.WorkflowGraph
 	if err := json.Unmarshal(ver.Graph, &g); err != nil {
@@ -74,16 +79,19 @@ func (s *Server) handleCreateRun(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	// SMELL-2 fix: Persist execution job to durable worker queue
+	// Persist execution job to durable worker queue; only fall back to inline goroutine if no queue store is configured
 	if s.store != nil {
-		_ = s.store.EnqueueJob(r.Context(), runState.RunID, "", "run_start", nil)
+		if err := s.store.EnqueueJob(r.Context(), runState.RunID, "", "run_start", nil); err != nil {
+			WriteProblem(w, http.StatusInternalServerError, "enqueue_failed", "Failed to enqueue run job", err.Error())
+			return
+		}
+		s.engine.RegisterGraph(runState.RunID, &g)
+	} else {
+		go func(runID string, graphCopy graph.WorkflowGraph) {
+			s.engine.RegisterGraph(runID, &graphCopy)
+			_ = s.engine.StartRun(context.Background(), runID)
+		}(runState.RunID, g)
 	}
-
-	// Kick off run execution asynchronously
-	go func(runID string, graphCopy graph.WorkflowGraph) {
-		s.engine.RegisterGraph(runID, &graphCopy)
-		_ = s.engine.StartRun(context.Background(), runID)
-	}(runState.RunID, g)
 
 	runRec, err := s.store.GetRunRecord(r.Context(), runState.RunID)
 	if err != nil {
