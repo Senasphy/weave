@@ -4,40 +4,35 @@ import React, { useState } from "react";
 import { Code2, Network, Copy, Check, Terminal, ExternalLink } from "lucide-react";
 
 const sampleWorkflow = `{
-  "id": "enterprise_triage_v2",
-  "name": "Enterprise Support Triage",
-  "version": 2,
+  "schema_version": "1.0",
+  "name": "enterprise-support-triage",
   "nodes": [
     {
       "id": "classify_intent",
       "type": "agent",
-      "config": {
-        "model": "gemini-3.8-flash",
-        "system_prompt": "Classify ticket urgency and extract financial values.",
-        "output_schema": {
-          "type": "object",
-          "required": ["urgency", "refund_requested_usd"]
-        }
+      "is_entry": true,
+      "model": { "provider": "gemini", "name": "gemini-3.8-flash" },
+      "system_prompt": "Classify ticket urgency and extract financial values.",
+      "output_schema": {
+        "type": "object",
+        "required": ["urgency", "refund_requested_usd"]
       }
     },
     {
       "id": "evaluate_risk",
-      "type": "router",
-      "config": {
-        "rules": [
-          { "condition": "out.refund_requested_usd > 100", "target": "manager_gate" },
-          { "condition": "out.refund_requested_usd <= 100", "target": "auto_process" }
-        ]
-      }
+      "type": "router"
     },
     {
       "id": "manager_gate",
       "type": "gate",
-      "config": {
-        "timeout_seconds": 86400,
-        "on_timeout": "fail"
-      }
+      "prompt": "Approve refund exceeding $100?",
+      "timeout_seconds": 86400,
+      "on_timeout": "fail"
     }
+  ],
+  "edges": [
+    { "id": "e1", "from": "classify_intent", "to": "evaluate_risk", "kind": "always" },
+    { "id": "e2", "from": "evaluate_risk", "to": "manager_gate", "kind": "when", "expr": "out.refund_requested_usd > 100" }
   ],
   "budgets": {
     "max_steps": 25,

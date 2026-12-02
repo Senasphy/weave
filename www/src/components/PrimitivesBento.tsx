@@ -14,13 +14,11 @@ const primitives = [
     code: `{
   "id": "classify_ticket",
   "type": "agent",
-  "config": {
-    "model": "gemini-3.8-flash",
-    "system_prompt": "Classify support request and extract refund amount.",
-    "output_schema": {
-      "type": "object",
-      "required": ["category", "refund_amount"]
-    }
+  "model": { "provider": "gemini", "name": "gemini-3.8-flash" },
+  "system_prompt": "Classify support request and extract refund amount.",
+  "output_schema": {
+    "type": "object",
+    "required": ["category", "refund_amount"]
   }
 }`,
     highlights: ["Automatic Schema Validation", "Reasoning Token Accounting", "Safe Tool Sandboxing"],
@@ -35,18 +33,10 @@ const primitives = [
     code: `{
   "id": "check_threshold",
   "type": "router",
-  "config": {
-    "rules": [
-      {
-        "condition": "out.refund_amount > 100",
-        "target": "manager_approval_gate"
-      },
-      {
-        "condition": "out.refund_amount <= 100",
-        "target": "auto_refund"
-      }
-    ]
-  }
+  "edges": [
+    { "id": "e1", "from": "check_threshold", "to": "manager_approval_gate", "kind": "when", "expr": "out.refund_amount > 100" },
+    { "id": "e2", "from": "check_threshold", "to": "auto_refund", "kind": "default" }
+  ]
 }`,
     highlights: ["Sub-millisecond Evaluation", "No Python Eval Vulnerabilities", "Full State Inspection"],
   },
