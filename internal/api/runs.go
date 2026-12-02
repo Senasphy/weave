@@ -8,6 +8,7 @@ import (
 	"io"
 	"net/http"
 	"strconv"
+	"strings"
 	"time"
 
 	"github.com/go-chi/chi/v5"
@@ -321,6 +322,22 @@ func (s *Server) handleReplayRun(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	var req struct {
+		Mode string `json:"mode"`
+	}
+	if err := json.NewDecoder(r.Body).Decode(&req); err != nil && !errors.Is(err, io.EOF) {
+		WriteProblem(w, http.StatusBadRequest, "invalid_json", "Invalid request body", err.Error())
+		return
+	}
+	mode := strings.TrimSpace(req.Mode)
+	if mode == "" {
+		mode = "recorded"
+	}
+	if mode != "recorded" && mode != "live_from_step" {
+		WriteProblem(w, http.StatusBadRequest, "invalid_mode", "Invalid replay mode", "mode must be 'recorded' or 'live_from_step'")
+		return
+	}
+
 	events, err := s.store.GetEvents(r.Context(), originalRunID, 0)
 	if err != nil || len(events) == 0 {
 		WriteProblem(w, http.StatusNotFound, "not_found", "Original run has no events", "")
@@ -329,7 +346,7 @@ func (s *Server) handleReplayRun(w http.ResponseWriter, r *http.Request) {
 
 	replayedState := engine.FoldEvents(originalRunID, events)
 	WriteJSON(w, http.StatusOK, map[string]any{
-		"replay_mode": "recorded",
+		"replay_mode": mode,
 		"state":       replayedState,
 	})
 }

@@ -385,6 +385,14 @@ paths:
         '409':
           description: Gate was already resolved (Conflict)
 
+  /me:
+    get:
+      summary: Inspect current authenticated session and workspace
+      operationId: getMe
+      responses:
+        '200':
+          description: Current user and workspace identity
+
   /models:
     get:
       summary: List available model prices
@@ -409,6 +417,7 @@ components:
         workspace_id: { type: string }
         name: { type: string }
         description: { type: string }
+        draft_graph: { type: object }
         created_at: { type: string, format: date-time }
         updated_at: { type: string, format: date-time }
 

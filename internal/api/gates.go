@@ -21,6 +21,15 @@ func (s *Server) handleListGates(w http.ResponseWriter, r *http.Request) {
 		WriteProblem(w, http.StatusInternalServerError, "internal_error", "Failed to list gates", err.Error())
 		return
 	}
+	if statusFilter := strings.TrimSpace(r.URL.Query().Get("status")); statusFilter != "" {
+		filtered := make([]engine.GateRecord, 0, len(gates))
+		for _, g := range gates {
+			if strings.EqualFold(g.Status, statusFilter) {
+				filtered = append(filtered, g)
+			}
+		}
+		gates = filtered
+	}
 	if gates == nil {
 		gates = []engine.GateRecord{}
 	}
