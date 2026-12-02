@@ -274,7 +274,7 @@ func (s *Server) setupRoutes() {
 	// Liveness and health
 	s.router.Get("/healthz", s.handleHealthz)
 	s.router.Get("/readyz", s.handleReadyz)
-	s.router.Get("/metrics", s.handleMetrics)
+	s.router.With(s.requireAuth).Get("/metrics", s.handleMetrics)
 
 	// v1 API routes
 	s.router.Route("/v1", func(r chi.Router) {

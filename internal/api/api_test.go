@@ -389,6 +389,16 @@ func TestAPI_Metrics_PrometheusFormat(t *testing.T) {
 	eng, _ := engine.NewEngine(memStore, fakeLLM, fakeTools, engine.RealClock{}, engine.DefaultIDGen{})
 	srv := NewServer(eng, nil)
 
+	// Unauthenticated request to /metrics must be rejected when auth is required
+	unauthReq := httptest.NewRequest(http.MethodGet, "/metrics", nil)
+	unauthRec := httptest.NewRecorder()
+	srv.Router().ServeHTTP(unauthRec, unauthReq)
+	if unauthRec.Code != http.StatusUnauthorized {
+		t.Fatalf("expected 401 Unauthorized for unauthenticated /metrics, got %d", unauthRec.Code)
+	}
+
+	// Authenticated or auth-disabled request returns Prometheus metrics
+	srv.SetAuthRequired(false)
 	req := httptest.NewRequest(http.MethodGet, "/metrics", nil)
 	rec := httptest.NewRecorder()
 	srv.Router().ServeHTTP(rec, req)

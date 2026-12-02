@@ -8,6 +8,7 @@ import (
 
 	"github.com/google/uuid"
 	"weave/internal/graph"
+	"weave/internal/redact"
 )
 
 // DefaultIDGen generates random UUIDs.
@@ -63,8 +64,9 @@ func NewEngine(store Store, llm LLM, toolRunner ToolRunner, clock Clock, idGen I
 	}, nil
 }
 
-// AppendEvent persists the event to the store and publishes it to real-time subscribers.
+// AppendEvent sanitizes, persists the event to the store, and publishes it to real-time subscribers.
 func (e *Engine) AppendEvent(ctx context.Context, ev Event) error {
+	ev.Payload = redact.SanitizePayload(ev.Payload)
 	if err := e.store.AppendEvent(ctx, ev); err != nil {
 		return err
 	}

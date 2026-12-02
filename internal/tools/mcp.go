@@ -7,7 +7,6 @@ import (
 	"fmt"
 	"io"
 	"net/http"
-	"time"
 
 	"weave/internal/engine"
 )
@@ -21,7 +20,7 @@ type MCPClient struct {
 func NewMCPClient(serverURL string) *MCPClient {
 	return &MCPClient{
 		serverURL:  serverURL,
-		httpClient: &http.Client{Timeout: 30 * time.Second},
+		httpClient: newSafeHTTPClient(),
 	}
 }
 

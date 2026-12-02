@@ -24,6 +24,8 @@ func NewCELCompiler() (*CELCompiler, error) {
 	return &CELCompiler{env: env}, nil
 }
 
+const defaultCELCostLimit uint64 = 100000
+
 // CompileCondition compiles a boolean condition expression (for `when` edges).
 func (c *CELCompiler) CompileCondition(expression string) (cel.Program, error) {
 	ast, issues := c.env.Compile(expression)
@@ -33,7 +35,7 @@ func (c *CELCompiler) CompileCondition(expression string) (cel.Program, error) {
 	if ast.OutputType() != cel.BoolType && ast.OutputType() != cel.DynType {
 		return nil, fmt.Errorf("expected boolean expression, got %s", ast.OutputType())
 	}
-	prg, err := c.env.Program(ast)
+	prg, err := c.env.Program(ast, cel.CostLimit(defaultCELCostLimit))
 	if err != nil {
 		return nil, fmt.Errorf("failed to create CEL program: %w", err)
 	}
@@ -46,7 +48,7 @@ func (c *CELCompiler) CompileMapping(expression string) (cel.Program, error) {
 	if issues != nil && issues.Err() != nil {
 		return nil, fmt.Errorf("CEL syntax error: %w", issues.Err())
 	}
-	prg, err := c.env.Program(ast)
+	prg, err := c.env.Program(ast, cel.CostLimit(defaultCELCostLimit))
 	if err != nil {
 		return nil, fmt.Errorf("failed to create CEL program: %w", err)
 	}
