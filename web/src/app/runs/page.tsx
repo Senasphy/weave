@@ -58,6 +58,8 @@ export default function RunsPage() {
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState<string>('');
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(10);
 
   const { data: runs = [], isLoading, error, refetch: refetchRuns } = useQuery({
     queryKey: ['runs'],
@@ -78,6 +80,11 @@ export default function RunsPage() {
       (r.version_id && r.version_id.toLowerCase().includes(term))
     );
   });
+
+  const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+  const safePage = Math.min(page, totalPages);
+  const startIdx = (safePage - 1) * pageSize;
+  const paginated = filtered.slice(startIdx, startIdx + pageSize);
 
   const handleSelectAll = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.checked) {
@@ -297,7 +304,7 @@ export default function RunsPage() {
           <div className="rounded-[8px] border border-border bg-card overflow-hidden">
             {/* Mobile Card List (< sm) */}
             <div className="block sm:hidden divide-y divide-border/60">
-              {filtered.map((run) => {
+              {paginated.map((run) => {
                 const isSelected = selectedIds.includes(run.id);
                 return (
                   <div
@@ -379,7 +386,7 @@ export default function RunsPage() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-border/60">
-                  {filtered.map((run) => {
+                  {paginated.map((run) => {
                     const isSelected = selectedIds.includes(run.id);
                     return (
                       <tr
@@ -464,36 +471,56 @@ export default function RunsPage() {
             {/* Pagination footer */}
             <div className="border-t border-border px-4 py-3 bg-secondary/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs select-none">
               <div className="flex items-center gap-2 text-muted-foreground">
-                <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] border border-border bg-card text-foreground text-xs font-medium">
-                  <span>10 records</span>
-                  <ChevronDown className="w-3 h-3 text-muted-foreground" />
-                </div>
+                <select
+                  aria-label="Records per page"
+                  value={pageSize}
+                  onChange={(e) => {
+                    setPageSize(Number(e.target.value));
+                    setPage(1);
+                  }}
+                  className="px-2.5 py-1 rounded-[4px] border border-border bg-card text-foreground text-xs font-medium cursor-pointer"
+                >
+                  <option value={10}>10 records</option>
+                  <option value={25}>25 records</option>
+                  <option value={50}>50 records</option>
+                </select>
               </div>
 
               <div className="flex items-center gap-1 self-center">
                 <button
                   type="button"
-                  disabled
-                  className="p-1 rounded-[4px] border border-border text-muted-foreground bg-card disabled:opacity-40 cursor-not-allowed"
+                  disabled={safePage <= 1}
+                  onClick={() => setPage((p) => Math.max(1, p - 1))}
+                  className="p-1 rounded-[4px] border border-border text-muted-foreground bg-card hover:bg-secondary disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
                 >
                   <ChevronLeft className="w-3.5 h-3.5" />
                 </button>
+                {Array.from({ length: totalPages }, (_, i) => i + 1).map((pNum) => (
+                  <button
+                    key={pNum}
+                    type="button"
+                    onClick={() => setPage(pNum)}
+                    className={
+                      pNum === safePage
+                        ? 'w-6 h-6 rounded-[4px] bg-primary text-primary-foreground font-semibold text-xs flex items-center justify-center cursor-pointer'
+                        : 'w-6 h-6 rounded-[4px] hover:bg-secondary text-muted-foreground hover:text-foreground font-medium text-xs flex items-center justify-center transition-colors cursor-pointer'
+                    }
+                  >
+                    {pNum}
+                  </button>
+                ))}
                 <button
                   type="button"
-                  className="w-6 h-6 rounded-[4px] bg-primary text-primary-foreground font-semibold text-xs flex items-center justify-center"
-                >
-                  1
-                </button>
-                <button
-                  type="button"
-                  className="p-1 rounded-[4px] border border-border text-foreground bg-card hover:bg-secondary transition-colors cursor-pointer"
+                  disabled={safePage >= totalPages}
+                  onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+                  className="p-1 rounded-[4px] border border-border text-foreground bg-card hover:bg-secondary disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
                 >
                   <ChevronRight className="w-3.5 h-3.5" />
                 </button>
               </div>
 
               <div className="text-muted-foreground font-mono tabular-nums text-[11px] self-end sm:self-auto">
-                1 - {filtered.length} of {runs.length}
+                {filtered.length === 0 ? 0 : startIdx + 1} - {Math.min(startIdx + pageSize, filtered.length)} of {filtered.length}
               </div>
             </div>
           </div>

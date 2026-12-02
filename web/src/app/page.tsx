@@ -83,6 +83,8 @@ export default function WorkflowsPage() {
   const [viewMode, setViewMode] = useState<'table' | 'grid'>('table');
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(10);
 
   // Create Modal state
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -194,8 +196,23 @@ export default function WorkflowsPage() {
       w.id.toLowerCase().includes(search.toLowerCase());
 
     if (!matchesSearch) return false;
+    if (activeTab === 'active') {
+      return (w.draft_graph?.nodes?.length ?? 0) > 0;
+    }
+    if (activeTab === 'templates') {
+      return (
+        w.id.startsWith('wf_') ||
+        w.name.toLowerCase().includes('template') ||
+        w.name.toLowerCase().includes('triage')
+      );
+    }
     return true;
   });
+
+  const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+  const safePage = Math.min(page, totalPages);
+  const startIdx = (safePage - 1) * pageSize;
+  const paginated = filtered.slice(startIdx, startIdx + pageSize);
 
   const handleCreateSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -520,7 +537,7 @@ export default function WorkflowsPage() {
           <div className="rounded-[8px] border border-border bg-card overflow-hidden">
             {/* Mobile Card List (< sm) */}
             <div className="block sm:hidden divide-y divide-border/60">
-              {filtered.map((wf) => {
+              {paginated.map((wf) => {
                 const isSelected = selectedIds.includes(wf.id);
                 return (
                   <div
@@ -602,7 +619,7 @@ export default function WorkflowsPage() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-border/60">
-                  {filtered.map((wf) => {
+                  {paginated.map((wf) => {
                     const isSelected = selectedIds.includes(wf.id);
                     return (
                       <tr
@@ -726,43 +743,51 @@ export default function WorkflowsPage() {
             <div className="border-t border-border px-4 py-3 bg-secondary/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs select-none">
               {/* Left: Records selector */}
               <div className="flex items-center gap-2 text-muted-foreground">
-                <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] border border-border bg-card text-foreground text-xs font-medium">
-                  <span>10 records</span>
-                  <ChevronDown className="w-3 h-3 text-muted-foreground" />
-                </div>
+                <select
+                  aria-label="Records per page"
+                  value={pageSize}
+                  onChange={(e) => {
+                    setPageSize(Number(e.target.value));
+                    setPage(1);
+                  }}
+                  className="px-2.5 py-1 rounded-[4px] border border-border bg-card text-foreground text-xs font-medium cursor-pointer"
+                >
+                  <option value={10}>10 records</option>
+                  <option value={25}>25 records</option>
+                  <option value={50}>50 records</option>
+                </select>
               </div>
 
               {/* Center: Pagination Buttons */}
               <div className="flex items-center gap-1 self-center">
                 <button
                   type="button"
-                  disabled
-                  className="p-1 rounded-[4px] border border-border text-muted-foreground bg-card disabled:opacity-40 cursor-not-allowed"
+                  disabled={safePage <= 1}
+                  onClick={() => setPage((p) => Math.max(1, p - 1))}
+                  className="p-1 rounded-[4px] border border-border text-muted-foreground bg-card hover:bg-secondary disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
                 >
                   <ChevronLeft className="w-3.5 h-3.5" />
                 </button>
+                {Array.from({ length: totalPages }, (_, i) => i + 1).map((pNum) => (
+                  <button
+                    key={pNum}
+                    type="button"
+                    onClick={() => setPage(pNum)}
+                    className={cn(
+                      'w-6 h-6 rounded-[4px] font-medium text-xs flex items-center justify-center transition-colors cursor-pointer',
+                      pNum === safePage
+                        ? 'bg-primary text-primary-foreground font-semibold'
+                        : 'hover:bg-secondary text-muted-foreground hover:text-foreground'
+                    )}
+                  >
+                    {pNum}
+                  </button>
+                ))}
                 <button
                   type="button"
-                  className="w-6 h-6 rounded-[4px] bg-primary text-primary-foreground font-semibold text-xs flex items-center justify-center"
-                >
-                  1
-                </button>
-                <button
-                  type="button"
-                  className="w-6 h-6 rounded-[4px] hover:bg-secondary text-muted-foreground hover:text-foreground font-medium text-xs flex items-center justify-center transition-colors cursor-pointer"
-                >
-                  2
-                </button>
-                <button
-                  type="button"
-                  className="w-6 h-6 rounded-[4px] hover:bg-secondary text-muted-foreground hover:text-foreground font-medium text-xs flex items-center justify-center transition-colors cursor-pointer"
-                >
-                  3
-                </button>
-                <span className="px-1 text-muted-foreground">...</span>
-                <button
-                  type="button"
-                  className="p-1 rounded-[4px] border border-border text-foreground bg-card hover:bg-secondary transition-colors cursor-pointer"
+                  disabled={safePage >= totalPages}
+                  onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+                  className="p-1 rounded-[4px] border border-border text-foreground bg-card hover:bg-secondary disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
                 >
                   <ChevronRight className="w-3.5 h-3.5" />
                 </button>
@@ -770,7 +795,7 @@ export default function WorkflowsPage() {
 
               {/* Right: Counter */}
               <div className="text-muted-foreground font-mono tabular-nums text-[11px] self-end sm:self-auto">
-                1 - {filtered.length} of {workflows.length}
+                {filtered.length === 0 ? 0 : startIdx + 1} - {Math.min(startIdx + pageSize, filtered.length)} of {filtered.length}
               </div>
             </div>
           </div>
@@ -782,7 +807,7 @@ export default function WorkflowsPage() {
             animate="visible"
             className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"
           >
-            {filtered.map((wf) => (
+            {paginated.map((wf) => (
               <motion.div
                 key={wf.id}
                 variants={cardItemVariants}
