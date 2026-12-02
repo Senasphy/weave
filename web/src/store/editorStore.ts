@@ -207,7 +207,7 @@ export const useEditorStore = create<EditorState>((set, get) => ({
     if (type === 'agent') {
       newNode = {
         ...newNode,
-        model: { provider: 'gemini', name: 'gemini-1.5-flash', temperature: 0.2 },
+        model: { provider: 'gemini', name: 'gemini-2.5-flash', temperature: 0.2 },
         system_prompt: 'You are an intelligent agent in the workflow.',
         output_schema: { type: 'object' },
       };

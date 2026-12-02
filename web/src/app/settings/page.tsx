@@ -20,10 +20,11 @@ export default function SettingsPage() {
   });
 
   const tools = [
-    { id: 'web_search', kind: 'builtin', side_effect: false, desc: 'Performs live web queries for research agents.' },
-    { id: 'stripe_refund', kind: 'integration', side_effect: true, desc: 'Issues financial chargebacks via Stripe API.' },
-    { id: 'kb_search', kind: 'builtin', side_effect: false, desc: 'Vector search in knowledge base documents.' },
-    { id: 'email_dispatch', kind: 'notification', side_effect: true, desc: 'Sends external notification emails to customers.' },
+    { id: 'echo', kind: 'builtin', side_effect: false, desc: 'Echoes input arguments for testing and debugging.' },
+    { id: 'calculator', kind: 'builtin', side_effect: false, desc: 'Evaluates deterministic arithmetic operations.' },
+    { id: 'http_request', kind: 'http', side_effect: true, desc: 'Performs SSRF-guarded HTTP calls (requires network permission).' },
+    { id: 'kb_search', kind: 'builtin', side_effect: false, desc: 'Searches knowledge base documents for support policies.' },
+    { id: 'stripe_refund', kind: 'http', side_effect: true, desc: 'Issues customer refunds (requires human approval gate).' },
   ];
 
   return (

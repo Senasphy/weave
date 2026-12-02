@@ -29,7 +29,7 @@ const SEED_WORKFLOW_1: WorkflowRecord = {
         label: 'Extract & Classify Ticket',
         is_entry: true,
         position: { x: 80, y: 160 },
-        model: { provider: 'gemini', name: 'gemini-1.5-flash', temperature: 0.1 },
+        model: { provider: 'gemini', name: 'gemini-2.5-flash', temperature: 0.1 },
         system_prompt: 'Extract the user sentiment, issue summary, and refund amount in USD from the customer ticket.',
       },
       {
@@ -63,7 +63,7 @@ const SEED_WORKFLOW_1: WorkflowRecord = {
         type: 'agent',
         label: 'Auto Resolve & Reply',
         position: { x: 680, y: 260 },
-        model: { provider: 'gemini', name: 'gemini-1.5-flash' },
+        model: { provider: 'gemini', name: 'gemini-2.5-flash' },
         system_prompt: 'Draft standard polite resolution email confirming small adjustment.',
       },
     ],
@@ -105,7 +105,7 @@ const SEED_WORKFLOW_2: WorkflowRecord = {
         type: 'agent',
         label: 'Gemini 1.5 Flash Worker',
         position: { x: 380, y: 80 },
-        model: { provider: 'gemini', name: 'gemini-1.5-flash' },
+        model: { provider: 'gemini', name: 'gemini-2.5-flash' },
         system_prompt: 'Analyze document from technical architecture perspective.',
       },
       {
@@ -165,7 +165,7 @@ const SEED_WORKFLOW_3: WorkflowRecord = {
         label: 'Ingest Sentry / Datadog Alert',
         is_entry: true,
         position: { x: 80, y: 160 },
-        model: { provider: 'gemini', name: 'gemini-1.5-flash' },
+        model: { provider: 'gemini', name: 'gemini-2.5-flash' },
       },
       {
         id: 'investigate_gate',
@@ -199,13 +199,13 @@ const SEED_WORKFLOW_3: WorkflowRecord = {
 
 // Seed Model Prices
 const SEED_MODEL_PRICES: ModelPrice[] = [
-  { provider: 'gemini', model: 'gemini-1.5-flash', input_per_mtok: 0.075, output_per_mtok: 0.30 },
-  { provider: 'gemini', model: 'gemini-1.5-pro', input_per_mtok: 1.25, output_per_mtok: 5.00 },
+  { provider: 'gemini', model: 'gemini-2.5-flash', input_per_mtok: 0.30, output_per_mtok: 2.50 },
+  { provider: 'gemini', model: 'gemini-2.5-pro', input_per_mtok: 1.25, output_per_mtok: 10.00 },
   { provider: 'anthropic', model: 'claude-3-5-sonnet', input_per_mtok: 3.00, output_per_mtok: 15.00 },
   { provider: 'anthropic', model: 'claude-3-5-haiku', input_per_mtok: 0.80, output_per_mtok: 4.00 },
   { provider: 'openai', model: 'gpt-4o', input_per_mtok: 2.50, output_per_mtok: 10.00 },
   { provider: 'openai', model: 'gpt-4o-mini', input_per_mtok: 0.15, output_per_mtok: 0.60 },
-  { provider: 'mock', model: 'deterministic', input_per_mtok: 0.00, output_per_mtok: 0.00 },
+  { provider: 'mock', model: 'mock-llm', input_per_mtok: 0.00, output_per_mtok: 0.00 },
 ];
 
 // Seed Versions
@@ -302,7 +302,7 @@ const SEED_EVENTS: RunEvent[] = [
     type: 'step.completed',
     step_id: 'classifier',
     node_id: 'classifier',
-    payload: { model: 'gemini-1.5-flash', tokens: 450, cost_usd: 0.01 },
+    payload: { model: 'gemini-2.5-flash', tokens: 450, cost_usd: 0.01 },
   },
   {
     id: 'ev_03',
@@ -359,7 +359,7 @@ class MemoryStore {
             label: 'Start Agent',
             is_entry: true,
             position: { x: 100, y: 150 },
-            model: { provider: 'gemini', name: 'gemini-1.5-flash' },
+            model: { provider: 'gemini', name: 'gemini-2.5-flash' },
           },
         ],
         edges: [],
