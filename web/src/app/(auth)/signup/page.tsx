@@ -5,13 +5,14 @@ import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { signUp, signIn, organization } from '@/lib/auth-client';
 import { humanizeErrorMessage } from '@/lib/format-error';
+import { sanitizeCallbackUrl } from '@/lib/redirect';
 import { WeaveLogo } from '@/components/WeaveLogo';
 import { Mail, Lock, User, Building2, Loader2, ArrowRight, AlertCircle, Eye, EyeOff } from 'lucide-react';
 
 function SignUpForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const callbackUrl = searchParams.get('callbackUrl') || '/';
+  const callbackUrl = sanitizeCallbackUrl(searchParams.get('callbackUrl'));
 
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
